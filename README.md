@@ -1,6 +1,6 @@
 # Storefront Templates
 
-Seven original ecommerce homepage templates in plain HTML, CSS and JS. Brand names, copy and imagery are all placeholders, so each one can be rebranded for a client.
+Seven original ecommerce homepage templates in plain HTML, CSS and JS. Brand names and copy are fictional. Photography is from Unsplash (free to use under the Unsplash License) and loads from Unsplash at runtime.
 
 | Folder | Template | Niche | Key sections |
 |---|---|---|---|
@@ -24,7 +24,7 @@ assets/base.js      Shared interactions (drawers, slider, tabs, toggles, demo ca
 ## Customising
 
 - **Colours and fonts:** edit the `:root` variables at the top of each template's `<style>` block (`--accent`, `--bg`, `--ink`, `--display`, etc).
-- **Images:** every grey/colour block is a `<div class="ph" data-label="...">` placeholder. Replace it with an `<img>` using the same ratio class (`r-1`, `r-45`, `r-169`...).
+- **Images:** each photo sits inside a `<div class="ph r-...">` wrapper. Swap the `<img src>` for the client's own photos. If an image fails to load, the brand-coloured gradient behind it shows instead.
 - **Cart, forms, filters:** these are front-end demos only. Wire them to Shopify, Wix or your platform of choice.
 
 ## Preview

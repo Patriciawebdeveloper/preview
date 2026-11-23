@@ -31,7 +31,7 @@ p{margin:0 0 1em}
 
 /* Placeholder imagery: swap .ph blocks for real <img> tags */
 .ph{position:relative;background:var(--ph,linear-gradient(135deg,#ddd,#bbb));overflow:hidden;border-radius:var(--radius)}
-.ph::after{content:attr(data-label);position:absolute;left:12px;bottom:10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.45);background:rgba(255,255,255,.6);padding:3px 8px;border-radius:3px}
+.ph::after{content:none;display:none;position:absolute;left:12px;bottom:10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.45);background:rgba(255,255,255,.6);padding:3px 8px;border-radius:3px}
 .ph.dark::after{color:rgba(255,255,255,.8);background:rgba(0,0,0,.3)}
 .r-1{aspect-ratio:1}.r-45{aspect-ratio:4/5}.r-34{aspect-ratio:3/4}.r-169{aspect-ratio:16/9}.r-32{aspect-ratio:3/2}.r-21{aspect-ratio:2/1}
 
@@ -297,3 +297,46 @@ table.compare{width:100%;border-collapse:collapse;font-size:.9rem;min-width:860p
 /* Fixes */
 .searchbar svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.8;margin-right:8px;flex:none}
 .hero .wrap.content,.banner .wrap.content{margin-left:max(0px,calc((100% - var(--wrap))/2));width:100%}
+
+/* ---------- Polish layer: real imagery ---------- */
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.card .media{overflow:hidden;border-radius:var(--radius);display:block}
+.card .media .ph{transition:none}
+.card:hover .media>.ph:not(.alt) img{transform:scale(1.04)}
+.card .media .alt img{transform:scale(1.02)}
+.tile{overflow:hidden;border-radius:var(--radius)}
+.tile:hover .ph img{transform:scale(1.05)}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6));border-radius:inherit;pointer-events:none}
+.hero::before,.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.05) 80%)}
+.hero.split::before{display:none}
+.hero .content,.banner .content{text-shadow:0 1px 20px rgba(0,0,0,.25)}
+.hero .ph img{animation:heroZoom 14s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero.split .ph{border-radius:calc(var(--radius) * 1.5);box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.hero h1{max-width:14ch}
+.cat-row .ph{box-shadow:0 1px 0 var(--line)}
+.cat-row a:hover .ph img{transform:scale(1.06)}
+.showcase>.ph,.split-banner>.ph{overflow:hidden}
+.section-head h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.card .title{transition:color .2s}
+.card:hover .title{color:var(--accent-text,var(--ink))}
+.badge{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.review{box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.review:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(0,0,0,.18)}
+.offer{text-align:center;align-items:center}
+.offer .ico{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.offer svg{width:24px;height:24px;stroke:var(--accent-text,var(--accent));fill:none;stroke-width:1.7}
+.video-wrap{position:relative;border-radius:var(--radius);overflow:hidden}
+.video-wrap .ph{border-radius:0}
+.video-wrap::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);z-index:1}
+.play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.4rem;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:transform .2s}
+.play:hover{transform:translate(-50%,-50%) scale(1.08)}
+.pick .ph{border-radius:calc(var(--radius) + 2px)}
+.compare .thumb{position:relative;overflow:hidden;flex:none}
+.result .ph,.bundle .ph{overflow:hidden}
+.btn{letter-spacing:.01em}
+/* subtle reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero .ph img{animation:none}}
+@media (max-width:860px){.hero::before,.banner::before{background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.65))}}

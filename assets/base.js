@@ -81,6 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ok) ok.style.display = 'block'; f.reset();
   }));
 
+  // Reveal sections on scroll
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.section .wrap > *').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
   // Price slider label
   document.querySelectorAll('input[type=range][data-out]').forEach(r => {
     const out = document.getElementById(r.dataset.out);
