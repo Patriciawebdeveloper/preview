@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hushwell Night Gummies | Paid Traffic Landing Page Demo</title>
+<meta name="description" content="Demo of a mobile-first Shopify landing page built for paid traffic: ad-angle message match, bundle offer, social proof and tracked events.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1664216294580-079bc527ae49?auto=format&fit=crop&w=900&q=70">
+<style>
+:root{--bg:#fbf8f3;--ink:#1d1b2e;--muted:#5d5a70;--line:#e6e0d6;--soft:#f3eee6;--accent:#3b2f83;--accent2:#ffcf5c;--ok:#1f8a5b;--r:14px;
+--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--ph,linear-gradient(135deg,#3b2f83,#8d7fd6))}
+.ph img{width:100%;height:100%;object-fit:cover}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:12px}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 1.05rem var(--font);padding:17px 24px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(59,47,131,.28)}
+.stars{color:#f2a900;letter-spacing:2px}
+section{padding:64px 0}
+
+/* demo bar */
+.demo{background:#111;color:#ddd;font-size:.8rem}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.demo b{color:#fff;margin-right:4px}
+.demo button{background:#2a2a2a;color:#ddd;border:1px solid #444;border-radius:999px;padding:5px 12px;font:600 .78rem var(--font);cursor:pointer}
+.demo button.on{background:var(--accent2);color:#111;border-color:var(--accent2)}
+.demo .sp{flex:1}
+
+/* header: no nav on purpose */
+.top{background:var(--accent);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:9px 12px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.hdr small{color:var(--muted);font-size:.8rem}
+
+/* hero */
+.hero{padding:28px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero .ph{aspect-ratio:1/1}
+.badge{position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.rating{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:14px}
+.hero .sub{font-size:1.1rem;color:var(--muted);margin-bottom:20px}
+.ticks{list-style:none;display:grid;gap:9px;margin-bottom:24px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.ticks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.risk{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.82rem;color:var(--muted)}
+
+/* bundles */
+.bundles{display:grid;gap:10px;margin-bottom:14px}
+.bundle{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;background:#fff;cursor:pointer;transition:border-color .15s}
+.bundle input{accent-color:var(--accent);width:18px;height:18px}
+.bundle.sel{border-color:var(--accent);background:#f6f4ff}
+.bundle strong{display:block}
+.bundle small{color:var(--muted)}
+.bundle .pr{text-align:right}
+.bundle .pr s{color:var(--muted);font-size:.85rem;display:block}
+.bundle .pr b{font-size:1.15rem}
+.tag{position:absolute;top:-11px;right:14px;background:var(--accent2);font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.save{color:var(--ok);font-weight:700;font-size:.8rem}
+
+/* press */
+.press{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.press .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 44px;align-items:center;color:#8a8698;font-weight:800;font-size:1.05rem;letter-spacing:.04em}
+.press em{font-style:normal;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;width:100%;text-align:center}
+
+/* problem */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split .ph{aspect-ratio:4/5}
+.split p{color:var(--muted);margin-bottom:14px;font-size:1.05rem}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--accent)}
+.stat small{color:var(--muted);font-size:.8rem}
+
+/* steps */
+.soft{background:var(--soft)}
+.center{text-align:center;max-width:640px;margin:0 auto 36px}
+.center p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.step i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-weight:800;margin-bottom:14px}
+.step p{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+/* compare */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--ink);color:#fff;font-size:.85rem}
+thead th.us{background:var(--accent)}
+td.us{background:#f6f4ff;font-weight:700;color:var(--ok)}
+td.no{color:#b44}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rev .ph{aspect-ratio:4/3;border-radius:0}
+.rev .b{padding:18px}
+.rev p{margin:8px 0 12px;font-size:.95rem}
+.rev small{color:var(--muted);font-size:.8rem}
+.ver{color:var(--ok);font-weight:700}
+
+/* guarantee */
+.guar{display:flex;gap:24px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:34px}
+.seal{flex:0 0 110px;height:110px;border-radius:50%;border:3px dashed var(--accent2);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1;color:var(--accent2)}
+.guar p{color:#cfcde0;margin-top:8px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent)}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+
+.final{text-align:center}
+.final .btn{max-width:420px;margin:22px auto 0}
+footer{padding:30px 0 110px;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+
+/* sticky ATC */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 16px;display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s;z-index:40}
+.sticky.show{transform:none}
+.sticky div{flex:1;font-size:.85rem;line-height:1.3}
+.sticky b{display:block;font-size:.95rem}
+.sticky .btn{width:auto;padding:13px 22px;font-size:.95rem}
+
+/* event log */
+.log{position:fixed;right:16px;bottom:16px;width:330px;max-height:300px;background:#111;color:#9effc6;font:12px/1.45 ui-monospace,Menlo,monospace;border-radius:12px;padding:12px;overflow:auto;z-index:50;display:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.log.show{display:block}
+.log h4{color:#fff;font:700 12px var(--font);margin-bottom:6px;display:flex;justify-content:space-between}
+.log h4 button{background:none;border:0;color:#aaa;cursor:pointer}
+.log div{border-top:1px solid #222;padding:4px 0;word-break:break-word}
+
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-150%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .25s;z-index:60}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .hero .grid,.split{grid-template-columns:1fr;gap:24px}
+  .hero{padding-top:16px}
+  .hero .media{order:-1}
+  .hero .ph{aspect-ratio:16/9}
+  .demo b{display:none}
+  .demo button{padding:4px 9px;font-size:.72rem}
+  .hero h1{font-size:1.9rem}
+  .steps,.reviews{grid-template-columns:1fr}
+  .split .ph{aspect-ratio:16/10}
+  section{padding:48px 0}
+  .guar{flex-direction:column;text-align:center}
+  th,td{padding:12px 8px;font-size:.85rem}
+  .log{left:12px;right:12px;width:auto;bottom:84px}
+  .hdr small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Demo-only bar: simulates arriving from different ads. In Shopify this runs off utm_content / a campaign metafield. -->
+<div class="demo"><div class="wrap">
+  <b>Demo: arrive from</b>
+  <button data-angle="sleep" class="on">Meta ad: "Fall asleep faster"</button>
+  <button data-angle="stress">TikTok ad: "Racing mind at night"</button>
+  <button data-angle="morning">Google: "No groggy mornings"</button>
+  <span class="sp"></span>
+  <button id="logBtn">Show tracking events</button>
+</div></div>
+
+<div class="top" id="topMsg">Free shipping today + 30-night guarantee</div>
+
+<div class="wrap hdr">
+  <div class="logo">hush<span>well</span></div>
+  <small>4.8/5 from 12,400+ verified buyers</small>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero"><div class="wrap grid">
+  <div class="copy">
+    <div class="rating"><span class="stars">★★★★★</span> 4.8 · 12,400+ reviews</div>
+    <h1 id="h1">Fall asleep in 20 minutes, not 2 hours</h1>
+    <p class="sub" id="sub">Two magnesium gummies, 30 minutes before bed. No melatonin, no next-day fog.</p>
+    <ul class="ticks" id="ticks">
+      <li>Magnesium glycinate + L-theanine + tart cherry</li>
+      <li>Melatonin-free, non-habit forming</li>
+      <li>Wake up clear-headed, not groggy</li>
+    </ul>
+
+    <div class="bundles" id="bundles">
+      <label class="bundle" data-q="1" data-p="34" data-was="34">
+        <input type="radio" name="b"><span><strong>1 bottle</strong><small>30 nights</small></span>
+        <span class="pr"><b>$34</b></span>
+      </label>
+      <label class="bundle sel" data-q="2" data-p="58" data-was="68">
+        <span class="tag">Most popular</span>
+        <input type="radio" name="b" checked><span><strong>2 bottles</strong><small>60 nights · <span class="save">Save $10</span></small></span>
+        <span class="pr"><s>$68</s><b>$58</b></span>
+      </label>
+      <label class="bundle" data-q="3" data-p="76" data-was="102">
+        <span class="tag" style="background:#c9f2dc">Best value</span>
+        <input type="radio" name="b"><span><strong>3 bottles</strong><small>90 nights · <span class="save">Save $26</span> + free sleep mask</small></span>
+        <span class="pr"><s>$102</s><b>$76</b></span>
+      </label>
+    </div>
+    <button class="btn atc" id="atc">Add to cart · <span class="price">$58</span></button>
+    <div class="risk"><span>✓ Free US shipping</span><span>✓ 30-night guarantee</span><span>✓ Cancel anytime</span></div>
+  </div>
+  <div class="media">
+    <div class="ph" style="--ph:linear-gradient(135deg,#3b2f83,#a89ae6)">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1664216294580-079bc527ae49?auto=format&fit=crop&w=900&q=70" width="900" height="900" alt="Hushwell magnesium gummies" fetchpriority="high" onerror="this.remove()">
+      <span class="badge">🌙 Melatonin-free</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="press"><div class="wrap">
+  <em>As featured in</em><span>WELLNESS DAILY</span><span>THE SLEEP LAB</span><span>MODERN HEALTH</span><span>GOODHOME</span>
+</div></div>
+
+<!-- PROBLEM / MECHANISM -->
+<section><div class="wrap split">
+  <div class="ph" style="--ph:linear-gradient(135deg,#25204f,#6b5fb8)">
+    <img src="https://images.unsplash.com/photo-1552650272-b8a34e21bc4b?auto=format&fit=crop&w=900&q=70" width="900" height="1125" alt="Waking up rested" loading="lazy" onerror="this.remove()">
+  </div>
+  <div>
+    <span class="eyebrow">Why you're still awake</span>
+    <h2 id="probH">Melatonin tells your body it's night. It doesn't switch your brain off.</h2>
+    <p id="probP">Most people who struggle to fall asleep aren't short on melatonin. Their nervous system is still running. Hushwell uses magnesium glycinate and L-theanine to help you wind down naturally, so sleep comes without the morning hangover.</p>
+    <div class="stat">
+      <div><b>87%</b><small>fell asleep faster in week 1</small></div>
+      <div><b>91%</b><small>woke up without grogginess</small></div>
+      <div><b>0mg</b><small>melatonin</small></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="soft"><div class="wrap">
+  <div class="center"><span class="eyebrow">How it works</span><h2>A 30-second night routine</h2><p>No pills to swallow, no powders to mix.</p></div>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Take 2 gummies</h3><p>About 30 minutes before bed. Mixed berry, 1g sugar.</p></div>
+    <div class="step"><i>2</i><h3>Your mind slows down</h3><p>Magnesium and L-theanine support a calm, relaxed state.</p></div>
+    <div class="step"><i>3</i><h3>Wake up clear</h3><p>No melatonin means no foggy, heavy-headed mornings.</p></div>
+  </div>
+</div></section>
+
+<!-- COMPARISON -->
+<section><div class="wrap">
+  <div class="center"><span class="eyebrow">The difference</span><h2>Hushwell vs the usual options</h2></div>
+  <table>
+    <thead><tr><th></th><th class="us">Hushwell</th><th>Melatonin</th><th>OTC sleep aids</th></tr></thead>
+    <tbody>
+      <tr><td>No next-day grogginess</td><td class="us">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td>Non-habit forming</td><td class="us">✓</td><td>✓</td><td class="no">✗</td></tr>
+      <tr><td>Calms a racing mind</td><td class="us">✓</td><td class="no">✗</td><td>✓</td></tr>
+      <tr><td>Safe to take nightly</td><td class="us">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="soft"><div class="wrap">
+  <div class="center"><span class="eyebrow">12,400+ reviews</span><h2>Real nights, real results</h2></div>
+  <div class="reviews">
+    <div class="rev"><div class="ph" style="--ph:linear-gradient(135deg,#a89ae6,#3b2f83)"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy" width="700" height="525" onerror="this.remove()"></div>
+      <div class="b"><span class="stars">★★★★★</span><p>"I used to lie there for an hour replaying my day. Now I'm out before my podcast ends."</p><small>Jess R. · <span class="ver">Verified buyer</span></small></div></div>
+    <div class="rev"><div class="ph" style="--ph:linear-gradient(135deg,#ffcf5c,#e38b3c)"><img src="https://images.unsplash.com/photo-1600618528240-fb9fc964b853?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy" width="700" height="525" onerror="this.remove()"></div>
+      <div class="b"><span class="stars">★★★★★</span><p>"Switched from melatonin because of the morning fog. Big difference by night three."</p><small>Marcus T. · <span class="ver">Verified buyer</span></small></div></div>
+    <div class="rev"><div class="ph" style="--ph:linear-gradient(135deg,#8ba27a,#3f5a43)"><img src="https://images.unsplash.com/photo-1524863479829-916d8e77f114?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy" width="700" height="525" onerror="this.remove()"></div>
+      <div class="b"><span class="stars">★★★★★</span><p>"Taste like candy, actually work. On my second 3-pack."</p><small>Priya K. · <span class="ver">Verified buyer</span></small></div></div>
+  </div>
+</div></section>
+
+<!-- GUARANTEE -->
+<section><div class="wrap">
+  <div class="guar">
+    <div class="seal">30<br>NIGHT<br>PROMISE</div>
+    <div><h2 style="color:#fff">Sleep better or it's free</h2><p>Try Hushwell for 30 nights. If you're not falling asleep easier, email us and we'll refund every cent. Keep the bottle.</p></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="soft"><div class="wrap">
+  <div class="center"><span class="eyebrow">Questions</span><h2>Before you order</h2></div>
+  <div class="faq">
+    <details><summary>How fast will I notice a difference?</summary><p>Most customers notice they fall asleep easier within the first 3 to 7 nights.</p></details>
+    <details><summary>Can I take it with melatonin?</summary><p>You can, but most customers find they no longer need it. Check with your doctor if you take other medication.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. You can choose a one-time order. Subscribe and save is optional and can be cancelled anytime.</p></details>
+    <details><summary>How does the guarantee work?</summary><p>Email us within 30 days of delivery and we refund your order. No need to send anything back.</p></details>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="final"><div class="wrap">
+  <h2 id="finalH">Tonight could be the night you just fall asleep.</h2>
+  <p style="color:var(--muted)">Join 12,400+ people sleeping better without melatonin.</p>
+  <a href="#hero" class="btn">Choose my bundle</a>
+</div></section>
+
+<footer><div class="wrap">Hushwell is a fictional brand. Demo landing page by Ahmed for a Shopify paid traffic build. Statements are placeholder copy.</div></footer>
+
+<div class="sticky" id="sticky">
+  <div><b id="sName">2 bottles · 60 nights</b><span class="save">Free shipping · 30-night guarantee</span></div>
+  <button class="btn atc">Add · <span class="price">$58</span></button>
+</div>
+
+<div class="log" id="log"><h4>dataLayer / Pixel events <button id="logX">✕</button></h4></div>
+<div class="toast" id="toast">Added to cart ✓</div>
+
+<script>
+// Ad angle variants: same page, headline + proof swapped to match the ad that sent the click.
+const angles={
+  sleep:{top:"Free shipping today + 30-night guarantee",h1:"Fall asleep in 20 minutes, not 2 hours",sub:"Two magnesium gummies, 30 minutes before bed. No melatonin, no next-day fog.",
+    ticks:["Magnesium glycinate + L-theanine + tart cherry","Melatonin-free, non-habit forming","Wake up clear-headed, not groggy"],
+    probH:"Melatonin tells your body it's night. It doesn't switch your brain off.",finalH:"Tonight could be the night you just fall asleep.",
+    img:"https://images.unsplash.com/photo-1664216294580-079bc527ae49"},
+  stress:{top:"TikTok exclusive: free sleep mask with 3 bottles",h1:"Quiet the 2am thought spiral",sub:"Racing mind at bedtime? Two gummies help your brain wind down so you can actually switch off.",
+    ticks:["L-theanine to calm mental chatter","Magnesium to relax tense muscles","No melatonin, no dependency"],
+    probH:"You're not bad at sleeping. Your mind just won't clock out.",finalH:"Tonight, let your brain clock out on time.",
+    img:"https://images.unsplash.com/photo-1763668331599-487470fb85b2"},
+  morning:{top:"Free shipping + 30-night money-back guarantee",h1:"Melatonin-free sleep gummies. No groggy mornings.",sub:"The sleep aid that doesn't borrow energy from tomorrow. Fall asleep easier, wake up sharp.",
+    ticks:["0mg melatonin, zero morning hangover","Clinically studied magnesium glycinate","4.8/5 from 12,400+ buyers"],
+    probH:"That heavy, foggy morning? That's the melatonin.",finalH:"Wake up sharp tomorrow.",
+    img:"https://images.unsplash.com/photo-1552650272-b8a34e21bc4b"}
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const logEl=$("#log");
+window.dataLayer=window.dataLayer||[];
+function track(event,data){const e=Object.assign({event},data);dataLayer.push(e);
+  const d=document.createElement("div");d.textContent=JSON.stringify(e);logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
+
+function setAngle(k){const a=angles[k]||angles.sleep;
+  $("#topMsg").textContent=a.top;$("#h1").textContent=a.h1;$("#sub").textContent=a.sub;
+  $("#ticks").innerHTML=a.ticks.map(t=>"<li>"+t+"</li>").join("");
+  $("#probH").textContent=a.probH;$("#finalH").textContent=a.finalH;
+  const img=$("#heroImg");if(img)img.src=a.img+"?auto=format&fit=crop&w=900&q=70";
+  $$(".demo [data-angle]").forEach(b=>b.classList.toggle("on",b.dataset.angle===k));
+  track("lp_variant",{angle:k,utm_content:k});}
+$$(".demo [data-angle]").forEach(b=>b.onclick=()=>{setAngle(b.dataset.angle);history.replaceState(null,"","?utm_content="+b.dataset.angle);});
+
+// Bundles
+let cur={q:2,p:58};
+$$(".bundle").forEach(b=>b.addEventListener("click",()=>{
+  $$(".bundle").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");b.querySelector("input").checked=true;
+  cur={q:+b.dataset.q,p:+b.dataset.p};
+  $$(".price").forEach(p=>p.textContent="$"+cur.p);
+  $("#sName").textContent=cur.q+" bottle"+(cur.q>1?"s":"")+" · "+(cur.q*30)+" nights";
+  track("select_item",{item_id:"hushwell-"+cur.q,quantity:cur.q,value:cur.p,currency:"USD"});
+}));
+$$(".atc").forEach(b=>b.onclick=()=>{
+  track("add_to_cart",{item_id:"hushwell-"+cur.q,value:cur.p,currency:"USD"});
+  track("fbq",{type:"AddToCart",value:cur.p,currency:"USD",event_id:"atc_"+Date.now()});
+  const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);
+});
+
+// Sticky ATC once the hero CTA scrolls out of view
+new IntersectionObserver(([e])=>$("#sticky").classList.toggle("show",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($("#atc"));
+
+$("#logBtn").onclick=()=>logEl.classList.toggle("show");$("#logX").onclick=()=>logEl.classList.remove("show");
+
+const q=new URLSearchParams(location.search);
+setAngle(q.get("utm_content")||q.get("angle")||"sleep");
+track("view_item",{item_id:"hushwell-2",value:58,currency:"USD",utm_source:q.get("utm_source")||"(direct)"});
+</script>
+</body>
+</html>
