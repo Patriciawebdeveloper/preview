@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athleera | Product Page Redesign Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0f12;--bg:#fff;--soft:#f3f4f6;--line:#e5e7eb;--muted:#6b7280;--volt:#d4ff3a;--accent:#0e0f12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,.logo,.cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.note{background:var(--volt);color:#000;font-size:12px;text-align:center;padding:7px 12px;font-weight:600}
+.announce{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:9px;letter-spacing:.06em}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+.bar{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-size:28px;font-weight:800;letter-spacing:.06em}
+nav{display:flex;gap:22px;flex:1;font-size:14px;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.search{flex:0 1 260px;background:var(--soft);border-radius:99px;padding:9px 16px;font-size:13px;color:var(--muted)}
+.icons{display:flex;gap:16px;font-size:14px;font-weight:500}
+.crumbs{font-size:12px;color:var(--muted);padding:16px 0}
+.pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;padding-bottom:64px;align-items:start}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,#2a2d35,#0e0f12);position:relative;overflow:hidden;border-radius:4px}
+.ph.alt{background:linear-gradient(160deg,#e9ecef,#c9ced6)}
+.ph.wide{grid-column:span 2;aspect-ratio:16/10}
+.ph span{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.75}
+.ph.alt span{color:#111}
+.ph .tag{position:absolute;top:12px;left:12px;background:var(--volt);color:#000;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;opacity:1}
+.singlet{position:absolute;inset:18% 26% 14%;background:linear-gradient(#1b1d22,#2e323b);clip-path:polygon(25% 0,40% 0,50% 10%,60% 0,75% 0,80% 22%,100% 30%,100% 100%,0 100%,0 30%,20% 22%);}
+.singlet::after{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:var(--volt)}
+.info{position:sticky;top:84px}
+.rating{font-size:13px;color:var(--muted);margin-bottom:6px}.rating b{color:var(--ink)}
+.info h1{font-size:42px;line-height:1;margin-bottom:6px;font-weight:800}
+.sub{color:var(--muted);margin-bottom:14px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.price b{font-size:24px}.price s{color:var(--muted)}
+.price em{font-style:normal;background:#111;color:var(--volt);font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px}
+.emi{font-size:12px;color:var(--muted);margin-bottom:20px}
+.row-lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:18px 0 10px}
+.row-lbl a{font-weight:500;text-decoration:underline;color:var(--muted)}
+.colors{display:flex;gap:10px}
+.colors button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.colors button.on{outline:2px solid var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sizes button{font:inherit;font-weight:600;padding:12px 0;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sizes button.low{position:relative}.sizes button.low::after{content:"2 left";position:absolute;bottom:-17px;left:0;right:0;font-size:10px;color:#c2410c;font-weight:500}
+.sizes button.out{color:#bbb;text-decoration:line-through;cursor:not-allowed}
+.fit{margin-top:26px;background:var(--soft);border-radius:8px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.fit .bar2{flex:1;height:6px;background:#dfe2e6;border-radius:99px;position:relative}
+.fit .bar2 i{position:absolute;left:48%;top:-4px;width:14px;height:14px;background:var(--ink);border-radius:50%}
+.fit small{color:var(--muted);font-size:11px}
+.cta{display:flex;gap:10px;margin-top:18px}
+.atc{flex:1;font:inherit;font-weight:700;font-size:15px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:16px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.atc:hover{background:#000}.atc.need{background:#9ca3af}
+.wish{width:54px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:20px;cursor:pointer}
+.ship{font-size:13px;margin-top:12px;display:flex;gap:8px;align-items:center}.ship::before{content:"";width:8px;height:8px;background:#16a34a;border-radius:50%}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.trust div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;text-align:center}
+.trust b{display:block;font-size:13px}
+.acc{margin-top:20px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line);padding:14px 0}
+.acc summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+"}.acc details[open] summary::after{content:"−"}
+.acc p,.acc ul{font-size:14px;color:#444;margin-top:8px}.acc ul{padding-left:18px}
+section.band{padding:56px 0;border-top:1px solid var(--line)}
+.band h2{font-size:34px;font-weight:800;margin-bottom:20px}
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tech div{background:var(--soft);border-radius:10px;padding:20px}
+.tech b{font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;display:block}
+.tech span{font-size:13px;color:var(--muted)}
+.kit{display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;gap:16px;align-items:stretch}
+.card .ph{aspect-ratio:1}
+.card p{font-size:14px;font-weight:600;margin-top:8px}.card small{color:var(--muted)}
+.card label{display:flex;gap:6px;font-size:13px;margin-top:6px;align-items:center}
+.bundle{background:var(--ink);color:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.bundle b{font-family:"Barlow Condensed";font-size:28px;text-transform:uppercase;line-height:1}
+.bundle .atc{background:var(--volt);color:#000}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev div{border:1px solid var(--line);border-radius:10px;padding:18px;font-size:14px}
+.rev b{display:block;margin-bottom:6px}.rev small{color:var(--muted);display:block;margin-top:8px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.why div{border-left:3px solid var(--volt);background:#fafafa;padding:14px 16px;font-size:13px}
+.why b{display:block;font-size:14px;margin-bottom:2px}
+footer{background:var(--ink);color:#9ca3af;font-size:13px;padding:36px 0}
+.mbar{display:none}
+.toast{position:fixed;top:80px;right:20px;background:var(--ink);color:#fff;padding:14px 18px;border-radius:8px;font-size:14px;opacity:0;transform:translateY(-6px);transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:none}
+@media(max-width:900px){
+ nav,.search{display:none}.pdp{grid-template-columns:1fr;gap:24px}.info{position:static}
+ .media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.media .ph{flex:0 0 86%;scroll-snap-align:start}.ph.wide{aspect-ratio:4/5}
+ .tech,.why{grid-template-columns:1fr 1fr}.kit,.rev{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;z-index:30;align-items:center}
+ .mbar select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px}
+ .mbar .atc{padding:13px}
+ body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="note">Product page redesign concept for Athleera · built on your existing brand · placeholder product, photos and pricing</div>
+<div class="announce">Free shipping over ₹1,999 · Easy 7-day exchanges on size</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#">Athleera</a>
+  <nav><a href="#">Men</a><a href="#">Women</a><a href="#">Running</a><a href="#">Training</a><a href="#">New In</a></nav>
+  <div class="search">Search singlets, shorts…</div>
+  <div class="icons"><a href="#">♡</a><a href="#" id="cartLink">Bag (0)</a></div>
+</div></header>
+
+<div class="wrap">
+  <div class="crumbs">Home / Men / Running / Singlets</div>
+  <div class="pdp">
+    <div class="media">
+      <div class="ph"><span class="tag">Race-day pick</span><div class="singlet"></div><span>Front</span></div>
+      <div class="ph alt"><span>On-body, 5km mark</span></div>
+      <div class="ph alt"><span>Mesh back detail</span></div>
+      <div class="ph"><span>Fabric close-up</span></div>
+      <div class="ph wide"><span>Lifestyle · city run</span></div>
+    </div>
+
+    <div class="info">
+      <div class="rating"><b>★ 4.8</b> · 126 reviews</div>
+      <h1>Aero Run Singlet</h1>
+      <p class="sub">Ultralight race singlet with laser-cut ventilation</p>
+      <div class="price"><b>₹1,499</b><s>₹1,999</s><em>Save 25%</em></div>
+      <div class="emi">Inclusive of all taxes · Pay in 3 with UPI or card</div>
+
+      <div class="row-lbl">Colour: <span id="cName" style="font-weight:500;margin-left:4px;flex:1">Carbon Black</span></div>
+      <div class="colors">
+        <button class="on" style="background:#15171c" data-n="Carbon Black" aria-label="Carbon Black"></button>
+        <button style="background:#d4ff3a" data-n="Volt" aria-label="Volt"></button>
+        <button style="background:#e5e7eb" data-n="Cloud Grey" aria-label="Cloud Grey"></button>
+      </div>
+
+      <div class="row-lbl">Size <a href="#fitguide">Size guide</a></div>
+      <div class="sizes" id="sizes">
+        <button>XS</button><button>S</button><button class="low">M</button><button>L</button><button>XL</button><button class="out" disabled>XXL</button>
+      </div>
+
+      <div class="fit"><span>Fit</span><div class="bar2"><i></i></div><small>Runs true to size · 72% of runners</small></div>
+
+      <div class="cta">
+        <button class="atc need" id="atc">Select a size</button>
+        <button class="wish" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="ship">Order in the next 3h 20m · ships today</div>
+
+      <div class="trust"><div><b>7-day</b>size exchange</div><div><b>COD</b>available</div><div><b>Free</b>shipping ₹1,999+</div></div>
+
+      <div class="acc" id="fitguide">
+        <details open><summary>Why runners pick it</summary><ul><li>Weighs about as much as a gel sachet</li><li>Dries mid-run, no cling at kilometre 10</li><li>Flat seams, zero chafe on long runs</li></ul></details>
+        <details><summary>Size &amp; fit</summary><p>Model is 6'0" and wears M. Between sizes? Size up for training, true for racing.</p></details>
+        <details><summary>Fabric &amp; care</summary><p>Recycled poly mesh. Cold wash, hang dry.</p></details>
+        <details><summary>Shipping &amp; exchanges</summary><p>Dispatch in 24h. Free size exchange within 7 days.</p></details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Built for the long run</h2>
+  <div class="tech">
+    <div><b>Featherweight</b><span>Ultralight mesh body</span></div>
+    <div><b>Laser vents</b><span>Airflow where you heat up</span></div>
+    <div><b>Quick dry</b><span>Moves sweat off the skin</span></div>
+    <div><b>Reflective</b><span>Visible on early runs</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Complete the run kit</h2>
+  <div class="kit">
+    <div class="card"><div class="ph"><span>Singlet</span></div><p>Aero Run Singlet</p><small>₹1,499</small><label><input type="checkbox" checked disabled> This item</label></div>
+    <div class="card"><div class="ph alt"><span>Shorts</span></div><p>Split 5" Race Shorts</p><small>₹1,799</small><label><input type="checkbox" class="k" checked> Add</label></div>
+    <div class="card"><div class="ph"><span>Socks</span></div><p>Grip Run Socks</p><small>₹499</small><label><input type="checkbox" class="k" checked> Add</label></div>
+    <div class="bundle"><span style="font-size:13px;opacity:.7">Bundle price</span><b id="bTotal">₹3,397</b><span style="font-size:13px;opacity:.7">Save 10% when bought together</span><button class="atc" id="bAdd">Add kit to bag</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Runners say</h2>
+  <div class="rev">
+    <div><b>★★★★★ Zero chafe on a half marathon</b>Light enough that I forgot I had it on.<small>Verified buyer · Size M</small></div>
+    <div><b>★★★★★ True to size</b>Ordered my usual L, fits perfectly.<small>Verified buyer · Size L</small></div>
+    <div><b>★★★★☆ Great for hot runs</b>Dries fast in humid weather.<small>Verified buyer · Size S</small></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#fafafa"><div class="wrap">
+  <h2>What changed</h2>
+  <div class="why">
+    <div><b>Size before cart</b>Button prompts a size, low stock shown per size</div>
+    <div><b>Fit meter</b>Cuts size doubt and exchange requests</div>
+    <div><b>Sticky info + mobile bar</b>Add to bag always within reach</div>
+    <div><b>Run kit bundle</b>Lifts average order value</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Concept by Patricia · placeholder product and copy</div></footer>
+
+<div class="mbar"><select id="mSize"><option value="">Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button class="atc" id="mAtc" style="flex:1">Add to bag · ₹1,499</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+let size='',bag=0;const sizeBtns=[...document.querySelectorAll('#sizes button:not(.out)')];
+function pick(s){size=s;sizeBtns.forEach(b=>b.classList.toggle('on',b.textContent===s));mSize.value=s;atc.textContent='Add to bag';atc.classList.remove('need');}
+sizeBtns.forEach(b=>b.onclick=()=>pick(b.textContent));mSize.onchange=()=>mSize.value&&pick(mSize.value);
+document.querySelectorAll('.colors button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.colors button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cName.textContent=b.dataset.n;});
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400);}
+function add(){if(!size){toast('Pick a size first');document.getElementById('sizes').scrollIntoView({behavior:'smooth',block:'center'});return;}bag++;cartLink.textContent='Bag ('+bag+')';toast('Added: Aero Run Singlet, '+size);}
+atc.onclick=add;mAtc.onclick=add;
+const prices=[1799,499];function tot(){let t=1499;document.querySelectorAll('.k').forEach((c,i)=>{if(c.checked)t+=prices[i]});const all=[...document.querySelectorAll('.k')].every(c=>c.checked);bTotal.textContent='₹'+Math.round(all?t*0.9:t).toLocaleString('en-IN');}
+document.querySelectorAll('.k').forEach(c=>c.onchange=tot);tot();
+bAdd.onclick=()=>{bag+=1+[...document.querySelectorAll('.k')].filter(c=>c.checked).length;cartLink.textContent='Bag ('+bag+')';toast('Run kit added to bag');};
+</script>
+</body>
+</html>
