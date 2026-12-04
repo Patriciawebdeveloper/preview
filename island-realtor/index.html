@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropical Luxury Realtor | Wix Rebuild Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f7f1e8;--cream:#fffaf3;--palm:#1f4a43;--sea:#2b8a8a;--coral:#e0785a;--gold:#c8a05a;--ink:#1d2523;--muted:#6c716d;--line:#e8dfd1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.serif,h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.01em}
+.note{background:var(--palm);color:#fff;font-size:12px;text-align:center;padding:7px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,250,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;height:70px;gap:26px}
+.logo{font-family:"Cormorant Garamond";font-size:24px;font-weight:700;line-height:1}.logo small{display:block;font-family:Jost;font-size:10px;letter-spacing:.25em;color:var(--sea);font-weight:500}
+nav{display:flex;gap:20px;flex:1;justify-content:center;font-size:14px}
+nav a:hover{color:var(--sea)}
+.btn{display:inline-block;background:var(--coral);color:#fff;padding:12px 22px;border-radius:99px;font-weight:500;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--palm)}.btn.line{background:transparent;border:1.5px solid #fff;color:#fff}
+.burger{display:none;background:none;border:0;font-size:24px}
+.hero{min-height:88vh;display:flex;align-items:flex-end;padding:0 0 70px;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(180deg,rgba(18,46,42,.15) 0%,rgba(18,46,42,.75) 100%),linear-gradient(160deg,#7fc8c2 0%,#2b8a8a 40%,#1f4a43 75%,#c8a05a 120%)}
+.hero::before{content:"";position:absolute;right:-60px;top:40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#ffd9a8 0%,rgba(255,217,168,0) 70%);opacity:.7}
+.palm{position:absolute;right:8%;bottom:0;width:240px;height:420px;opacity:.25}
+.hero .wrap{position:relative}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.9;margin-bottom:14px}
+.hero h1{font-size:68px;line-height:1.02;max-width:720px;margin-bottom:18px}
+.hero p{font-size:18px;max-width:520px;opacity:.92;margin-bottom:28px;font-weight:300}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--palm);color:#fff;text-align:center}
+.stats div{padding:26px 10px;border-right:1px solid rgba(255,255,255,.12)}.stats b{display:block;font-family:"Cormorant Garamond";font-size:36px;color:var(--gold)}
+.stats span{font-size:13px;opacity:.85}
+section{padding:80px 0}
+.center{text-align:center}.kicker{color:var(--sea);font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:46px;line-height:1.1;margin-bottom:14px}
+.lead{color:var(--muted);max-width:600px;margin:0 auto 40px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.path{border-radius:18px;padding:34px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden}
+.path h3{font-size:32px}.path p{font-size:14px;opacity:.9;margin:6px 0 16px}
+.path a{font-size:14px;font-weight:500;border-bottom:1px solid #fff;align-self:flex-start}
+.p1{background:linear-gradient(160deg,#e0785a,#9c4a33)}.p2{background:linear-gradient(160deg,#2b8a8a,#1f4a43)}.p3{background:linear-gradient(160deg,#c8a05a,#7a5e2c)}
+.tools{background:var(--sand)}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;padding:10px 20px;border-radius:99px;border:1.5px solid var(--palm);background:transparent;color:var(--palm);cursor:pointer}
+.tabs button.on{background:var(--palm);color:#fff}
+.panel{display:none;background:#fff;border-radius:20px;padding:34px;max-width:760px;margin:0 auto;box-shadow:0 20px 50px rgba(31,74,67,.08)}
+.panel.on{display:block}
+.panel h3{font-size:30px;margin-bottom:4px}.panel .s{color:var(--muted);font-size:14px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream)}
+.result{margin-top:20px;background:var(--palm);color:#fff;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.result b{font-family:"Cormorant Garamond";font-size:38px;color:var(--gold);line-height:1}
+.quiz .q{font-family:"Cormorant Garamond";font-size:26px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font:inherit;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--sea)}
+.prog{height:4px;background:var(--line);border-radius:9px;margin-bottom:20px}.prog i{display:block;height:100%;background:var(--coral);border-radius:9px;transition:.3s}
+.bahamas{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.bimg{aspect-ratio:4/5;border-radius:220px 220px 20px 20px;background:linear-gradient(180deg,#9ad9d3,#2b8a8a 60%,#e9d4ad 60%,#f3e6cc)}
+.about{background:var(--palm);color:#fff}
+.about .bahamas{grid-template-columns:.9fr 1.1fr}
+.portrait{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#c8a05a,#1f4a43);display:grid;place-items:center;font-family:"Cormorant Garamond";font-size:20px;opacity:.9}
+.quote{font-family:"Cormorant Garamond";font-size:30px;line-height:1.3;margin:16px 0}
+.book{background:linear-gradient(120deg,var(--coral),#c9603f);color:#fff;border-radius:24px;padding:50px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.book h2{font-size:40px;margin:0}
+footer{background:#14322d;color:#b9c7c3;font-size:13px;padding:50px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer b{color:#fff;display:block;margin-bottom:8px;font-weight:500}
+.legal{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.eho{display:inline-flex;align-items:center;gap:8px;border:1px solid #b9c7c3;padding:4px 10px;border-radius:4px;font-size:11px;letter-spacing:.08em}
+.mbar{display:none}
+.toast{position:fixed;top:86px;left:50%;transform:translateX(-50%) translateY(-8px);background:var(--palm);color:#fff;padding:13px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){nav,.bar .btn{display:none}.burger{display:block;margin-left:auto}.hero h1{font-size:44px}.stats{grid-template-columns:1fr 1fr}.paths,.bahamas,.about .bahamas,.grid2,.opts,.fgrid{grid-template-columns:1fr}h2{font-size:36px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px;gap:8px}.mbar .btn{flex:1;text-align:center}body{padding-bottom:68px}.book{padding:32px}}
+</style>
+</head>
+<body>
+<div class="note">Wix Studio rebuild concept · mobile-first · placeholder name, photos and numbers</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#">Your Name<small>REALTOR® · FLORIDA</small></a>
+  <nav><a href="#">Home</a><a href="#paths">Sell</a><a href="#paths">Buy</a><a href="#tools">Creative Financing</a><a href="#bahamas">Bahamas Connection</a><a href="#about">About</a><a href="#book">Contact</a></nav>
+  <a class="btn" href="#book">Book a Call</a>
+  <button class="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<section class="hero"><svg class="palm" viewBox="0 0 100 200" fill="#fff"><path d="M48 200 C50 140 52 100 50 60 L54 60 C56 100 55 140 53 200Z"/><path d="M52 60 C30 40 10 45 0 60 C15 48 35 48 52 62Z"/><path d="M52 60 C75 38 92 44 100 58 C85 48 68 48 52 62Z"/><path d="M52 58 C40 30 25 20 12 22 C28 26 42 38 52 60Z"/><path d="M52 58 C62 28 78 18 92 20 C76 26 62 38 52 60Z"/></svg>
+  <div class="wrap">
+    <div class="eyebrow">Florida coast · 20+ years</div>
+    <h1>Where island living meets top producer results.</h1>
+    <p>Selling, buying or getting creative with financing. Warm guidance, sharp negotiation and a home that fits your life.</p>
+    <div class="cta"><a class="btn" href="#tools" data-tab="value">What's my home worth?</a><a class="btn line" href="#book">Book a call</a></div>
+  </div>
+</section>
+<div class="stats"><div><b>20+</b><span>Years in Florida real estate</span></div><div><b>$XXM</b><span>In closed sales</span></div><div><b>XXX</b><span>Families helped</span></div><div><b>5★</b><span>Client reviews</span></div></div>
+
+<section id="paths"><div class="wrap center">
+  <div class="kicker">How can I help?</div>
+  <h2>Choose your path</h2>
+  <p class="lead">Every path ends with a real conversation, not an inbox.</p>
+  <div class="paths" style="text-align:left">
+    <div class="path p1"><h3>Sell</h3><p>Pricing strategy, luxury marketing and a sale that lands on your timeline.</p><a href="#tools" data-tab="value">Get my home value →</a></div>
+    <div class="path p2"><h3>Buy</h3><p>Find the right coastal home with an agent who knows every street.</p><a href="#tools" data-tab="quiz">Take the buyer quiz →</a></div>
+    <div class="path p3"><h3>Creative Financing</h3><p>Seller financing, subject-to and more. See what's possible.</p><a href="#tools" data-tab="calc">Run the numbers →</a></div>
+  </div>
+</div></section>
+
+<section class="tools" id="tools"><div class="wrap center">
+  <div class="kicker">Free tools</div>
+  <h2>Know your numbers in 60 seconds</h2>
+  <p class="lead">Each tool captures the lead straight into your inbox and CRM.</p>
+  <div class="tabs"><button class="on" data-t="value">Home value</button><button data-t="calc">Creative finance calculator</button><button data-t="quiz">Buyer quiz</button></div>
+
+  <div class="panel on" id="value" style="text-align:left">
+    <h3>What's my home worth?</h3><p class="s">Get a personal valuation from me, not an algorithm.</p>
+    <form onsubmit="event.preventDefault();toast('Thanks! Your home value report is on the way.');this.reset()">
+      <div class="grid2"><div><label>Property address</label><input required placeholder="123 Palm Ave"></div><div><label>Bedrooms</label><select><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <div><label>Your name</label><input required></div><div><label>Email or phone</label><input required></div></div>
+      <button class="btn dark" style="margin-top:18px">Send my valuation</button>
+    </form>
+  </div>
+
+  <div class="panel" id="calc" style="text-align:left">
+    <h3>Creative finance calculator</h3><p class="s">Estimate a seller-financed monthly payment.</p>
+    <div class="grid2">
+      <div><label>Purchase price ($)</label><input id="cp" type="number" value="550000"></div>
+      <div><label>Down payment (%)</label><input id="cd" type="number" value="10"></div>
+      <div><label>Interest rate (%)</label><input id="cr" type="number" step="0.1" value="6.5"></div>
+      <div><label>Term (years)</label><input id="ct" type="number" value="30"></div>
+    </div>
+    <div class="result"><div><span style="font-size:13px;opacity:.8">Estimated monthly payment</span><br><b id="cres">$0</b></div><a class="btn" href="#book">Talk through options</a></div>
+  </div>
+
+  <div class="panel quiz" id="quiz" style="text-align:left">
+    <div class="prog"><i id="qbar" style="width:33%"></i></div>
+    <div id="qbox"></div>
+  </div>
+</div></section>
+
+<section id="bahamas"><div class="wrap bahamas">
+  <div class="bimg"></div>
+  <div>
+    <div class="kicker">Bahamas Connection</div>
+    <h2>From Florida to the islands</h2>
+    <p style="color:var(--muted);margin-bottom:22px">Thinking about a second home or investment across the water? I connect clients with trusted Bahamas partners for a smooth cross-border purchase.</p>
+    <a class="btn dark" href="#book">Explore the Bahamas</a>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap bahamas">
+  <div class="portrait">Your photo</div>
+  <div>
+    <div class="kicker" style="color:var(--gold)">About</div>
+    <h2>Twenty years of keys handed over</h2>
+    <p class="quote">"My job is to make a big decision feel simple and exciting."</p>
+    <p style="opacity:.85">Short bio from your copy goes here: your story, your market and why clients come back.</p>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap"><div class="book">
+  <div><h2>Let's talk about your move</h2><p style="opacity:.9">Pick a time that works. 15 minutes, no pressure.</p></div>
+  <button class="btn dark" onclick="toast('Opens your booking calendar')">Book a Call</button>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><b class="serif" style="font-size:22px">Your Name, REALTOR®</b>Florida coast · Bahamas Connection<br>(555) 000-0000 · hello@yourdomain.com</div>
+    <div><b>Explore</b>Sell · Buy · Creative Financing<br>Bahamas · About · Contact</div>
+    <div><b>Listings</b>Listing search space reserved<br>for an IDX feed later</div>
+  </div>
+  <div class="legal"><span>FL License #SL0000000 · Brokered by Your Brokerage, LLC</span><span class="eho">⌂ EQUAL HOUSING OPPORTUNITY</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn dark" href="tel:5550000000">Call</a><a class="btn" href="#book">Book a Call</a></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function tab(t){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id===t))}
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.tab)));
+function calc(){const P=+cp.value*(1-(+cd.value)/100),r=(+cr.value)/1200,n=(+ct.value)*12;const m=r?P*r/(1-Math.pow(1+r,-n)):P/n;cres.textContent='$'+Math.round(m).toLocaleString()}
+['cp','cd','cr','ct'].forEach(id=>document.getElementById(id).oninput=calc);calc();
+const Q=[["Where do you picture home?",["On the water","Golf community","Downtown","Quiet suburb"]],["What's your timeline?",["Under 3 months","3 to 6 months","6 to 12 months","Just exploring"]],["How do you plan to buy?",["Cash","Conventional loan","Creative financing","Not sure yet"]]];
+let qi=0;function showQ(){if(qi>=Q.length){$('#qbar').style.width='100%';$('#qbox').innerHTML='<div class="q">You\'re a coastal buyer ✦</div><p class="s">Leave your email and I\'ll send homes that match.</p><form onsubmit="event.preventDefault();toast(\'Matches on the way!\');qi=0;showQ()"><input required placeholder="Email"><button class="btn dark" style="margin-top:12px">Send my matches</button></form>';return}
+$('#qbar').style.width=((qi+1)/(Q.length+1)*100)+'%';$('#qbox').innerHTML='<div class="q">'+Q[qi][0]+'</div><div class="opts">'+Q[qi][1].map(o=>'<button>'+o+'</button>').join('')+'</div>';$$('#qbox .opts button').forEach(b=>b.onclick=()=>{qi++;showQ()})}
+showQ();
+</script>
+</body>
+</html>
