@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squarespace Refresh Concept | Before and After</title>
+<meta name="description" content="A modern, clean refresh concept for an outdated 2 to 4 page Squarespace website, with SEO basics and easy editing built in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1f1c;--muted:#5d625a;--bg:#f6f3ee;--card:#fff;--accent:#2f5d50;--accent2:#c8a46b;--line:#e3ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:10px 16px}
+.topbar b{color:var(--accent2)}
+.intro{padding:56px 0 24px;text-align:center}
+.intro h1{font-family:Fraunces,serif;font-size:clamp(30px,4.5vw,48px);line-height:1.15;margin-bottom:14px}
+.intro p{color:var(--muted);max-width:640px;margin:0 auto}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:28px 0 8px}
+.toggle button{border:0;background:none;padding:10px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer;color:var(--muted)}
+.toggle button.on{background:var(--accent);color:#fff}
+.frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08);margin:20px 0 60px}
+.chrome{display:flex;gap:6px;align-items:center;padding:12px 16px;background:#efebe4;border-bottom:1px solid var(--line)}
+.chrome span{width:11px;height:11px;border-radius:50%;background:#d6cfc3}
+.chrome em{margin-left:12px;font-style:normal;font-size:12px;color:var(--muted);background:#fff;padding:4px 12px;border-radius:6px}
+/* BEFORE */
+.before{display:none;font-family:"Times New Roman",serif;background:#fdfdfd;color:#333}
+.before .bnav{background:#3a4a6b;color:#fff;padding:14px 20px;font-size:15px}
+.before .bnav a{margin-right:18px;text-decoration:underline}
+.before .bhero{padding:30px 20px;text-align:center;background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect fill=%22%23c9d3e0%22 width=%22200%22 height=%22200%22/></svg>')}
+.before h2{font-size:30px;color:#3a4a6b}
+.before .bbody{padding:20px;font-size:14px;max-width:900px}
+.before .bbody p{margin-bottom:12px}
+.before .issues{background:#fff4f2;border-top:1px solid #f1c9c1;padding:18px 20px;font-family:Inter,sans-serif;font-size:13px;color:#8a2f1d}
+.before .issues li{margin-left:18px}
+/* AFTER */
+.after nav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.after nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+.after nav ul li{cursor:pointer;color:var(--muted)}
+.after nav ul li.on{color:var(--ink);font-weight:600}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.page{display:none}.page.on{display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 32px}
+.hero h2{font-family:Fraunces,serif;font-size:clamp(30px,4vw,46px);line-height:1.12;margin-bottom:16px}
+.hero p{color:var(--muted);margin-bottom:26px;max-width:470px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .img{aspect-ratio:4/5;border-radius:14px;background:linear-gradient(160deg,#cfd9cf,#8fa79a 60%,#2f5d50);position:relative}
+.hero .img:after{content:"Your photo here";position:absolute;bottom:14px;left:14px;background:rgba(255,255,255,.85);font-size:12px;padding:4px 10px;border-radius:6px}
+.trust{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:22px 32px;background:var(--bg);font-size:13px;color:var(--muted)}
+.trust b{color:var(--ink);display:block;font-size:20px;font-family:Fraunces,serif}
+.sec{padding:56px 32px}
+.sec h3{font-family:Fraunces,serif;font-size:28px;margin-bottom:8px}
+.sec .lead{color:var(--muted);margin-bottom:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
+.card h4{font-size:16px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--muted)}
+.card .n{font-family:Fraunces,serif;color:var(--accent2);font-size:22px}
+.quote{background:var(--accent);color:#fff;border-radius:14px;padding:36px;font-family:Fraunces,serif;font-size:22px;margin:0 32px 56px}
+.quote small{display:block;font-family:Inter;font-size:13px;opacity:.8;margin-top:12px}
+.cta-band{text-align:center;padding:50px 32px;background:var(--bg)}
+.cta-band h3{font-family:Fraunces,serif;font-size:28px;margin-bottom:14px}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea,select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer.sf{padding:26px 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* Notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:70px}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.note h4{font-size:15px;margin-bottom:10px;color:var(--accent)}
+.note ul{list-style:none;font-size:14px;color:var(--muted)}
+.note li{padding:5px 0 5px 22px;position:relative}
+.note li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.seo{background:#fff;border:1px dashed var(--accent2);border-radius:10px;padding:14px 16px;font-size:13px;margin:0 32px 30px;color:var(--muted)}
+.seo b{color:var(--ink)}
+.closing{text-align:center;padding:10px 0 70px}
+.closing h2{font-family:Fraunces,serif;font-size:30px;margin-bottom:10px}
+.closing p{color:var(--muted);margin-bottom:20px}
+@media(max-width:800px){.hero,.two{grid-template-columns:1fr}.grid3,.notes{grid-template-columns:1fr}.after nav ul{gap:14px;font-size:13px}.after nav{flex-wrap:wrap;gap:10px;padding:16px}.hero,.sec{padding:40px 18px}.quote{margin:0 18px 40px}.seo{margin:0 18px 24px}}
+</style>
+</head>
+<body>
+<div class="topbar">Refresh concept by <b>Patricia</b> for an outdated 2 to 4 page Squarespace site. Toggle Before and After below.</div>
+
+<section class="intro wrap">
+  <h1>Same content. A site people trust in 5 seconds.</h1>
+  <p>This shows how I'd take a dated Squarespace site and rebuild it into a modern, clean 4-page layout that keeps your content, improves search visibility and stays easy for you to edit.</p>
+  <div class="toggle"><button id="bBtn" onclick="show('before')">Before</button><button id="aBtn" class="on" onclick="show('after')">After</button></div>
+</section>
+
+<div class="wrap">
+<div class="frame">
+  <div class="chrome"><span></span><span></span><span></span><em>yourbusiness.com</em></div>
+
+  <!-- BEFORE -->
+  <div class="before" id="before">
+    <div class="bnav"><a>Home</a><a>About Us</a><a>Services</a><a>Contact</a><a>Links</a></div>
+    <div class="bhero"><h2>Welcome to Our Website!</h2><p>We have been serving the community since 2009.</p></div>
+    <div class="bbody">
+      <p>Thank you for visiting. We offer a wide range of services for residential and commercial customers. Our team is dedicated to quality and customer satisfaction. Please browse our pages to learn more about what we do and how we can help you with your needs. We look forward to working with you.</p>
+      <p>Services: consulting, planning, installation, maintenance, support, and more. Call us today or send an email for more information. Office hours Monday through Friday.</p>
+      <p>Copyright 2016. All rights reserved.</p>
+    </div>
+    <div class="issues"><b>What's holding it back:</b>
+      <ul><li>Generic headline says nothing about what you do or who it's for</li><li>No clear button or next step for visitors</li><li>Wall of text, no proof (reviews, numbers, photos)</li><li>Missing page titles and descriptions for Google</li><li>Cramped on mobile, old Squarespace 7.0 template</li></ul></div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="after" id="after">
+    <nav>
+      <div class="logo">Your Business</div>
+      <ul id="tabs"><li class="on" onclick="pg(0)">Home</li><li onclick="pg(1)">About</li><li onclick="pg(2)">Services</li><li onclick="pg(3)">Contact</li></ul>
+      <a class="btn" onclick="pg(3)">Get a Quote</a>
+    </nav>
+
+    <!-- HOME -->
+    <div class="page on">
+      <div class="seo"><b>SEO:</b> Title "Your Service in Your City | Your Business" · Meta description under 155 characters · one H1 · image alt text · clean URL</div>
+      <div class="hero">
+        <div><h2>Reliable [your service] for homes and businesses in [your city].</h2>
+        <p>One clear sentence on the result you deliver and why people choose you. Visitors know what you do before they scroll.</p>
+        <div class="ctas"><a class="btn" onclick="pg(3)">Book a Free Consultation</a><a class="btn ghost" onclick="pg(2)">See Services</a></div></div>
+        <div class="img"></div>
+      </div>
+      <div class="trust"><div><b>15+ yrs</b>in business</div><div><b>4.9 ★</b>Google rating</div><div><b>500+</b>clients served</div><div><b>Licensed</b>and insured</div></div>
+      <div class="sec"><h3>What we do</h3><p class="lead">Your core services, kept from the current site, rewritten to be scannable.</p>
+        <div class="grid3"><div class="card"><h4>Service one</h4><p>Short benefit-led description in two lines.</p></div><div class="card"><h4>Service two</h4><p>Short benefit-led description in two lines.</p></div><div class="card"><h4>Service three</h4><p>Short benefit-led description in two lines.</p></div></div></div>
+      <div class="quote">"Real review from a happy client goes here, short and specific."<small>Client name, City</small></div>
+      <div class="cta-band"><h3>Ready to get started?</h3><a class="btn" onclick="pg(3)">Contact Us Today</a></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page">
+      <div class="sec two"><div><h3>The story behind the business</h3><p class="lead">Your existing About content, tightened into a story: who you are, why you started, what you stand for.</p><p style="color:var(--muted);font-size:15px">A friendly team photo and 2 short paragraphs build more trust than a long block of text. This page answers "can I trust these people?"</p></div><div class="hero" style="padding:0"><div class="img" style="width:100%"></div></div></div>
+      <div class="sec" style="padding-top:0"><div class="grid3"><div class="card"><div class="n">01</div><h4>Value one</h4><p>What clients can count on.</p></div><div class="card"><div class="n">02</div><h4>Value two</h4><p>What clients can count on.</p></div><div class="card"><div class="n">03</div><h4>Value three</h4><p>What clients can count on.</p></div></div></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="page">
+      <div class="sec"><h3>Services</h3><p class="lead">Each service gets its own block with a heading Google can read and a button to act on.</p>
+        <div class="grid3"><div class="card"><div class="n">$</div><h4>Service one</h4><p>Who it's for, what's included, typical timeline.</p><br><a class="btn ghost" onclick="pg(3)">Ask about this</a></div><div class="card"><div class="n">$$</div><h4>Service two</h4><p>Who it's for, what's included, typical timeline.</p><br><a class="btn ghost" onclick="pg(3)">Ask about this</a></div><div class="card"><div class="n">$$$</div><h4>Service three</h4><p>Who it's for, what's included, typical timeline.</p><br><a class="btn ghost" onclick="pg(3)">Ask about this</a></div></div></div>
+      <div class="sec" style="padding-top:0"><h3>How it works</h3><div class="grid3"><div class="card"><div class="n">1</div><h4>Reach out</h4><p>Quick form or call.</p></div><div class="card"><div class="n">2</div><h4>Get a plan</h4><p>Clear quote, no surprises.</p></div><div class="card"><div class="n">3</div><h4>We deliver</h4><p>On time, with follow-up.</p></div></div></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page">
+      <div class="sec two"><div><h3>Let's talk</h3><p class="lead">A short form converts better than an email link. Submissions go straight to your inbox.</p>
+        <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--accent);font-weight:600&quot;>Thanks! We will reply within 1 business day.</p>'"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>What do you need help with?</option><option>Service one</option><option>Service two</option><option>Service three</option></select><textarea rows="4" placeholder="Tell us a little about your project"></textarea><button class="btn">Send Message</button></form></div>
+        <div class="card"><h4>Visit or call</h4><p>123 Main Street, Your City<br>(555) 123-4567<br>hello@yourbusiness.com<br><br>Mon to Fri, 9am to 5pm</p><br><p style="font-size:13px">Google Map block + Local Business schema for local search.</p></div></div>
+    </div>
+
+    <footer class="sf"><span>© Your Business</span><span>Home · About · Services · Contact</span></footer>
+  </div>
+</div>
+
+<div class="notes">
+  <div class="note"><h4>1. Review first</h4><ul><li>Audit current pages and content</li><li>Keep what works, cut what doesn't</li><li>Short list of fixes before I build</li></ul></div>
+  <div class="note"><h4>2. Modern refresh</h4><ul><li>Squarespace 7.1, clean layout</li><li>Clear headline and buttons</li><li>Fast and mobile-first</li></ul></div>
+  <div class="note"><h4>3. Easy to maintain</h4><ul><li>SEO titles, descriptions, alt text</li><li>Native sections you can edit</li><li>Short recorded walkthrough video</li></ul></div>
+</div>
+
+<div class="closing"><h2>Want this for your site?</h2><p>Send me your current link and I'll map your real content into this layout.</p><span class="btn">Patricia, Squarespace Designer</span></div>
+</div>
+
+<script>
+function show(v){document.getElementById('before').style.display=v==='before'?'block':'none';document.getElementById('after').style.display=v==='after'?'block':'none';bBtn.classList.toggle('on',v==='before');aBtn.classList.toggle('on',v==='after')}
+function pg(i){document.querySelectorAll('.page').forEach((p,k)=>p.classList.toggle('on',k===i));document.querySelectorAll('#tabs li').forEach((t,k)=>t.classList.toggle('on',k===i));if(document.getElementById('after').style.display==='none')show('after')}
+</script>
+</body>
+</html>
