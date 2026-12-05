@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toon My Crew | Order Workflow and Print Gate Concept</title>
+<meta name="description" content="Concept for Toon My Crew: personalized artwork order workflow, proof approval gate, duplicate webhook protection and storefront preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b2e;--muted:#64627a;--bg:#f7f5ff;--card:#fff;--line:#e6e2f5;--pri:#6a4cff;--pri2:#ff6fa5;--ok:#1f9d6b;--warn:#e7a01b;--bad:#d64545;--sun:#ffd34d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.top{background:var(--ink);color:#d8d4f2;text-align:center;font-size:13px;padding:10px 14px}
+.top b{color:var(--sun)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.tabs{display:flex;gap:8px;justify-content:center;padding:18px 0 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;font:600 14px Inter;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.view{display:none;padding:30px 0 70px}.view.on{display:block}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.1}
+.head{text-align:center;max-width:760px;margin:0 auto 30px}
+.head h1{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.head p{color:var(--muted)}
+/* storefront */
+.store{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(60,40,140,.12);border:1px solid var(--line)}
+.s-ann{background:var(--pri);color:#fff;text-align:center;font-size:12px;font-weight:600;padding:8px}
+.s-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;border-bottom:1px solid var(--line)}
+.s-logo{font-family:"Baloo 2";font-weight:800;font-size:24px}
+.s-logo span{color:var(--pri2)}
+.s-nav nav{display:flex;gap:20px;font-size:14px;font-weight:500;color:var(--muted)}
+.s-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;padding:46px 30px;align-items:center;background:linear-gradient(135deg,#fff,#f3efff)}
+.s-hero h2{font-size:clamp(32px,4vw,50px);margin-bottom:12px}
+.s-hero h2 span{color:var(--pri)}
+.s-hero p{color:var(--muted);margin-bottom:20px;max-width:440px}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:13px 22px;font:700 14px Inter;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri);margin-left:8px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba div{aspect-ratio:4/5;border-radius:16px;position:relative;overflow:hidden}
+.ba .ph{background:linear-gradient(160deg,#cfd6e0,#8e9bb0)}
+.ba .art{background:radial-gradient(circle at 50% 40%,#ffe39a,#ff9fc4 55%,#8f7bff)}
+.ba span{position:absolute;bottom:10px;left:10px;background:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:4px 10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:30px}
+.st{background:var(--bg);border-radius:14px;padding:18px}
+.st b{display:block;font-family:"Baloo 2";font-size:28px;color:var(--pri);line-height:1}
+.st h4{margin:6px 0 4px;font-size:15px}
+.st p{font-size:13px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 30px 34px}
+.op{border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
+.op small{color:var(--muted);display:block}
+.op b{font-size:18px}
+.op em{font-style:normal;font-size:11px;background:var(--sun);border-radius:999px;padding:2px 8px;font-weight:700}
+/* workflow */
+.flow{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 0 #ebe7fb}
+.card h3{font-size:22px;margin-bottom:6px}
+.card>p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.order{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.order b{display:block}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pipe span{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#efedf8;color:var(--muted)}
+.pipe span.done{background:#e3f6ee;color:var(--ok)}
+.pipe span.cur{background:var(--pri);color:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.acts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font:600 13px Inter;cursor:pointer;text-align:left}
+.acts button:hover{border-color:var(--pri)}
+.acts button small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.gate{border-radius:12px;padding:14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.gate.lock{background:#fdecec;color:var(--bad)}
+.gate.open{background:#e3f6ee;color:var(--ok)}
+.gate i{font-style:normal;font-size:20px}
+.state{font-family:"JetBrains Mono",monospace;font-size:12px;background:#1d1b2e;color:#cfc9ff;border-radius:12px;padding:14px;line-height:1.7;margin-top:14px;white-space:pre-wrap}
+.log{font-family:"JetBrains Mono",monospace;font-size:12px;background:#0f0e1a;color:#cfd3e6;border-radius:12px;padding:14px;height:330px;overflow:auto;line-height:1.6}
+.log .ok{color:#59d6a0}.log .bad{color:#ff8b8b}.log .warn{color:#ffd37a}.log .dim{color:#7b7aa0}
+.rules{margin-top:16px}
+.rules li{list-style:none;font-size:14px;padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.rules li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.reset{background:none;border:0;color:var(--pri);font:600 13px Inter;cursor:pointer;margin-top:10px}
+/* plan */
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.m b{color:var(--pri);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.m h4{font-size:16px;margin:6px 0}
+.m p{font-size:13px;color:var(--muted)}
+.m .pr{font-family:"Baloo 2";font-size:24px;color:var(--ink);margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#efedf8;color:var(--muted)}
+.tag.p1{background:#e3f6ee;color:var(--ok)}.tag.p2{background:#fff4dc;color:#a87300}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
+@media(max-width:900px){.s-hero,.flow,.two{grid-template-columns:1fr}.steps,.opts,.ms{grid-template-columns:1fr 1fr}.s-nav nav{display:none}}
+</style>
+</head>
+<body>
+<div class="top">Concept by <b>Patricia</b> for Toon My Crew. Open <b>Order workflow</b> and try to send unapproved art to the printer.</div>
+<div class="wrap">
+<div class="tabs"><button class="on" data-v="flow">Order workflow + print gate</button><button data-v="store">Storefront preview</button><button data-v="plan">Plan, apps and phases</button></div>
+
+<!-- WORKFLOW -->
+<section class="view on" id="flow">
+  <div class="head"><h1>Unapproved art never reaches the printer.</h1><p>Every artwork line has one state and one approved file version. The print step only runs when both match, and every webhook is processed once. Click through the actions below, including the ones that should fail.</p></div>
+  <div class="flow">
+    <div class="card">
+      <h3>Order #1042 · Premium canvas, 2 people + 1 pet</h3>
+      <div class="order"><div><b>Line item</b>16x20 canvas · Watercolor style</div><div><b>Photos</b>3 uploaded, consent ✓</div><div><b>Fulfillment</b><span id="hold">On hold</span></div></div>
+      <div class="pipe" id="pipe"></div>
+      <div class="acts">
+        <button onclick="act('upload')">Artist uploads proof<small>creates a new file version</small></button>
+        <button onclick="act('qc')">Pass quality check<small>likeness, crop, print DPI</small></button>
+        <button onclick="act('send')">Send proof to customer<small>private link, no download</small></button>
+        <button onclick="act('approve')">Customer approves<small>locks approved version</small></button>
+        <button onclick="act('revise')">Customer asks for revision<small>new version, approval reset</small></button>
+        <button onclick="act('print')">Send to print partner<small>only if gate is open</small></button>
+        <button onclick="act('dup')">Replay same webhook<small>simulates double delivery</small></button>
+        <button onclick="act('early')">Force early fulfillment<small>staff mistake</small></button>
+      </div>
+      <div class="gate lock" id="gate"><i>🔒</i><span>Print gate closed: no approved file yet</span></div>
+      <div class="state" id="st"></div>
+      <button class="reset" onclick="reset()">↺ Reset demo</button>
+    </div>
+    <div class="card">
+      <h3>Event log</h3>
+      <p>What the backend records. Duplicate and blocked events are logged, never acted on twice.</p>
+      <div class="log" id="log"></div>
+      <ul class="rules">
+        <li>Physical lines get a Shopify fulfillment hold at checkout, released only after approval</li>
+        <li>Print order requires <b>status = approved</b> and <b>file version = approved version</b></li>
+        <li>Any revision creates a new version and clears approval, so the gate closes again</li>
+        <li>Webhook IDs are stored, so a second delivery is ignored</li>
+        <li>Print API call uses an idempotency key: order line + file version</li>
+        <li>Failures go to an exception queue with manual override, logged with who and why</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STOREFRONT -->
+<section class="view" id="store">
+  <div class="head"><h1>Storefront preview direction</h1><p>Mobile-first, built on your existing draft theme and artwork. Placeholders below are swapped for your approved examples.</p></div>
+  <div class="store">
+    <div class="s-ann">Express digital in 48 hours · Free proof before we print</div>
+    <div class="s-nav"><div class="s-logo">Toon<span>My</span>Crew</div><nav><span>Portraits</span><span>Caricatures</span><span>Pets</span><span>How It Works</span><span>FAQ</span></nav><span style="font-weight:600">Cart (0)</span></div>
+    <div class="s-hero">
+      <div><h2>Your crew, <span>hand-painted</span>. Pets too.</h2><p>Upload a few photos, pick a style, approve your proof. Get a digital file, a print or a canvas that actually looks like them.</p><a class="btn">Start my portrait</a><a class="btn alt">See examples</a></div>
+      <div class="ba"><div class="ph"><span>Your photo</span></div><div class="art"><span>Your portrait</span></div></div>
+    </div>
+    <div class="steps"><div class="st"><b>1</b><h4>Choose a style</h4><p>Portrait or caricature, people and pets</p></div><div class="st"><b>2</b><h4>Upload photos</h4><p>Secure multi-photo upload on any phone</p></div><div class="st"><b>3</b><h4>Approve your proof</h4><p>Revisions until it looks right</p></div><div class="st"><b>4</b><h4>Get it delivered</h4><p>Private download or printed and shipped</p></div></div>
+    <div class="opts"><div class="op"><small>Express digital</small><b>Fast file</b><br><small>Human checked, private delivery</small></div><div class="op"><small>Premium digital</small><b>With proof</b> <em>Popular</em><br><small>Approve before final file</small></div><div class="op"><small>Print</small><b>Art print</b><br><small>Made from your approved file</small></div><div class="op"><small>Canvas</small><b>Gallery canvas</b><br><small>Add extra people or pets</small></div></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="view" id="plan">
+  <div class="head"><h1>Phase 1 fits the $3,000 budget</h1><p>Launch-ready first. Advanced automation priced separately so you only add it once orders are flowing. Exact app fees confirmed in the audit.</p></div>
+  <div class="ms">
+    <div class="m"><b>Milestone 1 · Week 1</b><h4>Audit and stack</h4><p>Store and app audit, stack, costs, scope, acceptance tests</p><div class="pr">$400</div></div>
+    <div class="m"><b>Milestone 2 · Weeks 2 to 3</b><h4>Storefront preview</h4><p>Unpublished mobile-first theme, catalog, variants and add-ons</p><div class="pr">$900</div></div>
+    <div class="m"><b>Milestone 3 · Weeks 3 to 5</b><h4>Intake, queue and print gate</h4><p>Photo intake, team queue, proof approvals, print partner, test orders</p><div class="pr">$1,300</div></div>
+    <div class="m"><b>Milestone 4 · Week 6</b><h4>Handoff</h4><p>Docs, app inventory, training video, 30 days bug-fix support</p><div class="pr">$400</div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>What's in phase 1 vs later</h3>
+      <table class="tbl"><tr><th>Item</th><th>Phase</th></tr>
+      <tr><td>Storefront, catalog, add-ons, policies</td><td><span class="tag p1">Phase 1</span></td></tr>
+      <tr><td>Multi-photo intake tied to order line, consent, deletion</td><td><span class="tag p1">Phase 1</span></td></tr>
+      <tr><td>Team queue, proofs, revisions, approval gate</td><td><span class="tag p1">Phase 1</span></td></tr>
+      <tr><td>Print partner, tracking, damage replacement flow</td><td><span class="tag p1">Phase 1</span></td></tr>
+      <tr><td>Checkout, notifications, analytics, Meta CAPI</td><td><span class="tag p1">Phase 1</span></td></tr>
+      <tr><td>AI artwork drafts with human fallback</td><td><span class="tag p2">Phase 2</span></td></tr>
+      <tr><td>AI likeness and print-quality checks</td><td><span class="tag p2">Phase 2</span></td></tr>
+      <tr><td>Affiliate tracking, social content approvals</td><td><span class="tag p2">Phase 2</span></td></tr>
+      <tr><td>Ready-made downloads, mugs, keychains</td><td><span class="tag p2">Phase 2</span></td></tr></table></div>
+    <div class="card"><h3>Customer photo handling</h3>
+      <ul class="rules">
+        <li>Uploads go to private storage, never public Shopify files</li>
+        <li>Signed, expiring links for staff and proofs</li>
+        <li>Consent checkbox recorded with the order</li>
+        <li>Photos only sent to AI vendors you approve in writing</li>
+        <li>Auto-delete after delivery window, plus delete on request</li>
+        <li>Limited collaborator access, owner keeps every account</li>
+      </ul>
+      <h3 style="margin-top:18px">How I use AI in development</h3>
+      <ul class="rules">
+        <li>Drafting code, tests and docs faster</li>
+        <li>Every AI change reviewed, tested on a dev store, then committed</li>
+        <li>No customer data in AI tools during development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="foot">Concept by Patricia · Not affiliated with any print partner or app</div>
+</div>
+
+<script>
+const stages=['Paid','Intake complete','In artwork','Quality check','Proof sent','Approved','Sent to print'];
+let s,logEl=document.getElementById('log');
+function reset(){s={stage:1,ver:0,approvedVer:null,printed:false,seen:new Set()};logEl.innerHTML='';L('dim','order/paid webhook wh_88f1 received');L('ok','Fulfillment hold applied to physical line');L('ok','Intake complete: 3 photos, consent recorded');draw()}
+function L(c,t){const d=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});logEl.innerHTML+=`<div class="${c}">[${d}] ${t}</div>`;logEl.scrollTop=1e5}
+function draw(){
+ pipe.innerHTML=stages.map((x,i)=>`<span class="${i<s.stage?'done':i===s.stage?'cur':''}">${x}</span>`).join('');
+ const open=s.approvedVer!==null&&s.approvedVer===s.ver&&!s.printed;
+ gate.className='gate '+(open||s.printed?'open':'lock');
+ gate.innerHTML=s.printed?'<i>📦</i><span>Printed from approved v'+s.approvedVer+'. Gate locked against reprints.</span>':open?'<i>🔓</i><span>Print gate open: v'+s.ver+' is approved</span>':'<i>🔒</i><span>Print gate closed: '+(s.ver===0?'no proof yet':s.approvedVer===null?'v'+s.ver+' not approved':'approved v'+s.approvedVer+' is outdated, current is v'+s.ver)+'</span>';
+ hold.textContent=s.printed?'Released, in production':'On hold';
+ st.textContent=`line_item: 1042-1\nstatus: "${stages[s.stage].toLowerCase().replace(/ /g,'_')}"\ncurrent_file_version: ${s.ver||'null'}\napproved_file_version: ${s.approvedVer??'null'}\nprint_job: ${s.printed?'"pj_1042-1-v'+s.approvedVer+'"':'null'}`;
+}
+function act(a){
+ if(s.printed&&a!=='dup'&&a!=='print'){L('warn','Order already in production. Change requests go to the exception queue.');return}
+ if(a==='upload'){s.ver++;s.approvedVer=null;s.stage=Math.max(s.stage,2);s.stage=3;L('ok','Proof v'+s.ver+' uploaded by artist. Approval cleared.')}
+ if(a==='qc'){if(!s.ver){L('bad','QC blocked: no proof uploaded');return}s.stage=Math.max(s.stage,3);s.stage=4;L('ok','QC passed for v'+s.ver+' (likeness, crop, 300 DPI at 16x20)')}
+ if(a==='send'){if(s.stage<4){L('bad','Cannot send proof: QC not passed');return}s.stage=5;L('ok','Private proof link sent for v'+s.ver+' (expires in 7 days)')}
+ if(a==='approve'){if(s.stage<5){L('bad','Approval rejected: customer has not received a proof');return}s.approvedVer=s.ver;s.stage=6;L('ok','Customer approved v'+s.ver+'. approved_file_version = '+s.ver)}
+ if(a==='revise'){if(!s.ver){L('bad','No proof to revise');return}s.ver++;s.approvedVer=null;s.stage=3;L('warn','Revision requested. New file v'+s.ver+' created, approval reset, back to QC.')}
+ if(a==='print'){
+   const key='1042-1-v'+s.ver;
+   if(s.printed){L('warn','Print call ignored: idempotency key pj_'+key+' already used');return}
+   if(s.approvedVer===null){L('bad','BLOCKED: v'+s.ver+' has no customer approval. Nothing sent to printer.');return}
+   if(s.approvedVer!==s.ver){L('bad','BLOCKED: approved v'+s.approvedVer+' does not match current v'+s.ver);return}
+   s.printed=true;s.stage=7;L('ok','Fulfillment hold released. Print job pj_'+key+' created with approved file v'+s.ver)}
+ if(a==='dup'){const id='wh_approval_'+s.ver;if(s.seen.has(id)){L('warn','Duplicate webhook '+id+' ignored (already processed)')}else{s.seen.add(id);L('dim','Webhook '+id+' processed and stored');L('dim','Click again to replay the same delivery')}}
+ if(a==='early'){if(s.approvedVer===null||s.approvedVer!==s.ver){L('bad','BLOCKED: fulfillment hold is active until the current version is approved. Logged to exception queue.')}else{L('dim','No action needed, use Send to print partner')}}
+ draw()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v))});
+reset();
+</script>
+</body>
+</html>
