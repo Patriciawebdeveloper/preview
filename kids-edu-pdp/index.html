@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Educational Brand | Product Page Redesign Concept</title>
+<meta name="description" content="Mobile-first, conversion-focused product page concept for an established children's educational products brand on Shopify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a44;--muted:#5d6782;--bg:#fffaf3;--card:#fff;--line:#efe6d8;--sun:#ffb648;--leaf:#3f9b7a;--sky:#5b8def;--coral:#ff7a6b;--cream:#fff3e0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#eef1f7;line-height:1.5}
+.top{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:10px 14px}
+.top b{color:var(--sun)}
+.intro{max-width:1100px;margin:0 auto;padding:40px 20px 10px;text-align:center}
+.intro h1{font-family:Fraunces,serif;font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:10px}
+.intro p{color:var(--muted);max-width:640px;margin:0 auto}
+.stage{display:grid;grid-template-columns:400px 1fr;gap:40px;max-width:1140px;margin:30px auto 60px;padding:0 20px;align-items:start}
+.phone{background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 70px rgba(31,42,68,.25);position:sticky;top:20px}
+.screen{background:var(--bg);border-radius:34px;height:780px;overflow-y:auto;position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.ann{background:var(--leaf);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:8px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:Fraunces,serif;font-size:21px;font-weight:700}
+.brand span{color:var(--sun)}
+.ic{font-size:13px;font-weight:700;color:var(--muted)}
+.gal{position:relative;aspect-ratio:1;background:linear-gradient(150deg,#ffe2b8,#ffc98a 50%,#ffb15e);display:flex;align-items:center;justify-content:center}
+.book{width:58%;aspect-ratio:3/4;background:linear-gradient(160deg,#5b8def,#3c6bd1);border-radius:8px 14px 14px 8px;box-shadow:10px 14px 0 rgba(0,0,0,.12),inset 10px 0 0 rgba(0,0,0,.15);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:16px;transform:rotate(-5deg)}
+.book b{font-family:Fraunces,serif;font-size:22px;line-height:1.1}
+.book small{font-size:11px;margin-top:8px;opacity:.85}
+.badge{position:absolute;background:#fff;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.b1{top:14px;left:14px;color:var(--leaf)}.b2{bottom:14px;right:14px;color:var(--coral)}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d9cfbf}.dots i:first-child{background:var(--ink);width:18px;border-radius:4px}
+.pd{padding:14px 18px}
+.stars{font-size:13px;color:var(--muted);font-weight:700}
+.stars span{color:var(--sun);letter-spacing:1px}
+.pd h2{font-family:Fraunces,serif;font-size:24px;line-height:1.15;margin:6px 0}
+.sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.ages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ages span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.bens{list-style:none;margin-bottom:16px}
+.bens li{font-size:14px;padding:5px 0 5px 26px;position:relative;font-weight:600}
+.bens li:before{content:"✓";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--leaf);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.offers{display:grid;gap:8px;margin-bottom:12px}
+.of{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;position:relative;font-family:inherit;text-align:left;color:inherit}
+.of.on{border-color:var(--sky);background:#f3f7ff}
+.of .l b{display:block;font-size:15px}
+.of .l small{color:var(--muted);font-size:12px}
+.of .r{text-align:right;font-weight:800}
+.of .r s{display:block;color:#a3a9ba;font-weight:600;font-size:12px}
+.pop{position:absolute;top:-9px;right:12px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+.cta{width:100%;background:var(--coral);color:#fff;border:0;border-radius:14px;padding:16px;font:800 16px Nunito;cursor:pointer;box-shadow:0 6px 0 #e05f50;margin:4px 0 10px}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #e05f50}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px}
+.trust b{display:block;font-size:16px}
+.sec{padding:22px 18px;border-top:8px solid #f6efe3}
+.sec h3{font-family:Fraunces,serif;font-size:20px;margin-bottom:12px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wy{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}
+.wy i{font-style:normal;font-size:22px}
+.wy b{display:block;font-size:13px;margin:4px 0 2px}
+.wy small{color:var(--muted);font-size:12px}
+.ugc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.ugc div{min-width:120px;aspect-ratio:9/14;border-radius:14px;background:linear-gradient(170deg,#c9dafc,#8eb0f5);position:relative;flex-shrink:0}
+.ugc div:nth-child(2){background:linear-gradient(170deg,#ffd9c9,#ff9e8a)}.ugc div:nth-child(3){background:linear-gradient(170deg,#cbeedd,#7cc8a6)}
+.ugc div:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;font-size:14px}
+.rv .s{color:var(--sun);font-size:13px}
+.rv small{color:var(--muted);font-size:12px;display:block;margin-top:6px;font-weight:700}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:14px;overflow:hidden}
+.cmp td,.cmp th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{background:var(--cream);font-size:12px}
+.cmp .us{color:var(--leaf);font-weight:800}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--sky);font-weight:800}
+details[open] summary:after{content:"−"}
+details p{font-size:13px;color:var(--muted);margin-top:8px}
+.guar{background:var(--leaf);color:#fff;border-radius:16px;padding:18px;text-align:center}
+.guar b{font-family:Fraunces,serif;font-size:20px;display:block;margin-bottom:4px}
+.guar small{opacity:.9;font-size:13px}
+.foot{padding:20px 18px 90px;font-size:12px;color:var(--muted);text-align:center}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:.25s;z-index:6}
+.sticky.on{transform:none}
+.sticky .p{font-weight:800;font-size:15px;line-height:1.1}
+.sticky .p small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.sticky .cta{margin:0;padding:12px;font-size:14px;box-shadow:0 4px 0 #e05f50}
+.toast{position:absolute;top:70px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:.25s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* right column */
+.side h2{font-family:Fraunces,serif;font-size:26px;margin-bottom:6px}
+.side>p{color:var(--muted);margin-bottom:22px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 2px 0 #e3e6ee}
+.card h4{font-size:16px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.card h4 em{font-style:normal;background:var(--ink);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.card ul{list-style:none}
+.card li{padding:5px 0 5px 22px;position:relative;font-size:14px;color:var(--muted)}
+.card li:before{content:"→";position:absolute;left:0;color:var(--coral);font-weight:800}
+.card li b{color:var(--ink)}
+.palette{display:flex;gap:8px;margin-top:8px}
+.palette div{flex:1;height:44px;border-radius:10px;display:flex;align-items:flex-end;padding:4px 6px;font-size:10px;font-weight:700;color:#fff}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tl div{background:var(--cream);border-radius:12px;padding:12px;font-size:13px}
+.tl b{display:block;color:var(--coral);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.phone{position:relative;top:0;max-width:400px;margin:0 auto}.tl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">Product page concept by <b>Patricia</b> for an established kids' educational brand. Scroll inside the phone, pick an offer, tap Add to Cart.</div>
+
+<section class="intro">
+  <h1>Keep what converts. Make it look like a brand parents trust.</h1>
+  <p>A mobile-first product page built for Meta ad traffic: same proven offer, cleaner brand, stronger proof, fewer reasons to hesitate.</p>
+</section>
+
+<div class="stage">
+  <div class="phone"><div class="screen" id="scr">
+    <div class="toast" id="toast">Added to cart 🎉</div>
+    <div class="ann">FREE SHIPPING ON 2+ · 30-DAY HAPPY KIDS GUARANTEE</div>
+    <div class="hdr"><span class="ic">☰</span><span class="brand">Bright<span>Nest</span></span><span class="ic">Cart (<span id="cc">0</span>)</span></div>
+    <div class="gal"><div class="book"><b>My First<br>Learning Kit</b><small>Letters · Numbers · Shapes</small></div><span class="badge b1">Teacher designed</span><span class="badge b2">Ages 3 to 6</span></div>
+    <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pd">
+      <div class="stars"><span>★★★★★</span> 4.9 · 3,200+ happy families</div>
+      <h2>Screen-free learning they'll actually ask for</h2>
+      <div class="sub">Builds early reading and math skills in 15 minutes of play a day.</div>
+      <div class="ages"><span>Ages 3 to 6</span><span>Preschool ready</span><span>Screen-free</span></div>
+      <ul class="bens"><li>Matches what they learn in preschool</li><li>Reusable pages, wipe-clean pen included</li><li>Loved by parents, gifted by grandparents</li></ul>
+      <div class="offers" id="offers">
+        <button class="of" data-i="0"><div class="l"><b>1 Kit</b><small>Perfect to try</small></div><div class="r">$29.99</div></button>
+        <button class="of on" data-i="1"><span class="pop">MOST POPULAR</span><div class="l"><b>2 Kits</b><small>One for home, one to gift · Free shipping</small></div><div class="r">$49.99<s>$59.98</s></div></button>
+        <button class="of" data-i="2"><div class="l"><b>3 Kits</b><small>Siblings or classroom · Free shipping</small></div><div class="r">$64.99<s>$89.97</s></div></button>
+      </div>
+      <button class="cta" id="cta" onclick="add()">Add to Cart · $49.99</button>
+      <div class="trust"><div><b>🚚</b>Ships in 24h</div><div><b>💛</b>30-day guarantee</div><div><b>🔒</b>Secure checkout</div></div>
+    </div>
+    <div class="sec"><h3>Why parents choose us</h3><div class="why"><div class="wy"><i>🧠</i><b>Built by teachers</b><small>Aligned with early-years goals</small></div><div class="wy"><i>📵</i><b>Screen-free</b><small>Real focus, real play</small></div><div class="wy"><i>♻️</i><b>Reusable</b><small>Wipe clean, use again</small></div><div class="wy"><i>🎁</i><b>Gift ready</b><small>Grandparents' favorite</small></div></div></div>
+    <div class="sec"><h3>See it in real homes</h3><div class="ugc"><div></div><div></div><div></div></div></div>
+    <div class="sec"><h3>What families say</h3>
+      <div class="rv"><div class="s">★★★★★</div>Real review goes here: the child, the age, the result.<small>Verified buyer · Mom of 2</small></div>
+      <div class="rv"><div class="s">★★★★★</div>Real review goes here: the child, the age, the result.<small>Verified buyer · Grandma</small></div></div>
+    <div class="sec"><h3>Compared to tablets and apps</h3><table class="cmp"><tr><th></th><th>Our kit</th><th>Apps</th></tr><tr><td>Screen-free</td><td class="us">✓</td><td>✕</td></tr><tr><td>Builds focus</td><td class="us">✓</td><td>✕</td></tr><tr><td>Hands-on writing</td><td class="us">✓</td><td>✕</td></tr><tr><td>One-time price</td><td class="us">✓</td><td>Subscriptions</td></tr></table></div>
+    <div class="sec"><h3>Questions parents ask</h3>
+      <details open><summary>Is it right for my child's age?</summary><p>Designed for 3 to 6. Each kit starts easy and grows with them.</p></details>
+      <details><summary>How long does shipping take?</summary><p>Ships within 24 hours. Most US orders arrive in 3 to 5 days.</p></details>
+      <details><summary>What if my child doesn't like it?</summary><p>Send it back within 30 days for a full refund. No questions.</p></details></div>
+    <div class="sec"><div class="guar"><b>The Happy Kids Guarantee</b><small>Try it for 30 days. If they're not learning and smiling, we'll refund you.</small></div></div>
+    <div class="foot">© BrightNest (placeholder brand) · Concept by Patricia</div>
+    <div class="sticky" id="sticky"><div class="p" id="sp">$49.99<small>2 Kits · Free shipping</small></div><button class="cta" onclick="add()">Add to Cart</button></div>
+  </div></div>
+
+  <div class="side">
+    <h2>How I'd elevate a store that already sells</h2>
+    <p>The rule: protect what converts, then raise trust and brand. Every change is mocked up, approved, and built on an unpublished theme.</p>
+    <div class="card"><h4><em>1</em>Audit before design</h4><ul><li>Map what the current page does well: <b>offer, headline, ad angle</b></li><li>Check speed, mobile layout, apps, tracking events</li><li>Prioritized list: <b>keep, improve, remove</b></li></ul></div>
+    <div class="card"><h4><em>2</em>Brand system for parents and grandparents</h4><ul><li>Warm, friendly, trustworthy palette and type</li><li>Icons and badges reused across every page</li><li>Reusable sections for future products</li></ul>
+      <div class="palette"><div style="background:#1f2a44">Ink</div><div style="background:#ff7a6b">Coral</div><div style="background:#ffb648">Sun</div><div style="background:#3f9b7a">Leaf</div><div style="background:#5b8def">Sky</div></div></div>
+    <div class="card"><h4><em>3</em>Product page that matches the ad</h4><ul><li><b>Above the fold:</b> benefit headline, ages, stars, offer and CTA on one screen</li><li>Bundle offers with a clear "most popular" anchor</li><li>UGC videos, real reviews, comparison vs apps</li><li>FAQ that answers objections, guarantee near checkout</li><li>Sticky add to cart on mobile</li></ul></div>
+    <div class="card"><h4><em>4</em>Safe rollout</h4><ul><li>Unpublished theme only, no live changes without approval</li><li>Tracking, Meta pixel and events verified before and after</li><li>Cross-device QA, then launch and 14 days of support</li></ul></div>
+    <div class="card"><h4>Timeline (about 3 to 4 weeks)</h4><div class="tl"><div><b>Week 1</b>Audit + brand direction</div><div><b>Week 2</b>Mockups for approval</div><div><b>Week 3</b>Build product page + homepage</div><div><b>Week 4</b>Supporting pages, QA, launch</div></div></div>
+  </div>
+</div>
+
+<script>
+const O=[["$29.99","1 Kit"],["$49.99","2 Kits · Free shipping"],["$64.99","3 Kits · Free shipping"]];let n=0;
+document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{document.querySelectorAll('.of').forEach(x=>x.classList.remove('on'));b.classList.add('on');const o=O[b.dataset.i];cta.textContent='Add to Cart · '+o[0];sp.innerHTML=o[0]+'<small>'+o[1]+'</small>'});
+function add(){cc.textContent=++n;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1400)}
+scr.addEventListener('scroll',()=>sticky.classList.toggle('on',scr.scrollTop>620));
+</script>
+</body>
+</html>
