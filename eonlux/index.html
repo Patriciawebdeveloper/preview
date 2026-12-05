@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eonlux | Premium Shopify Store Concept</title>
+<meta name="description" content="Homepage and product page concept for Eonlux, a premium laser and EMS skincare device brand selling in the US and UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0f10;--soft:#1a1a1c;--muted:#8a8780;--cream:#f5f1ea;--line:rgba(255,255,255,.12);--lineL:#e6e0d6;--gold:#c9a96e;--glow:#e9c9a0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-weight:400}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:500}
+.note-bar{background:#000;color:#cfc8bb;text-align:center;font-size:12px;padding:9px 14px}
+.note-bar b{color:var(--gold)}
+.ann{background:var(--ink);color:#d8d2c6;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:9px;border-bottom:1px solid var(--line)}
+header{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 40px;position:sticky;top:0;z-index:20}
+header nav{display:flex;gap:26px;font-size:13px;letter-spacing:.06em}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.32em;font-weight:500}
+.hr{display:flex;justify-content:flex-end;gap:18px;align-items:center;font-size:13px}
+.cur{background:transparent;border:1px solid var(--line);color:#fff;font:inherit;font-size:12px;padding:5px 8px;border-radius:4px;cursor:pointer}
+.cur option{color:#000}
+.bag b{background:var(--gold);color:#000;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:4px}
+.btn{display:inline-block;background:var(--gold);color:#0f0f10;padding:15px 30px;font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--glow)}
+.btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 40%,#3a2c20 0%,#151314 45%,#0f0f10 70%);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:620px;padding:40px 40px 60px;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,5.6vw,76px);line-height:1;margin-bottom:22px}
+.hero p{color:#bdb6aa;max-width:460px;margin-bottom:30px;font-size:17px;font-weight:300}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .rating{margin-top:28px;font-size:13px;color:#bdb6aa}
+.hero .rating span{color:var(--gold);letter-spacing:2px;margin-right:6px}
+.device{position:relative;height:520px;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(233,201,160,.35),rgba(233,201,160,0) 65%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.75}}
+.wand{position:relative;width:118px;height:400px;border-radius:60px;background:linear-gradient(90deg,#d8d2c8,#fbf8f3 40%,#c9c2b6);box-shadow:0 40px 80px rgba(0,0,0,.6),inset -8px 0 20px rgba(0,0,0,.12);transform:rotate(-14deg)}
+.wand:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#ffe8c4,#e2a25c 55%,#7a4a20);box-shadow:0 0 40px 10px rgba(255,190,120,.55)}
+.wand:after{content:"EONLUX";position:absolute;bottom:70px;left:50%;transform:translateX(-50%) rotate(-90deg);font:500 13px "Cormorant Garamond";letter-spacing:.4em;color:#8b857a;white-space:nowrap}
+.wand i{position:absolute;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;border:1.5px solid #a49d91}
+.wand i:nth-child(1){top:170px}.wand i:nth-child(2){top:206px;width:8px;height:8px;background:var(--gold);border:0}
+.chip{position:absolute;background:rgba(20,18,18,.8);border:1px solid var(--line);backdrop-filter:blur(6px);padding:12px 16px;font-size:12px;color:#d8d2c6;border-radius:6px}
+.chip b{display:block;color:#fff;font-size:15px;font-weight:500}
+.c1{top:70px;left:10px}.c2{bottom:90px;right:0}.c3{top:240px;right:10px}
+/* press */
+.press{background:var(--ink);color:#77736c;display:flex;justify-content:center;gap:56px;flex-wrap:wrap;padding:26px 30px;border-top:1px solid var(--line);font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.12em}
+/* sections */
+.sec{padding:96px 40px;max-width:1240px;margin:0 auto}
+.center{text-align:center}
+.sec h2{font-size:clamp(34px,4vw,52px);line-height:1.05;margin-bottom:14px}
+.sec .lead{color:#6b675f;max-width:560px;margin:0 auto 50px;font-weight:300;font-size:17px}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tc{background:#fff;padding:36px 30px;border:1px solid var(--lineL)}
+.tc .n{font-family:"Cormorant Garamond";font-size:46px;color:var(--gold);line-height:1}
+.tc h3{font-size:16px;margin:16px 0 8px;letter-spacing:.04em}
+.tc p{color:#6b675f;font-size:14px}
+/* results */
+.results{background:var(--ink);color:#fff}
+.results .sec .lead{color:#a39d92}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st{padding:40px 24px;border-right:1px solid var(--line);text-align:center}
+.st:last-child{border:0}
+.st b{font-family:"Cormorant Garamond";font-size:58px;font-weight:500;color:var(--glow);line-height:1;display:block;margin-bottom:10px}
+.st span{font-size:13px;color:#a39d92}
+.fine{font-size:11px;color:#6f6a62;margin-top:18px;text-align:center}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.gal .main{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#f7ecdc,#e2d6c4 60%,#cfc1ac);display:flex;align-items:center;justify-content:center;position:relative}
+.gal .main .wand{transform:rotate(-14deg) scale(.82);box-shadow:0 30px 50px rgba(0,0,0,.25)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs div{aspect-ratio:1;background:#e9e1d4;border:1px solid var(--lineL);cursor:pointer;font-size:11px;color:#8a8780;display:flex;align-items:flex-end;padding:6px}
+.thumbs div.on{border-color:var(--ink)}
+.info .eyebrow{color:#a2803f}
+.info h2{font-size:44px;margin-bottom:6px}
+.stars{font-size:13px;color:#6b675f;margin-bottom:18px}
+.stars span{color:#a2803f;letter-spacing:2px}
+.price{font-size:26px;margin-bottom:6px;font-family:"Cormorant Garamond"}
+.price s{color:#9a958c;font-size:20px;margin-left:8px}
+.klarna{font-size:13px;color:#6b675f;margin-bottom:24px}
+.opt-l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.opt{border:1px solid var(--lineL);background:#fff;padding:14px;cursor:pointer;font-size:14px;text-align:left;font-family:inherit}
+.opt small{display:block;color:#6b675f;font-size:12px;margin-top:2px}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt em{font-style:normal;background:var(--gold);font-size:10px;padding:2px 6px;margin-left:6px;letter-spacing:.06em;font-weight:600}
+.atc{width:100%;background:var(--ink);color:#fff;padding:18px;font:600 14px Inter;letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;margin-bottom:12px}
+.atc:hover{background:#2a2622}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:#6b675f;text-align:center;margin-bottom:24px}
+.assure div{border:1px solid var(--lineL);padding:10px 6px;background:#fff}
+.assure b{display:block;color:var(--ink);font-size:13px}
+details{border-top:1px solid var(--lineL);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--lineL)}
+summary{cursor:pointer;font-size:14px;letter-spacing:.04em;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+"}
+details[open] summary:after{content:"−"}
+details p{font-size:14px;color:#6b675f;margin-top:10px}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+.cmp th,.cmp td{padding:18px 20px;border-bottom:1px solid var(--lineL);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:#6b675f}
+.cmp th{font-weight:500;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
+.cmp .us{background:var(--ink);color:#fff}
+.cmp td.us{color:var(--glow);font-weight:600}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv{background:#fff;border:1px solid var(--lineL);padding:30px}
+.rv .s{color:#a2803f;letter-spacing:2px;margin-bottom:12px}
+.rv p{font-family:"Cormorant Garamond";font-size:21px;line-height:1.3;margin-bottom:16px}
+.rv small{color:#6b675f;font-size:12px}
+.rv small b{color:var(--ink)}
+/* bottom */
+.cta-final{background:radial-gradient(ellipse at 50% 0%,#3a2c20,#0f0f10 65%);color:#fff;text-align:center;padding:100px 30px}
+.cta-final h2{font-size:clamp(36px,4.4vw,58px);margin-bottom:14px}
+.cta-final p{color:#bdb6aa;margin-bottom:30px}
+footer{background:#0a0a0b;color:#77736c;font-size:12px;padding:40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#d8d2c6;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:7px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--lineL);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;transform:translateY(100%);transition:.3s;z-index:30}
+.sticky.on{transform:none}
+.sticky .pn{font-size:14px}
+.sticky .pn b{display:block;font-family:"Cormorant Garamond";font-size:20px;font-weight:500}
+.sticky .atc{width:auto;margin:0;padding:14px 28px}
+.toast{position:fixed;top:90px;right:20px;background:var(--ink);color:#fff;padding:14px 20px;font-size:14px;border-left:3px solid var(--gold);transform:translateX(130%);transition:.3s;z-index:40}
+.toast.on{transform:none}
+.proc{max-width:1240px;margin:0 auto;padding:0 40px 90px}
+.proc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{border:1px dashed #b9a57f;padding:22px;font-size:14px;background:#fffdf8}
+.pc b{display:block;color:#a2803f;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+@media(max-width:900px){
+header{grid-template-columns:auto 1fr auto;padding:14px 18px}header nav{display:none}.logo{font-size:22px;text-align:center}
+.hero{grid-template-columns:1fr;padding:30px 20px 50px;min-height:0}.device{height:400px;order:-1}.wand{height:320px;width:96px}.halo{width:320px;height:320px}.c3{display:none}
+.sec{padding:64px 20px}.tech,.revs,.pdp{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.st{border-bottom:1px solid var(--line)}
+.cmp th,.cmp td{padding:12px 8px;font-size:12px}.proc{padding:0 20px 60px}.proc-g{grid-template-columns:1fr 1fr}
+footer{grid-template-columns:1fr 1fr;padding:30px 20px}.press{gap:24px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="note-bar">Store concept by <b>Patricia</b> for Eonlux. Try the US / UK currency switch, the bundle options and Add to Bag.</div>
+<div class="ann">Free express shipping to the US &amp; UK · 60-night skin trial · 2-year warranty</div>
+<header>
+  <nav><a>Shop</a><a>The Science</a><a>Results</a><a>Reviews</a></nav>
+  <div class="logo">EONLUX</div>
+  <div class="hr"><select class="cur" id="cur" onchange="setCur(this.value)"><option value="US">US $</option><option value="UK">UK £</option></select><a>Account</a><a class="bag">Bag<b id="bc">0</b></a></div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Laser + EMS · Clinic-grade at home</div>
+    <h1 class="serif">Firmer, brighter skin in 10 minutes a day.</h1>
+    <p>Eonlux pairs low-level red light with microcurrent EMS to lift, tone and smooth, without the clinic price or the appointment.</p>
+    <div class="ctas"><a class="btn" href="#pdp">Shop Eonlux</a><a class="btn line" href="#science">See the Science</a></div>
+    <div class="rating"><span>★★★★★</span>4.8 from 2,400+ verified reviews</div>
+  </div>
+  <div class="device">
+    <div class="halo"></div>
+    <div class="wand"><i></i><i></i></div>
+    <div class="chip c1"><b>630 nm</b>red light laser</div>
+    <div class="chip c3"><b>EMS</b>microcurrent lift</div>
+    <div class="chip c2"><b>FDA-cleared</b>placeholder claim</div>
+  </div>
+</section>
+<div class="press"><span>VOGUE</span><span>ELLE</span><span>ALLURE</span><span>Harper's BAZAAR</span><span>GLAMOUR</span></div>
+
+<section class="sec center" id="science">
+  <div class="eyebrow">The Science</div>
+  <h2 class="serif">Two technologies. One device.</h2>
+  <p class="lead">Clear, simple education builds trust for a high-ticket device, so shoppers understand exactly what they're paying for.</p>
+  <div class="tech">
+    <div class="tc"><div class="n">01</div><h3>Low-level laser light</h3><p>630 nm red light reaches the dermis to support collagen and a more even tone.</p></div>
+    <div class="tc"><div class="n">02</div><h3>EMS microcurrent</h3><p>Gentle pulses tone facial muscles for a lifted, sculpted look.</p></div>
+    <div class="tc"><div class="n">03</div><h3>Smart skin sensor</h3><p>Adjusts intensity to your skin and pauses when it loses contact.</p></div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="sec center">
+    <div class="eyebrow">Results</div>
+    <h2 class="serif">Visible change in 4 weeks.</h2>
+    <p class="lead">Independent user study, 8 weeks of daily use.</p>
+    <div class="stats">
+      <div class="st"><b>92%</b><span>saw firmer skin</span></div>
+      <div class="st"><b>87%</b><span>said fine lines looked softer</span></div>
+      <div class="st"><b>89%</b><span>noticed a brighter tone</span></div>
+      <div class="st"><b>10 min</b><span>a day, at home</span></div>
+    </div>
+    <p class="fine">Placeholder figures. Replaced with your real study data and claims approved for the US and UK.</p>
+  </div>
+</section>
+
+<section class="sec" id="pdp">
+  <div class="pdp">
+    <div class="gal">
+      <div class="main"><div class="wand"><i></i><i></i></div></div>
+      <div class="thumbs"><div class="on">Device</div><div>In use</div><div>Before / after</div><div>In the box</div></div>
+    </div>
+    <div class="info">
+      <div class="eyebrow">Eonlux Pro</div>
+      <h2 class="serif">Laser + EMS Facial Device</h2>
+      <div class="stars"><span>★★★★★</span>4.8 · 2,400+ reviews</div>
+      <div class="price" id="price"></div>
+      <div class="klarna" id="klarna"></div>
+      <div class="opt-l">Choose your set</div>
+      <div class="opts">
+        <button class="opt on" onclick="pick(0,this)">Device only<small>Eonlux Pro + charging dock</small></button>
+        <button class="opt" onclick="pick(1,this)">Glow Set<em>BEST VALUE</em><small>Device + conductive gel x3</small></button>
+      </div>
+      <button class="atc" onclick="add()">Add to Bag</button>
+      <div class="assure"><div><b>60 nights</b>skin trial</div><div><b>2 years</b>warranty</div><div><b>Free</b>express delivery</div></div>
+      <details open><summary>How to use</summary><p>Apply gel, glide upward for 10 minutes, 5 days a week. The device beeps every 60 seconds to move zones.</p></details>
+      <details><summary>Is it safe for my skin?</summary><p>Designed for all skin types. Safety and contraindication info goes here, written to US and UK rules.</p></details>
+      <details><summary>Shipping and returns</summary><p>Ships from US and UK warehouses. Duties included. Free returns within 60 nights.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec center">
+  <div class="eyebrow">Why Eonlux</div>
+  <h2 class="serif">Clinic results, without the clinic.</h2>
+  <p class="lead">A comparison table answers the "is it worth it?" question for a premium price.</p>
+  <table class="cmp">
+    <tr><th></th><th class="us">Eonlux Pro</th><th>Clinic treatments</th><th>Basic LED masks</th></tr>
+    <tr><td>Cost over a year</td><td class="us" id="cmpP"></td><td id="cmpC"></td><td id="cmpM"></td></tr>
+    <tr><td>Laser + EMS together</td><td class="us">✓</td><td>Separate sessions</td><td>✕</td></tr>
+    <tr><td>Use at home, any time</td><td class="us">✓</td><td>✕</td><td>✓</td></tr>
+    <tr><td>Smart skin sensor</td><td class="us">✓</td><td>✓</td><td>✕</td></tr>
+    <tr><td>60-night trial</td><td class="us">✓</td><td>✕</td><td>Varies</td></tr>
+  </table>
+</section>
+
+<section class="sec center" style="padding-top:0">
+  <div class="eyebrow">Reviews</div>
+  <h2 class="serif" style="margin-bottom:40px">Loved in London and LA.</h2>
+  <div class="revs">
+    <div class="rv"><div class="s">★★★★★</div><p>"Real customer review goes here, specific about results and how long it took."</p><small><b>Verified buyer</b> · London, UK</small></div>
+    <div class="rv"><div class="s">★★★★★</div><p>"Real customer review goes here, specific about results and how long it took."</p><small><b>Verified buyer</b> · Austin, US</small></div>
+    <div class="rv"><div class="s">★★★★★</div><p>"Real customer review goes here, specific about results and how long it took."</p><small><b>Verified buyer</b> · Manchester, UK</small></div>
+  </div>
+</section>
+
+<div class="proc">
+  <div class="eyebrow center" style="text-align:center;margin-bottom:18px">How I'd build it</div>
+  <div class="proc-g">
+    <div class="pc"><b>Week 1</b>Brand direction, sitemap and homepage design approved</div>
+    <div class="pc"><b>Week 2</b>Build on a premium OS 2.0 theme, product page, bundles</div>
+    <div class="pc"><b>Week 3</b>US and UK Markets, currency, tax, shipping, reviews, Klaviyo</div>
+    <div class="pc"><b>Week 4</b>Speed, mobile QA, test orders, launch</div>
+  </div>
+</div>
+
+<section class="cta-final">
+  <h2 class="serif">Your skin, upgraded.</h2>
+  <p>Start your 60-night trial today.</p>
+  <a class="btn" href="#pdp">Shop Eonlux Pro</a>
+</section>
+<footer>
+  <div><div class="logo" style="color:#d8d2c6;font-size:24px;margin-bottom:12px">EONLUX</div>Premium laser and EMS skincare. Concept by Patricia.</div>
+  <div><h4>Shop</h4><ul><li>Eonlux Pro</li><li>Glow Set</li><li>Gel refills</li></ul></div>
+  <div><h4>Help</h4><ul><li>Shipping</li><li>Returns</li><li>Warranty</li><li>Contact</li></ul></div>
+  <div><h4>Markets</h4><ul><li>United States</li><li>United Kingdom</li></ul></div>
+</footer>
+
+<div class="sticky" id="sticky"><div class="pn">Eonlux Pro<b id="sp"></b></div><button class="atc" onclick="add()">Add to Bag</button></div>
+<div class="toast" id="toast">Added to bag · Free express delivery</div>
+
+<script>
+const P={US:{s:"$",d:[349,399],was:[449,519],c:"$1,800+",m:"$250"},UK:{s:"£",d:[299,339],was:[379,439],c:"£1,500+",m:"£200"}};
+let cur="US",opt=0,n=0;
+function render(){const p=P[cur];price.innerHTML=p.s+p.d[opt]+'<s>'+p.s+p.was[opt]+'</s>';klarna.textContent='Or 4 interest-free payments of '+p.s+(p.d[opt]/4).toFixed(2)+' with Klarna';sp.textContent=p.s+p.d[opt];cmpP.textContent=p.s+p.d[0];cmpC.textContent=p.c;cmpM.textContent=p.m}
+function setCur(c){cur=c;render()}
+function pick(i,el){opt=i;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on');render()}
+function add(){bc.textContent=++n;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)}
+document.querySelectorAll('.thumbs div').forEach(t=>t.onclick=()=>{document.querySelectorAll('.thumbs div').forEach(x=>x.classList.remove('on'));t.classList.add('on')});
+const pdp=document.getElementById('pdp');
+addEventListener('scroll',()=>{const r=pdp.getBoundingClientRect();sticky.classList.toggle('on',r.bottom<0||scrollY>pdp.offsetTop+500)});
+render();
+</script>
+</body>
+</html>
