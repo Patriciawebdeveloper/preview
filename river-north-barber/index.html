@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking-first Squarespace concept · River North barbershop</title>
+<meta name="description" content="Concept preview: a fast, booking-first Squarespace build with local SEO and BarberShop schema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15130f;--paper:#f4efe6;--card:#fbf8f2;--brass:#b08a4a;--muted:#6f675c;--line:#ddd3c2;--dark:#1c1a16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.bar{background:var(--ink);color:#d9cfbf;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{color:var(--brass);font-weight:600}
+.tabs{display:flex;gap:6px}
+.tabs button{font:inherit;background:transparent;border:1px solid #4a443a;color:#d9cfbf;padding:5px 12px;border-radius:2px;cursor:pointer;letter-spacing:.06em}
+.tabs button.on{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600;letter-spacing:.01em}
+.logo small{display:block;font-family:Archivo;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.links{display:flex;gap:22px;font-size:14px;font-weight:500}
+.links a{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;padding:13px 22px;border-radius:2px;border:0;cursor:pointer}
+.btn.brass{background:var(--brass);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:56px 20px 48px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,5vw,60px);line-height:1.04;margin:14px 0 16px}
+.lede{font-size:18px;color:#3c372f;max-width:520px}
+.cta{display:flex;gap:12px;margin:26px 0 22px;flex-wrap:wrap}
+.proof{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
+.stars{color:var(--brass);letter-spacing:2px;font-size:15px}
+.photo{aspect-ratio:4/5;background:linear-gradient(160deg,#2b2721,#11100d);border-radius:2px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#cfc4b2;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.photo:before{content:"";position:absolute;inset:18px;border:1px solid rgba(176,138,74,.4)}
+.photo span{position:relative}
+.chip{position:absolute;top:30px;right:30px;background:var(--paper);color:var(--ink);padding:10px 14px;font-size:12px;letter-spacing:.04em;text-transform:none;border-radius:2px}
+section{padding:64px 20px}
+.wrap{max-width:1180px;margin:auto}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:10px 0 8px}
+.sub{color:var(--muted);max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.svc{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.svc h3{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.price{font-size:28px;font-weight:800}
+.price small{font-size:13px;color:var(--muted);font-weight:500}
+.svc p{color:#4a443a;font-size:15px;flex:1}
+.svc .btn{text-align:center;margin-top:6px}
+.skin{background:var(--dark);color:#e8dfd0}
+.skin .sub{color:#b3a895}
+.skin .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.soon{display:inline-block;border:1px solid var(--brass);color:var(--brass);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;margin-bottom:6px}
+.skinlist{list-style:none;display:grid;gap:12px}
+.skinlist li{display:flex;justify-content:space-between;border-bottom:1px solid #3a352d;padding-bottom:12px}
+.notify{display:flex;gap:8px;margin-top:20px}
+.notify input{flex:1;padding:12px;border:1px solid #4a443a;background:transparent;color:#e8dfd0;font:inherit}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--brass);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:#4a443a}
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.visit div{background:var(--card);border:1px solid var(--line);padding:22px}
+.visit h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+footer{background:var(--ink);color:#cfc4b2;padding:40px 20px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.nap{font-style:normal;line-height:1.7}
+.tag{font-size:11px;color:#8d8372;margin-top:8px}
+.mob{display:none}
+/* SEO view */
+.seo{max-width:1100px;margin:auto;padding:48px 20px 70px}
+.seo h2{margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.k{background:var(--card);border:1px solid var(--line);padding:18px}
+.k b{display:block;font-size:30px;font-weight:800}
+.k span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:#f0e9dc}
+pre{background:#191713;color:#e6dccb;padding:22px;overflow:auto;font-size:12.5px;line-height:1.6;border-radius:2px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.check{list-style:none;display:grid;gap:10px;margin-top:14px}
+.check li{padding-left:28px;position:relative}
+.check li:before{content:"✓";position:absolute;left:0;color:var(--brass);font-weight:800}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){
+ .links{display:none}.hero,.skin .split,.faq,.two{grid-template-columns:1fr}
+ .grid,.visit{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}
+ .photo{aspect-ratio:16/11}
+ .mob{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--ink);padding:10px;gap:8px}
+ .mob a{flex:1;text-align:center}
+ body{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span><b>Concept preview</b> · booking-first Squarespace build · sample prices and photos are placeholders</span>
+  <div class="tabs"><button class="on" data-v="site">Site</button><button data-v="seo">SEO &amp; schema plan</button></div>
+</div>
+
+<div class="view on" id="site">
+<header>
+  <div class="nav">
+    <div class="logo">Goodman's<small>Barber Lounge · River North</small></div>
+    <nav class="links"><a href="#cuts">Skin Fade</a><a href="#cuts">Beard Trim</a><a href="#skin">Skin Studio</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></nav>
+    <a class="btn" href="#book" onclick="bk(event)">Book Now</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">River North barbershop · Chicago</div>
+    <h1>Sharp cuts in River North. Booked in 30 seconds.</h1>
+    <p class="lede">Skin fades, beard trims and hot towel shaves from barbers River North has trusted for five years. Pick your barber and time online.</p>
+    <div class="cta"><a class="btn brass" href="#book" onclick="bk(event)">Book Now</a><a class="btn ghost" href="#cuts">See prices</a></div>
+    <div class="proof"><span class="stars">★★★★★</span><span><b>4.9</b> from 360+ Google reviews</span><span>Walk-ins welcome</span></div>
+  </div>
+  <div class="photo"><div class="chip">Next opening today · 4:15 pm</div><span>Your shop photo · 1200×1500</span></div>
+</div>
+
+<section id="cuts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Barbering</div>
+    <h2>Services, named the way people search them</h2>
+    <p class="sub">Every service has its own page with price and a booking button above the fold. Each one targets a real local search.</p>
+    <div class="grid">
+      <div class="svc"><h3>Skin Fade</h3><div class="price">$45 <small>· 45 min</small></div><p>Clean skin fade blended to your length on top, finished with a straight-razor line up.</p><a class="btn" href="#book" onclick="bk(event)">Book a Skin Fade</a></div>
+      <div class="svc"><h3>Beard Trim</h3><div class="price">$30 <small>· 30 min</small></div><p>Shape, line and hot towel. Add it to any haircut and save time on one booking.</p><a class="btn" href="#book" onclick="bk(event)">Book a Beard Trim</a></div>
+      <div class="svc"><h3>Haircut &amp; Beard</h3><div class="price">$65 <small>· 60 min</small></div><p>Full cut plus beard shape in one sitting. The most booked service in the shop.</p><a class="btn" href="#book" onclick="bk(event)">Book Cut &amp; Beard</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="skin" id="skin">
+  <div class="wrap split">
+    <div>
+      <span class="soon">Opening soon</span>
+      <h2>The Skin Studio</h2>
+      <p class="sub">A private skincare room inside the lounge. Facials and skin treatments built for men, from the team you already trust.</p>
+      <div class="notify"><input placeholder="Email for opening day"><a class="btn brass" href="#book" onclick="bk(event)">Book Now</a></div>
+    </div>
+    <ul class="skinlist">
+      <li><span>Facials</span><span>from $75</span></li>
+      <li><span>Deep Cleanse Facial</span><span>from $95</span></li>
+      <li><span>Beard &amp; Skin Treatment</span><span>from $55</span></li>
+      <li><span>Hot Towel Shave</span><span>from $45</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div><div class="eyebrow">FAQ</div><h2>Questions people actually ask</h2><p class="sub">Written as real questions, with FAQPage schema, so Google and AI assistants can quote the answer directly.</p></div>
+    <div>
+      <details open><summary>How much is a skin fade in River North?</summary><p>A skin fade is $45 and takes about 45 minutes, including a straight-razor line up.</p></details>
+      <details><summary>Do you take walk-ins?</summary><p>Yes, when a chair is open. Booking online guarantees your time.</p></details>
+      <details><summary>Where do I park?</summary><p>[Your parking answer from the FAQ doc goes here.]</p></details>
+      <details><summary>Can I book a haircut and beard trim together?</summary><p>Yes. Choose Haircut &amp; Beard when you book and it is one appointment.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow">Visit</div><h2>Find the lounge</h2>
+    <div class="visit">
+      <div><h4>Address</h4>[Street address]<br>Chicago, IL [ZIP]</div>
+      <div><h4>Hours</h4>Mon to Fri · [hours]<br>Sat · [hours] · Sun · [hours]</div>
+      <div><h4>Book</h4><a class="btn" href="#book" onclick="bk(event)">Book Now</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <address class="nap"><b>Goodman's Barber Lounge</b><br>[Street address], Chicago, IL [ZIP]<br>[Phone number]</address>
+    <div>Plain-text name, address and phone, matching your Google profile exactly.<div class="tag">No images for NAP · no Instagram widgets · no video backgrounds</div></div>
+  </div>
+</footer>
+
+<div class="mob"><a class="btn brass" href="#book" onclick="bk(event)">Book Now</a><a class="btn ghost" style="color:#f4efe6;border-color:#f4efe6" href="#visit">Directions</a></div>
+</div>
+
+<div class="view" id="seo">
+<div class="seo">
+  <div class="eyebrow">How the site gets found</div>
+  <h2>Local SEO and schema plan</h2>
+  <p class="sub">Squarespace doesn't add BarberShop schema on its own, so I add it by hand through code injection and validate it before launch.</p>
+
+  <div class="cards">
+    <div class="k"><b>≥85</b><span>Lighthouse mobile target</span></div>
+    <div class="k"><b>&lt;3s</b><span>Mobile load on 4G</span></div>
+    <div class="k"><b>100%</b><span>Book Now paths to Salon Ultimate</span></div>
+    <div class="k"><b>6</b><span>Pages, each with its own title + meta</span></div>
+  </div>
+
+  <table>
+    <tr><th>Page</th><th>URL</th><th>Title tag</th><th>Target search</th></tr>
+    <tr><td>Home</td><td>/</td><td>Barbershop in River North, Chicago · Goodman's Barber Lounge</td><td>barbershop river north</td></tr>
+    <tr><td>Barbering</td><td>/skin-fade, /beard-trim</td><td>Skin Fade in River North · $45 · Book Online</td><td>skin fade chicago</td></tr>
+    <tr><td>Skin Studio</td><td>/facials</td><td>Men's Facials in River North · Skin Studio</td><td>men's facial chicago</td></tr>
+    <tr><td>FAQ</td><td>/faq</td><td>Barbershop FAQ · Prices, Walk-ins, Parking</td><td>question searches + AI answers</td></tr>
+    <tr><td>About</td><td>/about</td><td>About Goodman's · Five Years in River North</td><td>brand searches</td></tr>
+    <tr><td>Visit</td><td>/visit</td><td>Hours &amp; Directions · Goodman's Barber Lounge</td><td>near me, directions</td></tr>
+  </table>
+
+  <div class="two">
+    <div>
+      <h3 style="font-family:Fraunces,serif;font-size:22px">BarberShop JSON-LD (site-wide header injection)</h3>
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "Goodman's Barber Lounge",
+  "url": "https://[yourdomain].com",
+  "telephone": "[phone]",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[street]",
+    "addressLocality": "Chicago",
+    "addressRegion": "IL",
+    "postalCode": "[zip]",
+    "addressCountry": "US"
+  },
+  "geo": { "@type": "GeoCoordinates",
+           "latitude": "[lat]", "longitude": "[lng]" },
+  "openingHoursSpecification": [ ... ],
+  "sameAs": ["[Google profile URL]"],
+  "potentialAction": { "@type": "ReserveAction",
+    "target": "[Salon Ultimate booking URL]" }
+}</pre>
+      <p class="note">Plus FAQPage schema on /faq (page-level injection) and Service entries with prices on each service page.</p>
+    </div>
+    <div>
+      <h3 style="font-family:Fraunces,serif;font-size:22px">Launch checklist</h3>
+      <ul class="check">
+        <li>NAP in schema, footer and Google profile match character for character</li>
+        <li>Schema passes Google's Rich Results Test and the Schema.org validator</li>
+        <li>Per-page titles and meta descriptions, clean URLs, alt text on every photo</li>
+        <li>Images compressed and sized before upload, one font family, no heavy blocks</li>
+        <li>GA4 with a booking-click event on every Book Now link</li>
+        <li>Search Console and Bing Webmaster verified, sitemap submitted</li>
+        <li>Lighthouse mobile ≥85 checked on every page before handoff</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+  window.scrollTo(0,0);
+});
+function bk(e){e.preventDefault();const t=e.currentTarget,o=t.textContent;t.textContent='→ Salon Ultimate booking';setTimeout(()=>t.textContent=o,1400);}
+</script>
+</body>
+</html>
