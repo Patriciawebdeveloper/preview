@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Personalized Fine Jewelry | Shopify Product Page Concept</title>
+<meta name="description" content="Editorial Shopify product page concept for a luxury personalized fine jewelry brand with live engraving preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1816;--muted:#857e74;--bg:#fbf9f6;--line:#e9e3da;--gold:#b8955a;--rose:#c9a092;--white:#d9d9dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:400;line-height:1.6}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:400}
+.note{background:var(--ink);color:#d9cfbf;text-align:center;font-size:12px;letter-spacing:.06em;padding:9px}
+.ann{text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:9px;border-bottom:1px solid var(--line);color:var(--muted)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 48px;border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.logo{font-family:"Cormorant Garamond";font-size:30px;letter-spacing:.3em}
+.hr{display:flex;justify-content:flex-end;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.crumb{padding:18px 48px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.pdp{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;padding:0 48px 80px;max-width:1360px;margin:0 auto}
+.gal{display:grid;grid-template-columns:80px 1fr;gap:14px;position:sticky;top:20px;align-self:start}
+.th{display:flex;flex-direction:column;gap:10px}
+.th div{aspect-ratio:1;background:#f1ece5;border:1px solid transparent;cursor:pointer}
+.th div.on{border-color:var(--ink)}
+.main{aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#fff,#efe8de 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.chain{position:absolute;top:0;width:2px;height:42%;left:calc(50% - 60px);transform:rotate(-12deg);transform-origin:top;background:repeating-linear-gradient(to bottom,var(--metal) 0 4px,transparent 4px 7px)}
+.chain.r{left:calc(50% + 60px);transform:rotate(12deg)}
+.pend{position:relative;margin-top:60px;width:230px;height:130px;border-radius:65px;background:linear-gradient(145deg,var(--metal-l),var(--metal) 50%,var(--metal-d));box-shadow:0 18px 40px rgba(0,0,0,.12),inset 0 2px 6px rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:.4s}
+.pend span{font-family:"Pinyon Script",cursive;font-size:44px;color:rgba(60,40,20,.55);text-shadow:0 1px 0 rgba(255,255,255,.6);max-width:200px;overflow:hidden;white-space:nowrap}
+.pend.serifF span{font-family:"Cormorant Garamond";font-size:34px;letter-spacing:.12em;text-transform:uppercase}
+.pend.blockF span{font-family:Jost;font-weight:500;font-size:28px;letter-spacing:.2em;text-transform:uppercase}
+.badge{position:absolute;top:18px;left:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:#fff;padding:6px 10px}
+.info .eb{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.info h1{font-size:44px;line-height:1.05;margin-bottom:8px}
+.rev{font-size:13px;color:var(--muted);margin-bottom:16px}
+.rev span{color:var(--gold);letter-spacing:2px}
+.price{font-family:"Cormorant Garamond";font-size:30px;margin-bottom:4px}
+.aff{font-size:13px;color:var(--muted);margin-bottom:28px}
+.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:22px 0 10px;display:flex;justify-content:space-between}
+.lbl em{font-style:normal;color:var(--muted);letter-spacing:.06em;text-transform:none}
+.metals{display:flex;gap:12px}
+.metals button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;position:relative}
+.metals button.on:after{content:"";position:absolute;inset:-5px;border:1px solid var(--ink);border-radius:50%}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:#fff;padding:10px 16px;font:400 13px Jost;cursor:pointer}
+.opts button.on{border-color:var(--ink)}
+input.eng{width:100%;border:1px solid var(--line);background:#fff;padding:14px;font:400 16px Jost;letter-spacing:.04em}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
+.atc{width:100%;background:var(--ink);color:#fff;border:0;padding:18px;font:500 13px Jost;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;margin-top:26px}
+.atc:hover{background:#3a342e}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 26px;text-align:center;font-size:12px;color:var(--muted)}
+.assure div{border:1px solid var(--line);padding:12px 6px}
+.assure b{display:block;color:var(--ink);font-weight:500;font-size:12px;letter-spacing:.08em}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;display:flex;justify-content:space-between}
+summary:after{content:"+"}
+details[open] summary:after{content:"−"}
+details p{font-size:14px;color:var(--muted);margin-top:10px}
+.edit{display:grid;grid-template-columns:1fr 1fr;min-height:520px;border-top:1px solid var(--line)}
+.edit .ph{background:linear-gradient(160deg,#e9dfd2,#c8b29a)}
+.edit .tx{display:flex;flex-direction:column;justify-content:center;padding:60px}
+.edit h2{font-size:48px;line-height:1.05;margin-bottom:14px}
+.edit p{color:var(--muted);max-width:420px;margin-bottom:22px}
+.link{font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;align-self:flex-start}
+.plan{max-width:1100px;margin:0 auto;padding:80px 48px}
+.plan h2{font-size:40px;text-align:center;margin-bottom:8px}
+.plan>p{text-align:center;color:var(--muted);margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{border:1px solid var(--line);padding:22px;background:#fff}
+.st b{font-family:"Cormorant Garamond";font-size:34px;color:var(--gold)}
+.st h4{font-weight:500;font-size:15px;margin:4px 0 6px}
+.st p{font-size:13px;color:var(--muted)}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:30px;border-top:1px solid var(--line);letter-spacing:.06em}
+.toast{position:fixed;top:20px;right:20px;background:var(--ink);color:#fff;padding:14px 20px;font-size:13px;letter-spacing:.06em;transform:translateX(140%);transition:.3s}
+.toast.on{transform:none}
+@media(max-width:900px){header{grid-template-columns:auto 1fr auto;padding:16px 18px}header nav{display:none}.logo{text-align:center;font-size:22px}.pdp{grid-template-columns:1fr;padding:0 18px 50px;gap:30px}.gal{position:relative;grid-template-columns:1fr}.th{flex-direction:row;order:2}.th div{width:64px}.crumb{padding:14px 18px}.edit{grid-template-columns:1fr}.edit .ph{min-height:320px}.edit .tx{padding:36px 22px}.plan{padding:50px 18px}.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="note">Product page concept by Patricia. Type a name, change the metal and font, and watch the pendant update.</div>
+<div class="ann">Complimentary engraving · Free insured shipping · 30-day returns</div>
+<header><nav><span>Necklaces</span><span>Rings</span><span>Bracelets</span><span>Gifts</span></nav><div class="logo">MAISON</div><div class="hr"><span>Search</span><span>Bag (<b id="bc">0</b>)</span></div></header>
+<div class="crumb">Home / Necklaces / Personalized</div>
+
+<section class="pdp">
+  <div class="gal"><div class="th"><div class="on"></div><div></div><div></div><div></div></div>
+    <div class="main" id="main"><span class="badge">Made to order</span><div class="chain"></div><div class="chain r"></div><div class="pend" id="pend"><span id="engr">Amelia</span></div></div></div>
+  <div class="info">
+    <div class="eb">Personalized</div>
+    <h1 class="serif">The Signature Oval Pendant</h1>
+    <div class="rev"><span>★★★★★</span> 4.9 · 312 reviews</div>
+    <div class="price" id="price">$1,250</div>
+    <div class="aff">Or 4 interest-free payments with Shop Pay</div>
+    <div class="lbl">Metal <em id="mName">18k Yellow Gold</em></div>
+    <div class="metals" id="metals">
+      <button class="on" data-m="y" style="background:linear-gradient(145deg,#f3dc9e,#c9a25a)"></button>
+      <button data-m="w" style="background:linear-gradient(145deg,#f4f4f6,#b8b9be)"></button>
+      <button data-m="r" style="background:linear-gradient(145deg,#f3d0c4,#c08f80)"></button>
+    </div>
+    <div class="lbl">Engraving <em>Up to 10 characters</em></div>
+    <input class="eng" id="eng" maxlength="10" value="Amelia">
+    <div class="cnt"><span id="cn">6</span>/10</div>
+    <div class="lbl">Font</div>
+    <div class="opts" id="fonts"><button class="on" data-f="">Script</button><button data-f="serifF">Serif</button><button data-f="blockF">Block</button></div>
+    <div class="lbl">Chain length</div>
+    <div class="opts" id="len"><button>16"</button><button class="on">18"</button><button>20"</button></div>
+    <button class="atc" onclick="add()">Add to Bag</button>
+    <div class="assure"><div><b>Solid 18k</b>never plated</div><div><b>Ships in 7 days</b>made to order</div><div><b>Gift box</b>included</div></div>
+    <details open><summary>Details</summary><p>Solid 18k gold, 22 × 13 mm pendant. Hand-finished and engraved in our studio.</p></details>
+    <details><summary>Personalization</summary><p>Preview is a guide. Every piece is checked by a jeweler before engraving.</p></details>
+    <details><summary>Shipping and returns</summary><p>Free insured shipping. Personalized pieces can be exchanged within 30 days.</p></details>
+  </div>
+</section>
+
+<section class="edit"><div class="ph"></div><div class="tx"><div class="eb" style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)">The Edit</div><h2 class="serif">Meaningful, made to last.</h2><p>An editorial section for campaign imagery and brand story, editable in the theme editor.</p><span class="link">Discover the collection</span></div></section>
+
+<section class="plan"><h2 class="serif">How I'd finish your build</h2><p>Refine and complete your existing Liquid files and design, not start over.</p>
+  <div class="steps"><div class="st"><b>01</b><h4>Code review</h4><p>Audit your custom Liquid and sections, list fixes and gaps</p></div><div class="st"><b>02</b><h4>Implement</h4><p>Finish sections, personalization and product templates as editable blocks</p></div><div class="st"><b>03</b><h4>Optimize</h4><p>Mobile polish, speed, SEO and Product schema</p></div><div class="st"><b>04</b><h4>Launch</h4><p>Test orders, handoff video, launch support</p></div></div></section>
+<footer>MAISON is a placeholder brand · Concept by Patricia</footer>
+<div class="toast" id="t">Added to bag · Engraving: <span id="te"></span></div>
+<script>
+const M={y:['18k Yellow Gold','#f6e2a8','#d1ab62','#9c7a3c',1250],w:['18k White Gold','#fafafc','#c4c5ca','#8d8e94',1290],r:['18k Rose Gold','#f6d7cc','#c9988a','#946558',1250]};
+const pend=document.getElementById('pend'),main=document.getElementById('main');
+function setM(k){const m=M[k];main.style.setProperty('--metal-l',m[1]);main.style.setProperty('--metal',m[2]);main.style.setProperty('--metal-d',m[3]);mName.textContent=m[0];price.textContent='$'+m[4].toLocaleString()}
+document.querySelectorAll('#metals button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#metals button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setM(b.dataset.m)});
+document.querySelectorAll('#fonts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fonts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pend.className='pend '+b.dataset.f});
+document.querySelectorAll('#len button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#len button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+eng.oninput=()=>{engr.textContent=eng.value||' ';cn.textContent=eng.value.length};
+let n=0;function add(){bc.textContent=++n;te.textContent=eng.value||'none';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+setM('y');
+</script>
+</body>
+</html>

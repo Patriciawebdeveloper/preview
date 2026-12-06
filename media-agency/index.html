@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Media Agency | Shopify Site Concept</title>
+<meta name="description" content="Shopify site concept for a creative media agency: showreel hero, work grid, services, bookable packages and brand messaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0d;--ink:#f4f1ea;--muted:#9b978e;--acc:#ff5a36;--line:rgba(255,255,255,.1);--card:#161618}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.note{background:var(--acc);color:#111;text-align:center;font-size:12px;font-weight:600;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;position:sticky;top:0;background:rgba(12,12,13,.85);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line)}
+.logo{font-family:Anton;font-size:24px;letter-spacing:.04em}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+nav a{color:inherit;text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:#111;border:0;padding:14px 24px;border-radius:999px;font:700 14px Inter;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;padding:60px 40px;overflow:hidden}
+.reel{position:absolute;inset:0;background:linear-gradient(120deg,#1d1410,#3a1f14 40%,#0c0c0d 75%);}
+.reel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 120px);animation:pan 18s linear infinite}
+@keyframes pan{to{transform:translateX(120px)}}
+.play{position:absolute;top:44%;right:12%;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.play:hover{background:var(--acc);color:#111;border-color:var(--acc)}
+.hero .in{position:relative;max-width:900px}
+.eb{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;font-weight:600}
+.hero h1{font-size:clamp(54px,9vw,128px);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--muted);max-width:520px;font-size:18px;margin-bottom:26px}
+.logos{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;padding:26px 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#5f5c56;font-family:Anton;font-size:22px;letter-spacing:.08em}
+.sec{padding:96px 40px;max-width:1280px;margin:0 auto}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sh h2{font-size:clamp(40px,6vw,76px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font:500 13px Inter;cursor:pointer}
+.filters button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.w{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;cursor:pointer}
+.w.wide{grid-column:span 2;aspect-ratio:auto}
+.w .bg{position:absolute;inset:0;transition:transform .5s}
+.w:hover .bg{transform:scale(1.06)}
+.w .lb{position:absolute;left:18px;bottom:18px;right:18px}
+.w .lb small{color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.w .lb b{display:block;font-family:Anton;font-size:28px;text-transform:uppercase}
+.w .pl{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.5);border-radius:999px;padding:5px 10px;font-size:11px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.s b{font-family:Anton;font-size:44px;color:var(--acc);display:block;line-height:1}
+.s h3{font-size:18px;margin:14px 0 6px}
+.s p{color:var(--muted);font-size:14px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.p.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.p small{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.p h3{font-family:Anton;font-size:34px;text-transform:uppercase;margin:6px 0}
+.p .pr{font-size:28px;font-weight:700;margin-bottom:14px}
+.p .pr span{font-size:14px;color:var(--muted);font-weight:500}
+.p ul{list-style:none;margin-bottom:22px;flex:1}
+.p li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:#cfcbc2}
+.p li:before{content:"→ ";color:var(--acc)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why .big{font-size:clamp(36px,5vw,64px)}
+.why p{color:var(--muted);font-size:17px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stats b{font-family:Anton;font-size:52px;display:block;line-height:1}
+.stats span{color:var(--muted);font-size:13px}
+.cta{text-align:center;padding:110px 30px;background:radial-gradient(ellipse at 50% 100%,#3a1f14,#0c0c0d 70%)}
+.cta h2{font-size:clamp(46px,8vw,110px);margin-bottom:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+form input,form select,form textarea{background:#18181a;border:1px solid var(--line);color:var(--ink);padding:14px;border-radius:10px;font:inherit}
+form textarea,form button{grid-column:span 2}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.modal div{width:min(900px,90vw);aspect-ratio:16/9;background:linear-gradient(120deg,#2a1810,#0c0c0d);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);position:relative}
+.modal button{position:absolute;top:12px;right:12px;background:var(--acc);border:0;border-radius:999px;width:34px;height:34px;font-weight:700;cursor:pointer}
+@media(max-width:900px){header{padding:14px 18px}nav{display:none}.hero{padding:40px 18px}.play{top:20%;right:8%;width:80px;height:80px}.sec{padding:60px 18px}.work,.svc,.pk,.why,.stats{grid-template-columns:1fr}.w.wide{grid-column:auto;aspect-ratio:4/5}form{grid-template-columns:1fr}form textarea,form button{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="note">Shopify site concept by Patricia for a creative media agency. Placeholder brand, swapped for your identity and work.</div>
+<header><div class="logo">YOUR<span>.</span>STUDIO</div><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#about">About</a></nav><a class="btn" href="#contact">Start a project</a></header>
+
+<section class="hero"><div class="reel"></div><div class="play" onclick="m.classList.add('on')">▶ Reel</div>
+  <div class="in"><div class="eb">Creative media agency · Los Angeles</div><h1 class="display">We make brands <em>impossible</em> to scroll past.</h1><p>Product, food and beverage content, from concept to final cut. Video, CGI, photo and ads that sell.</p><a class="btn" href="#packages">See packages</a> <a class="btn ghost" href="#work">View work</a></div></section>
+<div class="logos"><span>CLIENT</span><span>CLIENT</span><span>CLIENT</span><span>CLIENT</span><span>CLIENT</span></div>
+
+<section class="sec" id="work"><div class="sh"><h2 class="display">Selected work</h2><div class="filters"><button class="on" onclick="f(this,'all')">All</button><button onclick="f(this,'video')">Video</button><button onclick="f(this,'cgi')">CGI</button><button onclick="f(this,'photo')">Photo</button></div></div>
+  <div class="work">
+    <div class="w wide" data-t="video" onclick="m.classList.add('on')"><div class="bg" style="background:linear-gradient(135deg,#ff7a45,#5a1d0d)"></div><span class="pl">▶ 0:30</span><div class="lb"><small>Beverage · Launch film</small><b>Project name</b></div></div>
+    <div class="w" data-t="cgi"><div class="bg" style="background:linear-gradient(160deg,#6a7cff,#13173a)"></div><div class="lb"><small>CGI · Product</small><b>Project name</b></div></div>
+    <div class="w" data-t="photo"><div class="bg" style="background:linear-gradient(160deg,#e8c27a,#4a3412)"></div><div class="lb"><small>Food · Photo</small><b>Project name</b></div></div>
+    <div class="w" data-t="video" onclick="m.classList.add('on')"><div class="bg" style="background:linear-gradient(160deg,#58c4a2,#0c3a2c)"></div><span class="pl">▶ 0:15</span><div class="lb"><small>Social · Ads</small><b>Project name</b></div></div>
+    <div class="w" data-t="cgi"><div class="bg" style="background:linear-gradient(160deg,#d36bd0,#30102f)"></div><div class="lb"><small>CGI · 360 spin</small><b>Project name</b></div></div>
+  </div></section>
+
+<section class="sec" id="services" style="padding-top:0"><div class="sh"><h2 class="display">What we do</h2></div>
+  <div class="svc"><div class="s"><b>01</b><h3>Video production</h3><p>Launch films, product videos and social cuts.</p></div><div class="s"><b>02</b><h3>CGI and VFX</h3><p>Photoreal products, 360 spins, impossible shots.</p></div><div class="s"><b>03</b><h3>Photography</h3><p>Product, food and beverage stills that sell.</p></div><div class="s"><b>04</b><h3>Ads and strategy</h3><p>Content built for Meta, TikTok and launches.</p></div></div></section>
+
+<section class="sec" id="packages" style="padding-top:0"><div class="sh"><h2 class="display">Packages</h2><p style="color:var(--muted);max-width:380px">Sold as Shopify products, so clients can book and pay a deposit online. Custom quotes still welcome.</p></div>
+  <div class="pk">
+    <div class="p"><small>Starter</small><h3>Content Day</h3><div class="pr">$X,XXX <span>/ project</span></div><ul><li>Half-day shoot</li><li>10 edited photos</li><li>3 short social cuts</li></ul><a class="btn ghost">Book a deposit</a></div>
+    <div class="p hot"><small>Most booked</small><h3>Launch Pack</h3><div class="pr">$X,XXX <span>/ project</span></div><ul><li>Full-day shoot</li><li>30s hero film + 6 cuts</li><li>25 edited photos</li><li>Ad-ready formats</li></ul><a class="btn">Book a deposit</a></div>
+    <div class="p"><small>Premium</small><h3>CGI Studio</h3><div class="pr">Custom</div><ul><li>Photoreal 3D product</li><li>360 spins and loops</li><li>Unlimited angles</li></ul><a class="btn ghost" href="#contact">Get a quote</a></div>
+  </div></section>
+
+<section class="sec" id="about" style="padding-top:0"><div class="why"><div><div class="eb">Why us</div><h2 class="display big">Strategy first. Pretty second.</h2></div><div><p>Your brand messaging goes here: who you are, who you serve, and why your work performs, written in your voice.</p><div class="stats"><div><b>000+</b><span>projects delivered</span></div><div><b>00M</b><span>views generated</span></div><div><b>48h</b><span>first cuts</span></div><div><b>5.0</b><span>client rating</span></div></div></div></div></section>
+
+<section class="cta" id="contact"><h2 class="display">Let's make something.</h2>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;grid-column:1/-1;font-size:18px&quot;>Thanks! We reply within 24 hours.</p>'"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Project type</option><option>Video</option><option>CGI</option><option>Photo</option><option>Full launch</option></select><select><option>Budget</option><option>Under $5k</option><option>$5k to $15k</option><option>$15k+</option></select><textarea rows="4" placeholder="Tell us about the project"></textarea><button class="btn">Send inquiry</button></form></section>
+<footer><span>© Your Studio · Concept by Patricia</span><span>Instagram · TikTok · Vimeo</span></footer>
+<div class="modal" id="m" onclick="if(event.target===this)this.classList.remove('on')"><div>Your showreel plays here<button onclick="m.classList.remove('on')">✕</button></div></div>
+<script>function f(b,t){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.w').forEach(w=>w.style.display=(t==='all'||w.dataset.t===t)?'':'none')}</script>
+</body>
+</html>
