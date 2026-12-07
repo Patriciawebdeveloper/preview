@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepto · reservas con paquetes de clases</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2f2a26;--cream:#fbf6f0;--peach:#f3c9b1;--sage:#a9c4a0;--rose:#e58f7b;--muted:#7a716a;--line:#ecdfd3;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:#efe6dc;color:var(--ink)}
+.top{background:var(--ink);color:#eee;font-size:12px;padding:9px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top b{color:var(--peach)}
+.tabs button{font:inherit;background:none;border:1px solid #555;color:#eee;padding:4px 10px;border-radius:20px;margin-left:4px;cursor:pointer}
+.tabs button.on{background:var(--peach);color:var(--ink);border-color:var(--peach)}
+.stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:34px 18px;flex-wrap:wrap}
+.phone{width:375px;max-width:100%;background:var(--cream);border-radius:34px;border:10px solid #1f1b18;min-height:720px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.side{max-width:420px}
+.side h1{font-family:Fraunces,serif;font-size:32px;line-height:1.1;margin-bottom:12px}
+.side p{color:#5c544d;margin-bottom:12px}
+.side ul{list-style:none;display:grid;gap:10px;margin-top:14px}
+.side li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.side li b{display:block}
+.screen{display:none;padding:18px}.screen.on{display:block}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{font-family:Fraunces,serif;font-weight:600;font-size:18px}
+.wallet{background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:20px}
+h2{font-family:Fraunces,serif;font-size:24px;line-height:1.15;margin:6px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.pack{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.pack.on{border-color:var(--rose)}
+.pack b{font-size:16px}.pack .q{font-size:20px;font-weight:800}
+.tag{font-size:10px;background:var(--sage);color:#21361d;padding:2px 8px;border-radius:20px;font-weight:800;margin-left:6px}
+.btn{display:block;width:100%;text-align:center;background:var(--rose);color:#fff;font-weight:800;border:0;border-radius:14px;padding:14px;font-size:15px;margin-top:14px;cursor:pointer;font-family:inherit}
+.btn.alt{background:var(--ink)}
+.days{display:flex;gap:6px;overflow:auto;margin:10px 0}
+.days button{font:inherit;min-width:54px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;font-size:12px;cursor:pointer}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days b{display:block;font-size:16px}
+.filter{display:flex;gap:6px;margin-bottom:8px}
+.filter span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.filter .d{background:#fde3d8}.filter .y{background:#e3eedf}
+.cls{background:var(--card);border-radius:14px;padding:12px;margin-top:8px;border-left:5px solid var(--rose)}
+.cls.y{border-left-color:var(--sage)}
+.cls .row{display:flex;justify-content:space-between;align-items:center}
+.cls small{color:var(--muted)}
+.bar{height:6px;background:#eee;border-radius:6px;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose)}
+.cls.y .bar i{background:var(--sage)}
+.mini{font:inherit;font-size:12px;font-weight:800;border:0;border-radius:10px;padding:7px 12px;background:var(--ink);color:#fff;cursor:pointer}
+.mini.wait{background:#bdb3a9}
+.field{margin-top:10px}
+.field label{font-size:12px;font-weight:700;display:block;margin-bottom:4px}
+.field select,.field input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);font:inherit;background:#fff}
+.chk{display:flex;gap:8px;font-size:12px;margin-top:10px;color:#5c544d}
+.ok{text-align:center;padding-top:30px}
+.ok .big{width:70px;height:70px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 14px}
+.rule{background:#fff6ee;border:1px dashed var(--peach);border-radius:12px;padding:10px;font-size:12px;margin-top:12px}
+.admin{background:var(--card);border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
+.admin .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f2ebe3}
+.admin .row:last-child{border:0}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat div{background:var(--card);border-radius:12px;padding:10px}
+.stat b{font-size:20px;display:block}
+</style>
+</head>
+<body>
+<div class="top"><span><b>Concepto</b> · flujo de reservas con créditos · precios y horarios de ejemplo</span>
+<span class="tabs"><button class="on" data-s="s1">1 Paquetes</button><button data-s="s2">2 Reservar</button><button data-s="s3">3 Confirmación</button><button data-s="s4">4 Admin</button></span></div>
+
+<div class="stage">
+<div class="phone">
+
+<div class="screen on" id="s1">
+  <div class="hd"><span class="brand">Tu Estudio</span><span class="wallet">0 créditos</span></div>
+  <h2>Baila y fluye con tu bebé</h2>
+  <p class="muted">Baile con portabebé y yoga para bebés. Un paquete sirve para las dos clases.</p>
+  <div class="pack" data-c="1"><div><b>Clase individual</b><div class="muted">1 crédito</div></div><div class="q">Q[ ]</div></div>
+  <div class="pack on" data-c="5"><div><b>Paquete 5 clases <span class="tag">Popular</span></b><div class="muted">Vence 1 mes después de la compra</div></div><div class="q">Q[ ]</div></div>
+  <div class="pack" data-c="7"><div><b>Paquete 7 clases</b><div class="muted">Vence 1 mes después de la compra</div></div><div class="q">Q[ ]</div></div>
+  <button class="btn" onclick="buy()">Comprar paquete</button>
+  <button class="btn alt" onclick="go('s2')">Reservar clase de prueba gratis</button>
+</div>
+
+<div class="screen" id="s2">
+  <div class="hd"><span class="brand">Reservar</span><span class="wallet" id="w">5 créditos · vence 7 ene</span></div>
+  <div class="days" id="days"></div>
+  <div class="filter"><span class="d">● Baile</span><span class="y">● Yoga</span></div>
+  <div id="list"></div>
+  <div class="rule">Cancela 12 h antes y te devolvemos el crédito. Después de eso, el crédito se pierde.</div>
+</div>
+
+<div class="screen" id="s3">
+  <div class="hd"><span class="brand">Confirmar</span><span class="wallet" id="w2">5 créditos</span></div>
+  <h2 id="ct">Yoga para bebés</h2>
+  <p class="muted" id="cd">Martes · 10:00 am · 1 crédito</p>
+  <div class="field"><label>Edad del bebé</label><select><option>2 a 4 meses</option><option>5 a 8 meses</option><option>9 a 12 meses</option><option>13 a 18 meses</option></select></div>
+  <div class="field"><label>Nombre del bebé</label><input placeholder="Opcional"></div>
+  <label class="chk"><input type="checkbox" checked> Confirmo que mi bebé y yo estamos en condiciones de participar y acepto el consentimiento.</label>
+  <button class="btn" onclick="confirmB()">Confirmar con 1 crédito</button>
+  <div class="ok" id="okb" style="display:none"><div class="big">✓</div><h2>¡Listo!</h2><p class="muted">Te enviamos la confirmación por correo y un recordatorio por WhatsApp 24 h antes.</p></div>
+</div>
+
+<div class="screen" id="s4">
+  <div class="hd"><span class="brand">Panel del estudio</span><span class="wallet">Admin</span></div>
+  <div class="stat"><div><b>42</b><span class="muted">Reservas esta semana</span></div><div><b>18</b><span class="muted">Paquetes vendidos</span></div><div><b>3</b><span class="muted">Paquetes vencidos</span></div><div><b>86%</b><span class="muted">Asistencia</span></div></div>
+  <div class="admin"><b>Ajustar créditos · Ana M.</b>
+    <div class="row"><span>Créditos actuales</span><b id="ac">3</b></div>
+    <div class="row"><span>Vence</span><b id="ae">7 ene</b></div>
+    <div class="row" style="gap:6px"><button class="mini" onclick="adj(1)">+1</button><button class="mini" onclick="adj(-1)">−1</button><button class="mini" onclick="ext()">Extender 7 días</button></div>
+  </div>
+  <div class="admin"><b>Lista de espera · Baile jueves 9:00</b>
+    <div class="row"><span>1. Laura P.</span><span class="muted">entra si alguien cancela</span></div>
+    <div class="row"><span>2. Sofía R.</span><span class="muted">en espera</span></div>
+  </div>
+</div>
+
+</div>
+
+<div class="side">
+  <h1>Paquetes, créditos y reservas en un solo lugar</h1>
+  <p>Así se vería tu flujo en el teléfono, en español. Toca las pestañas de arriba para recorrerlo.</p>
+  <ul>
+    <li><b>Créditos que se descuentan solos</b>Cada reserva usa 1 crédito y el saldo con su fecha de vencimiento siempre está visible.</li>
+    <li><b>Cupos por clase y lista de espera</b>La clase se cierra al llenarse y la lista de espera entra sola si alguien cancela.</li>
+    <li><b>Regla de 12 horas</b>Si cancelan a tiempo recuperan el crédito; si no, lo pierden. Sin trabajo manual.</li>
+    <li><b>Panel para ti</b>Ajusta o extiende créditos y ve asistencia, ventas y paquetes vencidos.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+const C=[
+ {d:0,t:"Yoga para bebés",h:"10:00 am",y:1,cap:10,in:6},
+ {d:0,t:"Baile con portabebé",h:"5:30 pm",y:0,cap:12,in:12},
+ {d:1,t:"Baile con portabebé",h:"9:00 am",y:0,cap:12,in:9},
+ {d:2,t:"Yoga para bebés",h:"10:00 am",y:1,cap:8,in:3},
+ {d:3,t:"Baile con portabebé",h:"9:00 am",y:0,cap:15,in:15},
+ {d:4,t:"Yoga para bebés",h:"11:00 am",y:1,cap:10,in:7}
+];
+const D=["Mar 8","Mié 9","Jue 10","Vie 11","Sáb 12"];
+let cr=5,day=0;
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===id))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+document.querySelectorAll('.pack').forEach(p=>p.onclick=()=>{document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('on',x===p))});
+function buy(){cr=+document.querySelector('.pack.on').dataset.c;upd();go('s2')}
+function upd(){document.getElementById('w').textContent=cr+' créditos · vence 7 ene';document.getElementById('w2').textContent=cr+' créditos'}
+function drawDays(){document.getElementById('days').innerHTML=D.map((x,i)=>`<button class="${i===day?'on':''}" onclick="day=${i};drawDays();drawList()">${x.split(' ')[0]}<b>${x.split(' ')[1]}</b></button>`).join('')}
+function drawList(){const L=C.filter(c=>c.d===day);document.getElementById('list').innerHTML=L.length?L.map((c,i)=>{const full=c.in>=c.cap;return `<div class="cls ${c.y?'y':''}"><div class="row"><div><b>${c.t}</b><br><small>${c.h} · 45 min</small></div>${full?`<button class="mini wait">Lista de espera</button>`:`<button class="mini" onclick="pick('${c.t}','${D[day]} · ${c.h}')">Reservar</button>`}</div><div class="bar"><i style="width:${c.in/c.cap*100}%"></i></div><small>${full?'Clase llena':(c.cap-c.in)+' cupos de '+c.cap}</small></div>`}).join(''):'<p class="muted" style="margin-top:10px">Sin clases este día.</p>'}
+function pick(t,d){document.getElementById('ct').textContent=t;document.getElementById('cd').textContent=d+' · 1 crédito';document.getElementById('okb').style.display='none';go('s3')}
+function confirmB(){if(cr>0){cr--;upd()}document.getElementById('okb').style.display='block'}
+let ac=3,ae=7;function adj(n){ac=Math.max(0,ac+n);document.getElementById('ac').textContent=ac}
+function ext(){ae+=7;document.getElementById('ae').textContent=(ae>31?(ae-31)+' feb':ae+' ene')}
+drawDays();drawList();upd();
+</script>
+</body>
+</html>
