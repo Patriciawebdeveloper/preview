@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forerunner Redesign Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0c;--panel:#171715;--line:#2a2a27;--text:#f2efe8;--mute:#a19d94;--accent:#e8b04a;--light:#f6f3ec;--ink:#151513}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+h1,h2,h3,.logo{font-family:Archivo,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.note{background:var(--accent);color:var(--ink);font-size:13px;padding:8px 16px;text-align:center;font-weight:600}
+.tabs{display:flex;gap:6px;justify-content:center;padding:14px;background:#000;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--line);padding:9px 16px;border-radius:6px;font:600 13px Inter;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.view{display:none}.view.on{display:block}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;letter-spacing:.08em}
+nav{display:flex;gap:24px;font-size:14px;color:var(--mute)}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:600;font-size:14px}
+.btn.p{background:var(--accent);color:var(--ink)}.btn.g{border:1px solid #4a4a45}
+.wrap{padding:72px 5vw;max-width:1200px;margin:0 auto}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,6vw,70px);line-height:1.02;max-width:900px}
+.hero p{color:var(--mute);font-size:18px;max-width:620px;margin:20px 0 30px}
+.reel{margin-top:44px;aspect-ratio:21/9;border-radius:10px;background:linear-gradient(120deg,#2b2620,#121210 60%,#3a2e1a);display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.play{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:26px;backdrop-filter:blur(6px)}
+.tag{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--mute)}
+.finder{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;margin-top:-20px}
+.finder h3{font-size:22px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;cursor:pointer;color:var(--mute)}
+.chip.on{background:var(--text);color:var(--ink);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#3b3126,#1a1917);display:grid;place-items:center;color:#fff8;font-size:22px}
+.card div.b{padding:16px}.card h4{font-size:16px}.card p{color:var(--mute);font-size:13px;margin-top:4px}
+.card .lnk{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.light{background:var(--light);color:var(--ink)}.light .mute{color:#6b675f}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.step{border-top:2px solid var(--accent);padding-top:14px}.step b{font-family:Archivo}
+.cta{text-align:center;padding:80px 5vw;background:linear-gradient(180deg,#1b1813,#0d0d0c)}
+.cta h2{font-size:clamp(28px,4vw,44px)}
+.cta p{color:var(--mute);margin:12px 0 26px}
+.sticky{display:none}
+@media(max-width:760px){nav{display:none}.split,.steps{grid-template-columns:1fr}.sticky{display:flex;position:fixed;bottom:0;left:0;right:0;gap:8px;padding:10px;background:#000;border-top:1px solid var(--line);z-index:30}.sticky a{flex:1;text-align:center}}
+.cs-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.cs-meta span{color:var(--mute);display:block;font-size:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.ph{color:var(--accent);font-style:italic}
+.price{font-family:Archivo;font-size:34px;font-weight:800}
+ul.check{list-style:none}ul.check li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}ul.check li:before{content:"✓  ";color:var(--accent)}
+.light ul.check li{border-color:#ddd8cc}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}
+.form input,.form select,.form textarea{width:100%;background:#0f0f0e;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:6px;margin-top:6px;font:14px Inter}
+.form label{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.slot{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:6px;margin:6px 6px 0 0;font-size:13px}
+.slot.on{border-color:var(--accent);color:var(--accent)}
+code{background:#000;padding:2px 6px;border-radius:4px;font-size:12px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="note">Redesign concept for Forerunner by Patricia. Built to map to native Squarespace sections. Placeholder copy and video marked in gold italics.</div>
+<div class="tabs">
+<button class="on" onclick="show('home',this)">Homepage</button>
+<button onclick="show('case',this)">Case study template</button>
+<button onclick="show('service',this)">Service page: Proof Pipeline</button>
+<button onclick="show('book',this)">Booking + GA4 + redirects</button>
+</div>
+
+<!-- HOME -->
+<section id="home" class="view on">
+<header><div class="logo">FORERUNNER</div><nav><a>Work</a><a>Services</a><a>About</a></nav><a class="btn p">Book a strategy call</a></header>
+<div class="wrap hero">
+<div class="eyebrow">Video production + creative strategy · Bowling Green, KY</div>
+<h1>Video that recruits, sells and earns trust for businesses like yours.</h1>
+<p>Referred here? Pick your industry below and watch what we made for a company like yours. Then book a 20-minute call to talk about yours.</p>
+<a class="btn p">Book a strategy call</a> &nbsp; <a class="btn g">See work for my industry ↓</a>
+<div class="reel"><div class="play">▶</div><div class="tag">Background reel · native Squarespace Video block, muted autoplay</div></div>
+</div>
+<div class="wrap" style="padding-top:0">
+<div class="finder">
+<h3>Find work for a business like yours</h3>
+<p style="color:var(--mute);font-size:14px">One tap filters the projects. Built with a Squarespace Portfolio page and category filters, so your team adds projects without code.</p>
+<div class="chips">
+<span class="chip on">Contractors & trades</span><span class="chip">Recruiting</span><span class="chip">Healthcare</span><span class="chip">Nonprofit</span><span class="chip">Retail & local brands</span><span class="chip">Brand story</span>
+</div>
+<div class="grid">
+<div class="card"><div class="thumb">▶</div><div class="b"><h4>Fisher Contracting</h4><p>Recruiting video series · Contractors</p><a class="lnk">Watch + read the case study →</a></div></div>
+<div class="card"><div class="thumb">▶</div><div class="b"><h4 class="ph">Client project 2</h4><p>Safety training series · Contractors</p><a class="lnk">Watch + read the case study →</a></div></div>
+<div class="card"><div class="thumb">▶</div><div class="b"><h4 class="ph">Client project 3</h4><p>Brand commercial · Trades</p><a class="lnk">Watch + read the case study →</a></div></div>
+</div>
+</div>
+</div>
+<div class="light"><div class="wrap">
+<div class="eyebrow">What we do</div>
+<h2 style="font-size:36px;max-width:640px">Pick the offer that fits where you are.</h2>
+<div class="grid" style="margin-top:28px">
+<div class="box" style="background:#fff;border-color:#e2ddd1"><h3>Proof Pipeline</h3><p class="mute" style="margin:8px 0 14px">Ongoing video content and ads that keep showing proof every month.</p><a style="font-weight:600">View the service →</a></div>
+<div class="box" style="background:#fff;border-color:#e2ddd1"><h3 class="ph">Offer 2</h3><p class="mute" style="margin:8px 0 14px">One-off brand film or commercial.</p><a style="font-weight:600">View the service →</a></div>
+<div class="box" style="background:#fff;border-color:#e2ddd1"><h3 class="ph">Offer 3</h3><p class="mute" style="margin:8px 0 14px">Recruiting video campaign.</p><a style="font-weight:600">View the service →</a></div>
+</div>
+<div class="steps">
+<div class="step"><b>1. Strategy call</b><p class="mute">20 minutes. What you need video to do.</p></div>
+<div class="step"><b>2. Plan + shoot</b><p class="mute">Creative approach, scripts and production days.</p></div>
+<div class="step"><b>3. Launch + measure</b><p class="mute">Delivered, posted and tracked.</p></div>
+</div>
+</div></div>
+<div class="cta"><h2>Want something like this for your business?</h2><p>Tell us what you need video to do. We'll reply within one business day.</p><a class="btn p">Book a strategy call</a></div>
+<div class="sticky"><a class="btn g">See work</a><a class="btn p">Book a call</a></div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="case" class="view">
+<header><div class="logo">FORERUNNER</div><nav><a>Work</a><a>Services</a><a>About</a></nav><a class="btn p">Book a strategy call</a></header>
+<div class="wrap">
+<div class="eyebrow">Case study · Contractors · Recruiting</div>
+<h1 style="font-size:clamp(34px,5vw,58px);line-height:1.05;max-width:860px">How Fisher Contracting used video to recruit skilled tradespeople.</h1>
+<div class="cs-meta"><div><span>Client</span>Fisher Contracting</div><div><span>Industry</span>Commercial construction</div><div><span>Deliverables</span><i class="ph">Recruiting film + 3 cutdowns</i></div><div><span>Service</span>Proof Pipeline</div></div>
+<div class="reel"><div class="play">▶</div><div class="tag">Hero video: the main piece, plays in page</div></div>
+</div>
+<div class="wrap split" style="padding-top:0">
+<div><div class="eyebrow">The objective</div><h3 style="font-size:24px;margin-bottom:10px">What Fisher needed</h3><p style="color:var(--mute)" class="ph">Two or three sentences on the hiring problem: roles hard to fill, who they wanted to reach, why job posts alone weren't working.</p></div>
+<div><div class="eyebrow">Our creative approach</div><h3 style="font-size:24px;margin-bottom:10px">Why we made it this way</h3><p style="color:var(--mute)" class="ph">The idea behind the piece: real crew members on real job sites, telling candidates what the work and the culture are actually like.</p></div>
+</div>
+<div class="wrap" style="padding-top:0">
+<div class="eyebrow">The work</div>
+<div class="grid"><div class="card"><div class="thumb">▶</div><div class="b"><h4>Cutdown 1</h4><p>30s social ad</p></div></div><div class="card"><div class="thumb">▶</div><div class="b"><h4>Cutdown 2</h4><p>15s vertical</p></div></div><div class="card"><div class="thumb">▶</div><div class="b"><h4>Cutdown 3</h4><p>Careers page loop</p></div></div></div>
+<div class="box" style="margin-top:26px"><div class="eyebrow">What happened next</div><p class="ph">Result or client quote goes here, in Fisher's words.</p></div>
+</div>
+<div class="cta"><h2>Hiring is hard for contractors. Video helps.</h2><p>Book a call and we'll show you how we'd approach yours.</p><a class="btn p">Book a strategy call</a> &nbsp; <a class="btn g">See more contractor work</a></div>
+<div class="wrap"><div class="box"><b>For your team:</b> <span style="color:var(--mute)">this page is one Squarespace page built from saved sections. Duplicate it, swap the video URL, text and category tag, and it shows up under the right industry filter on the homepage.</span></div></div>
+</section>
+
+<!-- SERVICE -->
+<section id="service" class="view">
+<header><div class="logo">FORERUNNER</div><nav><a>Work</a><a>Services</a><a>About</a></nav><a class="btn p">Book a strategy call</a></header>
+<div class="wrap hero">
+<div class="eyebrow">Service · Proof Pipeline</div>
+<h1 style="font-size:clamp(34px,5vw,60px)">Fresh proof on every channel, every month.</h1>
+<p>Ongoing video content and advertising for businesses that want customers and candidates to see their work, people and results, without hiring an in-house team.</p>
+<a class="btn p">Book a strategy call</a>
+</div>
+<div class="light"><div class="wrap split">
+<div><div class="eyebrow">Who it's for</div><ul class="check"><li>Local and regional businesses with a story worth showing</li><li>Teams that need steady content, not one video a year</li><li>Companies recruiting or running paid ads</li></ul></div>
+<div><div class="eyebrow">What's included</div><ul class="check"><li>Monthly shoot day</li><li><i class="ph">X</i> edited videos + cutdowns</li><li>Ad creative and posting plan</li><li>Monthly results check-in</li></ul></div>
+</div></div>
+<div class="wrap split">
+<div class="box"><div class="eyebrow">Expected investment</div><div class="price ph">From $X / month</div><p style="color:var(--mute);margin-top:8px">Clear range up front so the right prospects book the call.</p></div>
+<div class="box"><div class="eyebrow">How to get started</div><div class="steps" style="grid-template-columns:1fr;margin-top:6px"><div class="step"><b>1. Book a strategy call</b></div><div class="step"><b>2. Get a content plan</b></div><div class="step"><b>3. First shoot within <i class="ph">X</i> weeks</b></div></div></div>
+</div>
+<div class="wrap" style="padding-top:0"><div class="eyebrow">Proof Pipeline work</div><div class="grid"><div class="card"><div class="thumb">▶</div><div class="b"><h4>Fisher Contracting</h4><a class="lnk">Case study →</a></div></div><div class="card"><div class="thumb">▶</div><div class="b"><h4 class="ph">Project 2</h4><a class="lnk">Case study →</a></div></div></div></div>
+<div class="wrap"><div class="box"><b>Same layout, every offer:</b> <span style="color:var(--mute)">this template becomes the landing page for each of your offerings. Duplicate, change the text and price, point the ad to it.</span></div></div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="view">
+<div class="wrap split">
+<div>
+<div class="eyebrow">Inquiry + booking flow</div>
+<h2 style="font-size:32px;margin-bottom:14px">Book a strategy call</h2>
+<div class="form">
+<label>Name<input placeholder="Jane Smith"></label>
+<label>Company<input placeholder="Company name"></label>
+<label>What do you need video to do?<select><option>Recruit people</option><option>Sell a product or service</option><option>Tell our brand story</option><option>Ongoing content (Proof Pipeline)</option></select></label>
+<label>How did you hear about us?<select><option>Referral</option><option>Google</option><option>Social</option></select></label>
+<label>Pick a time</label>
+<div><span class="slot">Tue 10:00</span><span class="slot on">Tue 14:00</span><span class="slot">Wed 11:00</span><span class="slot">Thu 09:30</span></div>
+<a class="btn p" style="margin-top:20px">Confirm booking</a>
+</div>
+<p style="color:var(--mute);font-size:13px;margin-top:12px">Squarespace Scheduling (Acuity) or your current calendar tool, embedded natively. Inquiry email goes to your team inbox, tested on desktop and mobile.</p>
+</div>
+<div>
+<div class="box"><div class="eyebrow">GA4 conversion tracking</div>
+<table><tr><th>Event</th><th>Fires when</th></tr>
+<tr><td><code>generate_lead</code></td><td>Inquiry form submitted</td></tr>
+<tr><td><code>book_call</code></td><td>Booking confirmed (thank-you page)</td></tr>
+<tr><td><code>case_study_view</code></td><td>Case study page viewed</td></tr>
+<tr><td><code>video_start</code></td><td>Visitor plays a project video</td></tr></table>
+<p style="color:var(--mute);font-size:13px;margin-top:10px">Each one tested in GA4 DebugView before handoff, and the booking marked as a key event.</p></div>
+<div class="box" style="margin-top:18px"><div class="eyebrow">URL + redirect map</div>
+<table><tr><th>Current URL</th><th>New URL</th></tr>
+<tr><td class="ph">/portfolio</td><td>/work</td></tr>
+<tr><td class="ph">/services</td><td>/services (kept)</td></tr>
+<tr><td class="ph">/contact</td><td>/book (301)</td></tr></table>
+<p style="color:var(--mute);font-size:13px;margin-top:10px">Full crawl of forerunner.tv first. Existing URLs kept wherever possible, 301s set in Squarespace URL Mappings for the rest.</p></div>
+<div class="box" style="margin-top:18px"><div class="eyebrow">Handoff walkthrough</div><ul class="check"><li>Add a new project</li><li>Swap a video</li><li>Update a service page</li></ul></div>
+</div>
+</div>
+</section>
+
+<script>
+function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')});
+document.querySelectorAll('.slot').forEach(c=>c.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));c.classList.add('on')});
+</script>
+</body>
+</html>
