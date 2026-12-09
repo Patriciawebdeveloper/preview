@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawzee Pre-Launch Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22252b;--mute:#6b707a;--bg:#fffaf3;--cream:#fff1dd;--orange:#ff7a3d;--teal:#1f7a74;--line:#f0e3cf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,sans-serif;background:#f3ede4;color:var(--ink)}
+h1,h2,h3,.logo{font-family:'Baloo 2',sans-serif}
+.note{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px}
+.tabs{display:flex;gap:6px;justify-content:center;padding:14px;flex-wrap:wrap;position:sticky;top:0;background:#f3ede4;z-index:20}
+.tabs button{border:1px solid #e0d4c1;background:#fff;padding:9px 16px;border-radius:99px;font:700 13px Nunito;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.view{display:none}.view.on{display:block}
+.site{max-width:1140px;margin:0 auto 40px;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.07);border-radius:14px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 36px}
+.logo{font-size:30px;color:var(--orange);font-weight:800}
+.pill{background:var(--cream);color:var(--orange);padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px 36px 60px;align-items:center}
+.hero h1{font-size:54px;line-height:1.02;margin:14px 0}
+.hero p{color:var(--mute);font-size:18px;margin-bottom:22px;max-width:460px}
+.form{display:flex;gap:8px;max-width:460px;background:#fff;padding:7px;border-radius:14px;box-shadow:0 6px 20px rgba(255,122,61,.15)}
+.form input{flex:1;border:0;padding:12px;font:16px Nunito;outline:none}
+.btn{background:var(--orange);color:#fff;border:0;padding:14px 22px;border-radius:10px;font:800 15px Nunito;cursor:pointer;white-space:nowrap}
+.small{font-size:13px;color:var(--mute);margin-top:10px}
+.counter{display:flex;gap:18px;margin-top:20px}
+.counter div{font-size:13px;color:var(--mute)}.counter b{display:block;font:800 24px 'Baloo 2';color:var(--ink)}
+.prod{aspect-ratio:1;border-radius:24px;background:radial-gradient(circle at 30% 30%,#ffd7b8,#ff9f6e 60%,#ff7a3d);position:relative;display:grid;place-items:center}
+.prod span{background:#fff;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700}
+.badge{position:absolute;top:18px;right:18px;background:var(--teal);color:#fff;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700}
+.sec{padding:60px 36px}
+.sec h2{font-size:38px;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--mute);margin-bottom:34px}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ben div{background:#fff;border-radius:18px;padding:26px;border:1px solid var(--line)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.ben h3{font-size:22px;margin-bottom:6px}.ben p{color:var(--mute);font-size:15px}
+.how{background:var(--teal);color:#fff}
+.how .sub{color:#cfe6e3}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps div{background:rgba(255,255,255,.08);border-radius:18px;padding:24px}
+.steps b{font:800 34px 'Baloo 2';color:#ffd0b5}
+.perk{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.perk ul{list-style:none}.perk li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.perk li:before{content:"🐾  "}
+.faq div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:10px}
+.faq b{display:block;margin-bottom:4px}
+.final{background:var(--orange);color:#fff;text-align:center;border-radius:24px;margin:0 36px 50px;padding:50px 30px}
+.final h2{font-size:40px;margin-bottom:8px}
+.final .form{margin:22px auto 0}
+footer{padding:20px 36px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.ph{font-style:italic;color:var(--orange)}
+/* email */
+.mail{max-width:560px;margin:10px auto 40px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.07)}
+.mail .meta{padding:16px 22px;border-bottom:1px solid #eee;font-size:13px;color:var(--mute)}
+.mail .top{background:var(--orange);color:#fff;text-align:center;padding:30px}
+.mail .body{padding:28px 30px;font-size:15px;line-height:1.6}
+.mail .code{background:var(--cream);border:2px dashed var(--orange);text-align:center;padding:14px;font:800 22px 'Baloo 2';color:var(--orange);margin:16px 0;border-radius:10px}
+/* phone */
+.phonewrap{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;padding-bottom:40px}
+.phone{width:360px;height:740px;border:10px solid #111;border-radius:38px;overflow-y:auto;background:var(--bg)}
+.phone .hero{grid-template-columns:1fr;padding:18px}
+.phone .hero h1{font-size:36px}
+.phone .form{flex-direction:column}
+.phone .ben{grid-template-columns:1fr}
+.thanks{display:grid;place-items:center;text-align:center;padding:60px 24px}
+.check{width:70px;height:70px;border-radius:50%;background:var(--teal);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 16px}
+.plan{max-width:920px;margin:0 auto 50px;background:#fff;border-radius:14px;padding:32px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12.5px;text-transform:uppercase}
+@media(max-width:800px){.hero,.perk{grid-template-columns:1fr}.ben,.steps{grid-template-columns:1fr}.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="note">Pre-launch concept for Pawzee by Patricia · product photos and copy are placeholders until you share yours</div>
+<div class="tabs">
+<button class="on" onclick="show('land',this)">Landing page</button>
+<button onclick="show('mobile',this)">Mobile + thank-you</button>
+<button onclick="show('email',this)">Confirmation email</button>
+<button onclick="show('plan',this)">Setup plan</button>
+</div>
+
+<section id="land" class="view on"><div class="site">
+<header><div class="logo">pawzee</div><span class="pill">Launching soon</span></header>
+<div class="hero">
+<div>
+<span class="pill">🐾 Early access list now open</span>
+<h1>The accessory your dog will actually love.</h1>
+<p>Pawzee is almost here. Join the waitlist to get first access, a launch-day discount and a say in the final colors.</p>
+<div class="form"><input placeholder="Your email address"><button class="btn" onclick="show('mobile',document.querySelectorAll('.tabs button')[1])">Get early access</button></div>
+<div class="small">No spam. One email when we launch, plus your discount code.</div>
+<div class="counter"><div><b>1,240</b>on the waitlist</div><div><b>20%</b>early-bird discount</div><div><b>Spring</b>launch window</div></div>
+</div>
+<div class="prod"><span>Your product photo here</span><div class="badge">Early bird: 20% off</div></div>
+</div>
+<div class="sec"><h2>Why pet parents are waiting for it</h2><p class="sub">Three clear benefits, written for the real problem it solves.</p>
+<div class="ben">
+<div><div class="ico">💪</div><h3>Built to last</h3><p class="ph">Benefit 1: what makes it tougher than what they use now.</p></div>
+<div><div class="ico">🐶</div><h3>Comfort first</h3><p class="ph">Benefit 2: why their dog will like wearing or using it.</p></div>
+<div><div class="ico">✨</div><h3>Looks good, cleans easy</h3><p class="ph">Benefit 3: the everyday convenience for the owner.</p></div>
+</div></div>
+<div class="sec how"><h2>How early access works</h2><p class="sub">Simple, and no payment needed today.</p>
+<div class="steps"><div><b>1</b><h3>Join the list</h3><p>Drop your email. Takes five seconds.</p></div><div><b>2</b><h3>Get your code</h3><p>Your 20% launch code lands in your inbox right away.</p></div><div><b>3</b><h3>Shop first</h3><p>We email you 24 hours before everyone else.</p></div></div></div>
+<div class="sec perk"><div class="prod" style="aspect-ratio:4/3"><span>Lifestyle photo: dog + product</span></div>
+<div><h2 style="text-align:left">Waitlist perks</h2><ul><li>20% off your first order</li><li>24-hour early access before public launch</li><li>Vote on launch colors</li><li>Free shipping on launch week</li></ul></div></div>
+<div class="sec faq"><h2>Questions</h2><p class="sub">Answers before they're asked.</p>
+<div><b>When does Pawzee launch?</b><span class="ph">Your launch window here.</span></div>
+<div><b>Do I pay anything now?</b>No. Joining the waitlist is free.</div>
+<div><b>Which sizes will be available?</b><span class="ph">Your sizes here.</span></div>
+</div>
+<div class="final"><h2>Be first in line.</h2><p>Early-bird spots get the 20% code.</p><div class="form"><input placeholder="Your email address"><button class="btn" style="background:var(--ink)">Join the waitlist</button></div></div>
+<footer>© Pawzee · Privacy · Contact</footer>
+</div></section>
+
+<section id="mobile" class="view"><div class="phonewrap">
+<div class="phone">
+<header style="padding:14px 18px"><div class="logo" style="font-size:24px">pawzee</div><span class="pill">Soon</span></header>
+<div class="hero"><div><span class="pill">🐾 Early access open</span><h1>The accessory your dog will actually love.</h1><p style="font-size:16px">Join the waitlist for first access and 20% off at launch.</p>
+<div class="form"><input placeholder="Your email"><button class="btn">Get early access</button></div><div class="small">1,240 pet parents already joined</div></div>
+<div class="prod"><span>Product photo</span></div></div>
+<div class="sec" style="padding:20px 18px"><div class="ben"><div><div class="ico">💪</div><h3>Built to last</h3></div><div><div class="ico">🐶</div><h3>Comfort first</h3></div></div></div>
+</div>
+<div class="phone"><div class="thanks"><div><div class="check">✓</div><h2 style="font-size:32px">You're on the list!</h2><p style="color:var(--mute);margin:10px 0 20px">Check your inbox for your 20% early-bird code.</p>
+<div style="background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line)"><b>Want to skip the line?</b><p style="color:var(--mute);font-size:14px;margin:6px 0 12px">Share your link. Every friend who joins moves you up.</p><button class="btn" style="width:100%">Copy my invite link</button></div>
+<p class="small" style="margin-top:18px">Follow us on Instagram for sneak peeks</p></div></div></div>
+</div></section>
+
+<section id="email" class="view"><div class="mail">
+<div class="meta">From: Pawzee &lt;hello@pawzee.com&gt;<br>Subject: You're in 🐾 Here's your early-bird code</div>
+<div class="top"><div class="logo" style="color:#fff;font-size:34px">pawzee</div><p>Welcome to the pack</p></div>
+<div class="body">
+<p>Hi there,</p><p style="margin-top:10px">Thanks for joining the Pawzee waitlist. You'll be one of the first to get it when we launch.</p>
+<div class="code">EARLYPAW20</div>
+<p>Save this code for 20% off your first order. We'll email you 24 hours before public launch so you can shop first.</p>
+<p style="margin-top:14px">Talk soon,<br><b>The Pawzee team</b></p>
+</div></div>
+<p style="text-align:center;color:var(--mute);font-size:13px;margin-bottom:40px">Sent automatically by Shopify Email the moment someone signs up. No extra app cost.</p>
+</section>
+
+<section id="plan" class="view"><div class="plan">
+<h2 style="font-size:32px">How I'd set this up in Shopify</h2>
+<table>
+<tr><th>Your scope</th><th>How it's built</th></tr>
+<tr><td>Clean Shopify store</td><td>Free theme (Dawn or Horizon) styled to the Pawzee brand, password page off, store looks finished</td></tr>
+<tr><td>Single-product landing page</td><td>Homepage built as one focused page: hero, benefits, how it works, perks, FAQ, final call to action</td></tr>
+<tr><td>Waitlist signup form</td><td>Native Shopify customer form, tagged "waitlist" so every signup is a real customer record you own</td></tr>
+<tr><td>Automatic email confirmation</td><td>Shopify Email automation triggered by the signup, sends the welcome and discount code instantly</td></tr>
+<tr><td>Strong calls to action</td><td>Signup form in the hero and at the bottom, sticky on mobile, early-bird offer next to every button</td></tr>
+<tr><td>Mobile + desktop</td><td>Tested on phone, tablet and desktop before handoff</td></tr>
+<tr><td>Validate demand</td><td>Waitlist count, signup rate and traffic source tracked in Shopify analytics so you know if demand is real before mass production</td></tr>
+</table>
+</div></section>
+
+<script>
+function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)}
+</script>
+</body>
+</html>
