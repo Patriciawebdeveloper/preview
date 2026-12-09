@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma to Squarespace 7.1: Build Process + Client Handoff Sample</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1b;--mute:#6d6a64;--line:#e6e1d8;--bg:#faf8f4;--accent:#2f5d50;--soft:#e9f0ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2{font-family:'DM Serif Display',serif;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:48px 24px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;letter-spacing:.04em}
+h1{font-size:clamp(32px,5vw,48px);margin:14px 0 10px}
+.lead{color:var(--mute);font-size:17px;max-width:680px}
+.tabs{display:flex;gap:6px;margin:32px 0 22px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:6px;font:600 13px Inter;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:16px}
+.card h2{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.step b{display:block;color:var(--accent);font-size:13px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.ok{color:var(--accent);font-weight:600}
+code{background:#f1eee8;padding:2px 6px;border-radius:4px;font-size:12.5px}
+pre{background:#1d1d1b;color:#e9e6df;padding:16px;border-radius:8px;font-size:12.5px;overflow:auto;margin-top:10px}
+ul{padding-left:18px}li{margin:5px 0;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.foot{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">SAMPLE · built by Patricia</span>
+<h1>Figma to Squarespace 7.1, done the same way every time.</h1>
+<p class="lead">How I take an approved Figma file to a live, editable Squarespace page, plus the handoff doc your client receives at the end. Every project follows this so you never have to chase me for status or explain a site twice.</p>
+
+<div class="tabs">
+<button class="on" onclick="show('process',this)">Build process</button>
+<button onclick="show('qa',this)">QA checklist</button>
+<button onclick="show('handoff',this)">Client handoff doc</button>
+<button onclick="show('turn',this)">Turnaround</button>
+</div>
+
+<section id="process" class="view on">
+<div class="steps">
+<div class="step"><b>1. Figma intake</b><p>Check frames for desktop, tablet and mobile. Flag anything Squarespace can't do natively before building, not after.</p></div>
+<div class="step"><b>2. Site styles first</b><p>Fonts, colors, button styles and spacing set in Site Styles so the whole site stays editable, no hard-coded one-offs.</p></div>
+<div class="step"><b>3. Build in Fluid Engine</b><p>Native sections and blocks. Saved sections for anything reused, so your client can duplicate pages.</p></div>
+<div class="step"><b>4. Light CSS only</b><p>Custom CSS only where Figma needs it, commented and grouped by section so the next person can read it.</p></div>
+<div class="step"><b>5. Responsive pass</b><p>Mobile layout adjusted block by block in the mobile editor, then checked on real tablet and phone widths.</p></div>
+<div class="step"><b>6. SEO + launch</b><p>Titles, descriptions, headings, alt text, URL slugs, redirects, domain and DNS checked before handoff.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>CSS I add is always documented like this</h2>
+<pre>/* ===== HOME: Hero ===== */
+/* Figma: 64px headline on desktop, 38px on mobile */
+#hero h1 { font-size: 64px; letter-spacing: -0.01em; }
+@media (max-width: 767px) { #hero h1 { font-size: 38px; } }
+
+/* ===== GLOBAL: Buttons ===== */
+/* Figma radius 6px, Site Styles max is pill or square */
+.sqs-button-element--primary { border-radius: 6px !important; }</pre></div>
+</section>
+
+<section id="qa" class="view">
+<div class="card"><h2>Pre-handoff QA</h2>
+<table>
+<tr><th>Check</th><th>How</th><th>Status</th></tr>
+<tr><td>Matches Figma</td><td>Side-by-side at 1440, 1024, 768, 390px</td><td class="ok">✓</td></tr>
+<tr><td>Mobile layout</td><td>Mobile editor, no overlapping blocks, tap targets 44px+</td><td class="ok">✓</td></tr>
+<tr><td>Forms</td><td>Test submission reaches the client inbox</td><td class="ok">✓</td></tr>
+<tr><td>Links + buttons</td><td>Every nav item and CTA clicked</td><td class="ok">✓</td></tr>
+<tr><td>On-page SEO</td><td>Page titles, meta descriptions, one H1, alt text, clean slugs</td><td class="ok">✓</td></tr>
+<tr><td>Redirects</td><td>Old URLs mapped in URL Mappings (301)</td><td class="ok">✓</td></tr>
+<tr><td>Domain + DNS</td><td>Records verified, SSL active, www and root both resolve</td><td class="ok">✓</td></tr>
+<tr><td>Speed</td><td>Images resized and compressed before upload</td><td class="ok">✓</td></tr>
+</table></div>
+</section>
+
+<section id="handoff" class="view">
+<div class="card">
+<span class="tag">Client handoff · sample</span>
+<h2 style="margin-top:10px">Your new website: how to keep it updated</h2>
+<p style="color:var(--mute);margin-bottom:14px">Site: example-therapy-practice.com · Platform: Squarespace 7.1 · Launched: [date]</p>
+<div class="grid2">
+<div><b>Edit text or images</b><ul><li>Pages, then the page, then Edit</li><li>Click any block to change text or swap an image</li><li>Save, then check mobile view (phone icon, top right)</li></ul></div>
+<div><b>Add a new service page</b><ul><li>Duplicate "Service Template" in Pages</li><li>Rename it, update the text and the URL slug</li><li>Add it to the menu under Services</li></ul></div>
+<div><b>Where things live</b><ul><li>Fonts and colors: Site Styles</li><li>Custom code: Website Tools, Custom CSS (commented)</li><li>Redirects: Settings, Developer Tools, URL Mappings</li></ul></div>
+<div><b>Don't change without asking</b><ul><li>DNS records in Domains</li><li>Custom CSS</li><li>Page URL slugs (breaks Google links)</li></ul></div>
+</div>
+<p style="margin-top:16px;font-size:14px"><b>Loom walkthrough:</b> a short screen recording covering the steps above, linked here.</p>
+</div>
+</section>
+
+<section id="turn" class="view">
+<div class="card"><h2>Typical turnaround</h2>
+<table>
+<tr><th>Job</th><th>Turnaround</th></tr>
+<tr><td>Homepage from approved Figma</td><td>2 to 3 business days</td></tr>
+<tr><td>Landing page</td><td>1 to 2 business days</td></tr>
+<tr><td>Full 5-page redesign</td><td>5 to 7 business days</td></tr>
+<tr><td>Mobile/tablet fixes on an existing site</td><td>1 business day</td></tr>
+<tr><td>Domain/DNS connection</td><td>Same day</td></tr>
+</table>
+<p style="color:var(--mute);font-size:14px;margin-top:12px">Updates in the Upwork chat at the end of each working day, with a link to what changed.</p></div>
+</section>
+
+<p class="foot">Sample process document. Client name and site are placeholders.</p>
+</div>
+<script>
+function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+</script>
+</body>
+</html>
