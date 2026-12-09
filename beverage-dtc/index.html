@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beverage DTC Store + Catalog Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14201c;--mute:#5f6b66;--bg:#f6f8f4;--line:#dfe6df;--lime:#c6ef5b;--deep:#0f3d33;--coral:#ff6f59}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#e9eee7;color:var(--ink)}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
+.note{background:var(--deep);color:#fff;text-align:center;font-size:13px;padding:9px}
+.tabs{display:flex;gap:6px;justify-content:center;padding:14px;flex-wrap:wrap;position:sticky;top:0;background:#e9eee7;z-index:20}
+.tabs button{border:1px solid #cfd8cf;background:#fff;padding:9px 16px;border-radius:99px;font:600 13px Inter;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.view{display:none}.view.on{display:block}
+.site{max-width:1140px;margin:0 auto 40px;background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.07)}
+.bar{background:var(--lime);text-align:center;font-size:13px;font-weight:600;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:700;color:var(--deep)}
+nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:50px 36px;background:var(--deep);color:#fff}
+.hero h1{font-size:52px;line-height:1.02;margin:12px 0}
+.hero p{color:#c8dcd5;margin-bottom:22px;max-width:440px}
+.btn{display:inline-block;background:var(--lime);color:var(--deep);padding:14px 24px;border-radius:99px;font-weight:700;font-size:14px}
+.btn.o{background:transparent;color:#fff;border:1px solid #fff;margin-left:8px}
+.cans{display:flex;gap:14px;justify-content:center}
+.can{width:90px;height:180px;border-radius:22px;display:grid;place-items:end center;padding-bottom:12px;color:#fff;font-size:11px;font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--lime)}
+.sec{padding:54px 36px}
+.sec h2{font-size:34px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.cat .sw{height:110px;border-radius:12px;margin-bottom:12px}
+.cat p{color:var(--mute);font-size:13px}
+.prod{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.prod .ph{height:180px;display:grid;place-items:center}
+.prod .ph div{width:60px;height:120px;border-radius:16px}
+.prod .b{padding:14px}.prod .pr{color:var(--mute);font-size:14px}
+.tagx{display:inline-block;background:var(--lime);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin-bottom:6px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:18px;text-align:center;font-size:13px;border-right:1px solid var(--line)}.trust b{display:block}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 36px}
+.big{background:linear-gradient(160deg,#ffd9cf,#ff6f59);border-radius:20px;aspect-ratio:1;display:grid;place-items:center}
+.big div{width:120px;height:240px;border-radius:30px;background:#fff3;border:2px solid #fff8}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.opt span{border:1.5px solid var(--line);background:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;cursor:pointer}
+.opt span.on{border-color:var(--deep);background:var(--deep);color:#fff}
+.sub{border:1.5px solid var(--deep);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
+.lab{font-weight:600;font-size:13.5px;margin-top:14px}
+.facts{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.facts div{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+/* catalog */
+.panel{max-width:1000px;margin:0 auto 40px;background:#fff;border-radius:14px;padding:30px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+.tree div{background:var(--bg);border-radius:12px;padding:18px;font-size:14px}
+.tree p{padding:3px 0}.tree .s{padding-left:16px;color:var(--mute)}
+.chk li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.chk li:before{content:"✓  ";color:var(--deep);font-weight:700}
+@media(max-width:800px){.hero,.pdp,.tree{grid-template-columns:1fr}.grid,.trust{grid-template-columns:1fr 1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="note">DTC store + catalog concept by Patricia · brand name, flavors and photos are placeholders</div>
+<div class="tabs">
+<button class="on" onclick="show('home',this)">Storefront</button>
+<button onclick="show('pdp',this)">Product page</button>
+<button onclick="show('cat',this)">Catalog structure</button>
+<button onclick="show('plan',this)">Setup checklist</button>
+</div>
+
+<section id="home" class="view on"><div class="site">
+<div class="bar">Free shipping on 2+ cases · Subscribe and save 15%</div>
+<header><div class="logo">brand</div><nav><span>Shop all</span><span>Variety packs</span><span>Subscribe</span><span>Find us</span></nav><span style="font-size:14px">Cart (0)</span></header>
+<div class="hero"><div><div class="eyebrow">Now shipping direct</div><h1>Straight from our brewery to your fridge.</h1><p>Order by the case, build a variety pack, or subscribe and never run out.</p><a class="btn">Shop all drinks</a><a class="btn o">Try the variety pack</a></div>
+<div class="cans"><div class="can" style="background:#ff6f59">FLAVOR 1</div><div class="can" style="background:#8bc34a">FLAVOR 2</div><div class="can" style="background:#f2b705">FLAVOR 3</div></div></div>
+<div class="trust"><div><b>Ships in 2 days</b>Packed cold-safe</div><div><b>Subscribe &amp; save</b>15% off, skip anytime</div><div><b>Free shipping</b>On 2+ cases</div><div><b>Secure checkout</b>Shop Pay, Apple Pay</div></div>
+<div class="sec"><h2>Shop by</h2><div class="grid">
+<div class="cat"><div class="sw" style="background:#ffe1da"></div><h3>Single flavors</h3><p>Pick a favorite by the case</p></div>
+<div class="cat"><div class="sw" style="background:#e6f4d0"></div><h3>Variety packs</h3><p>Try every flavor</p></div>
+<div class="cat"><div class="sw" style="background:#fff1c2"></div><h3>Subscriptions</h3><p>Delivered on your schedule</p></div>
+<div class="cat"><div class="sw" style="background:#dbe9f7"></div><h3>Merch &amp; gifts</h3><p>Glassware, gift cards</p></div></div></div>
+<div class="sec" style="padding-top:0"><h2>Best sellers</h2><div class="grid">
+<div class="prod"><div class="ph" style="background:#ffe1da"><div style="background:#ff6f59"></div></div><div class="b"><span class="tagx">Best seller</span><h3>Flavor 1</h3><div class="pr">12-pack · from $29</div></div></div>
+<div class="prod"><div class="ph" style="background:#e6f4d0"><div style="background:#8bc34a"></div></div><div class="b"><h3>Flavor 2</h3><div class="pr">12-pack · from $29</div></div></div>
+<div class="prod"><div class="ph" style="background:#fff1c2"><div style="background:#f2b705"></div></div><div class="b"><h3>Flavor 3</h3><div class="pr">12-pack · from $29</div></div></div>
+<div class="prod"><div class="ph" style="background:#e3e7e3"><div style="background:linear-gradient(#ff6f59,#8bc34a,#f2b705)"></div></div><div class="b"><span class="tagx">Save 10%</span><h3>Variety Pack</h3><div class="pr">12-pack · $32</div></div></div>
+</div></div>
+</div></section>
+
+<section id="pdp" class="view"><div class="site">
+<div class="bar">Free shipping on 2+ cases · Subscribe and save 15%</div>
+<header><div class="logo">brand</div><nav><span>Shop all</span><span>Variety packs</span><span>Subscribe</span></nav><span style="font-size:14px">Cart (0)</span></header>
+<div class="pdp"><div class="big"><div></div></div>
+<div><div class="eyebrow" style="color:var(--coral)">Single flavor</div><h1 style="font-size:40px;margin:6px 0">Flavor 1</h1><p style="color:var(--mute)">Short flavor description goes here, written in your brand voice.</p>
+<div class="lab">Pack size</div><div class="opt"><span>4-pack · $11</span><span class="on">12-pack · $29</span><span>24-pack · $55</span></div>
+<div class="lab">How do you want it?</div>
+<div class="sub"><b>Subscribe &amp; save 15%</b> · $24.65 every <select style="font:inherit"><option>2 weeks</option><option>4 weeks</option><option>8 weeks</option></select><br><span style="color:var(--mute);font-size:13px">Skip or cancel anytime</span></div>
+<div class="sub" style="border-color:var(--line)"><b>One-time purchase</b> · $29</div>
+<a class="btn" style="display:block;text-align:center;background:var(--deep);color:#fff;margin-top:8px">Add to cart</a>
+<div class="facts"><div><span>Size</span><b>12 oz can</b></div><div><span>Calories</span><b>[ ]</b></div><div><span>Ingredients</span><b>[ ]</b></div><div><span>Ships to</span><b>[states/regions]</b></div></div>
+</div></div></div></section>
+
+<section id="cat" class="view"><div class="panel">
+<h2 style="font-size:30px">Catalog structure</h2>
+<p style="color:var(--mute)">Set up once so adding a new flavor takes minutes, filters work, and nothing gets duplicated.</p>
+<div class="tree">
+<div><b>Collections</b><p>Shop all <span style="color:var(--mute)">(automated)</span></p><p>Single flavors</p><p class="s">by flavor profile: citrus, berry, tropical</p><p>Variety packs &amp; bundles</p><p>Subscriptions</p><p>New &amp; limited releases <span style="color:var(--mute)">(automated by tag)</span></p><p>Merch &amp; gifts</p></div>
+<div><b>One product, clean variants</b><p>Flavor 1</p><p class="s">Pack: 4 · 12 · 24</p><p class="s">Purchase: one-time or subscription (selling plan)</p><p style="margin-top:8px"><b>Metafields</b></p><p class="s">Calories, caffeine, sugar, ingredients, can size, allergens</p><p style="margin-top:8px"><b>Filters</b></p><p class="s">Flavor profile · Pack size · Caffeine · Price</p></div>
+</div>
+<table style="margin-top:20px"><tr><th>Field</th><th>Standard</th></tr>
+<tr><td>Product title</td><td>Flavor name only (pack size lives in variants)</td></tr>
+<tr><td>SKU</td><td>BRAND-FLAVOR-PACK, e.g. BRD-CITRUS-12</td></tr>
+<tr><td>Weight</td><td>Set per variant so shipping rates calculate correctly</td></tr>
+<tr><td>Tags</td><td>profile:citrus · caffeine:yes · status:new</td></tr>
+<tr><td>SEO</td><td>Unique title and description per flavor, alt text on every image</td></tr>
+</table></div></section>
+
+<section id="plan" class="view"><div class="panel">
+<h2 style="font-size:30px">Setup checklist: ready for customers</h2>
+<ul class="chk" style="margin-top:12px">
+<li>Theme set up and branded (logo, colors, fonts), mobile first</li>
+<li>Catalog built: products, variants, SKUs, weights, metafields</li>
+<li>Collections and filters so shoppers find a flavor in two taps</li>
+<li>Subscribe-and-save option on every flavor</li>
+<li>Shipping rules by weight and case count, plus any state limits</li>
+<li>Taxes, policies (shipping, returns, privacy, terms) and contact page</li>
+<li>Payments and checkout tested with real test orders</li>
+<li>Navigation, search and footer cleaned up</li>
+<li>Short handoff walkthrough so you can add new flavors yourself</li>
+</ul>
+<p style="color:var(--mute);font-size:13px;margin-top:14px">Rules for alcohol or age-restricted drinks are confirmed with you before shipping and checkout are set.</p>
+</div></section>
+<script>
+function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)}
+document.querySelectorAll('.opt').forEach(g=>g.querySelectorAll('span').forEach(s=>s.onclick=()=>{g.querySelectorAll('span').forEach(x=>x.classList.remove('on'));s.classList.add('on')}));
+</script>
+</body></html>
