@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify eBook Sales Setup: Sample</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b18;--mute:#6f6a62;--bg:#f8f6f1;--line:#e6e0d5;--accent:#2d4a7a;--ok:#2f7a55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Lora,serif;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
+h1{font-size:40px;margin:12px 0 8px}
+.lead{color:var(--mute);max-width:680px}
+.tabs{display:flex;gap:6px;margin:26px 0 20px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:99px;font:600 13px Inter;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cover{aspect-ratio:3/4;border-radius:8px;display:grid;place-items:center;color:#fff;font:600 18px Lora;text-align:center;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.15);margin-bottom:12px}
+.price{font-weight:600;margin:4px 0 10px}
+.btn{display:block;text-align:center;background:var(--accent);color:#fff;padding:12px;border-radius:10px;font-weight:600;font-size:14px}
+.small{font-size:12.5px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px}
+.flow b{display:block;color:var(--accent);font-size:12px;margin-bottom:4px}
+.mail{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mail .meta{padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mail .body{padding:26px}
+.dl{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+ol{padding-left:20px}ol li{padding:7px 0;font-size:14.5px}
+@media(max-width:760px){.books{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<span class="tag">Sample by Patricia · placeholder titles</span>
+<h1>Sell your 3 eBooks on Shopify, delivered instantly</h1>
+<p class="lead">How the buy buttons look on your site, what the buyer receives, the download limits, and the short guide you'd use to add future eBooks yourself.</p>
+<div class="tabs">
+<button class="on" onclick="show('buy',this)">Buy buttons</button>
+<button onclick="show('flow',this)">Purchase flow + email</button>
+<button onclick="show('cfg',this)">Settings</button>
+<button onclick="show('guide',this)">Add a new eBook</button>
+</div>
+
+<section id="buy" class="view on"><div class="books">
+<div class="card"><div class="cover" style="background:linear-gradient(160deg,#2d4a7a,#5b7fb8)">eBook Title One</div><h3>eBook Title One</h3><div class="price">$14.99 · PDF</div><a class="btn">Buy now, instant download</a><p class="small" style="margin-top:8px">Delivered by email right after checkout</p></div>
+<div class="card"><div class="cover" style="background:linear-gradient(160deg,#7a3d2d,#c06a52)">eBook Title Two</div><h3>eBook Title Two</h3><div class="price">$14.99 · PDF</div><a class="btn">Buy now, instant download</a><p class="small" style="margin-top:8px">Delivered by email right after checkout</p></div>
+<div class="card"><div class="cover" style="background:linear-gradient(160deg,#2f6b4f,#5ea585)">Bundle: All 3 eBooks</div><h3>All 3 eBooks</h3><div class="price">$34.99 · save $10</div><a class="btn">Buy the bundle</a><p class="small" style="margin-top:8px">Optional bundle to raise order value</p></div>
+</div>
+<p class="small" style="margin-top:14px">Buttons are Shopify Buy Buttons, or native product sections if your existing site is already on Shopify. They match your site's fonts and colors.</p></section>
+
+<section id="flow" class="view">
+<div class="flow"><div><b>1</b>Clicks Buy now</div><div><b>2</b>Shopify checkout, no shipping step</div><div><b>3</b>Pays: card, Shop Pay, Apple Pay</div><div><b>4</b>Download page right away</div><div><b>5</b>Email with download link</div></div>
+<div class="mail" style="margin-top:22px"><div class="meta">Subject: Your eBook is ready to download</div>
+<div class="body"><p>Hi Sarah,</p><p style="margin-top:8px">Thanks for your order! Your eBook is ready.</p>
+<div class="dl"><div><b>eBook Title One.pdf</b><div class="small">PDF · 4.2 MB · 3 downloads left · link valid 30 days</div></div><span class="btn" style="padding:9px 14px">Download</span></div>
+<p class="small">Having trouble? Reply to this email and we'll help.</p></div></div></section>
+
+<section id="cfg" class="view"><div class="card"><h3 style="margin-bottom:10px">Recommended setup</h3>
+<table><tr><th>Item</th><th>Setting</th></tr>
+<tr><td>App</td><td>Shopify Digital Downloads (official, free)</td></tr>
+<tr><td>Products</td><td>3 eBooks, marked as digital (no shipping, no weight)</td></tr>
+<tr><td>Delivery</td><td>Download page after checkout + automatic email with link</td></tr>
+<tr><td>Download limit</td><td>3 downloads per order, link expires after 30 days (your choice)</td></tr>
+<tr><td>PDF protection</td><td>Buyer's email stamped in the file footer, optional, to discourage sharing</td></tr>
+<tr><td>Payments</td><td>Shopify Payments: cards, Shop Pay, Apple Pay, Google Pay</td></tr>
+<tr><td>Taxes</td><td>Digital goods tax settings checked for US states</td></tr>
+<tr><td>Testing</td><td>Full test purchase on desktop and mobile, then refund</td></tr>
+</table></div></section>
+
+<section id="guide" class="view"><div class="card"><h3 style="margin-bottom:10px">Add a future eBook in 5 minutes</h3>
+<ol><li>Products &gt; Add product. Enter title, price, cover image and description.</li><li>Untick "This is a physical product".</li><li>Save, then open Apps &gt; Digital Downloads &gt; your product &gt; Add attachment. Upload the PDF.</li><li>Add the product to your eBooks collection so the button appears on the site.</li><li>Place a $0 test order with a 100% discount code to check the download works.</li></ol>
+<p class="small" style="margin-top:10px">Delivered as a 1-page PDF guide plus a short screen recording.</p></div></section>
+</div>
+<script>function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}</script>
+</body></html>
