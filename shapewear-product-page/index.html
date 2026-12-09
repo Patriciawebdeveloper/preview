@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sculpt Shapewear | Product Page Plan by Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a1a;--muted:#6f6563;--rose:#b98a7c;--blush:#f4ebe7;--cream:#fbf8f6;--line:#e6dbd6;--ok:#4f7a5a;--bad:#a5473d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:var(--ink);color:#fff;padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-weight:500;letter-spacing:.32em;font-size:18px}
+.tag{font-size:13px;opacity:.75}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:22px 0 0}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:30px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{display:none;padding:28px 0 60px}
+section.on{display:block}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600}
+h1{font-size:34px;margin-bottom:6px}
+h2{font-size:26px;margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:24px;max-width:720px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.label{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.before .label{background:#f6e3e0;color:var(--bad)}
+.after .label{background:#e3efe6;color:var(--ok)}
+.before{opacity:.92}
+.old{font-size:14px;color:#555;background:#faf7f6;border:1px dashed var(--line);padding:14px;border-radius:10px;font-family:monospace;white-space:pre-wrap}
+.issues{margin-top:12px;font-size:14px}
+.issues li{margin:6px 0 6px 18px;color:var(--bad)}
+/* product page */
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.gallery{display:grid;grid-template-columns:70px 1fr;gap:10px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumb{aspect-ratio:4/5;background:linear-gradient(160deg,#efe4df,#e2d2cb);border-radius:8px;border:2px solid transparent}
+.thumb.on{border-color:var(--ink)}
+.main-img{aspect-ratio:4/5;background:linear-gradient(160deg,#f2e9e5,#e4d5ce);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#8c7670;font-size:13px;text-align:center;padding:20px;position:relative}
+.main-img .sil{width:42%;aspect-ratio:1/2.1;background:#2b2424;border-radius:46% 46% 30% 30%/30% 30% 50% 50%;margin-bottom:14px;opacity:.85}
+.badge{position:absolute;top:14px;left:14px;background:#fff;font-size:12px;padding:5px 10px;border-radius:20px}
+.brand{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.title{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.15;margin:6px 0}
+.stars{color:#c49a3a;font-size:14px}
+.price{font-size:22px;margin:10px 0}
+.price s{color:var(--muted);font-size:16px;margin-left:8px}
+.price .save{background:var(--blush);font-size:12px;padding:3px 9px;border-radius:20px;margin-left:8px;color:var(--rose)}
+.comp{margin:16px 0}
+.comp .bar{display:flex;gap:4px;margin:6px 0}
+.comp .bar span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.comp .bar span.f{background:var(--rose)}
+.comp small{color:var(--muted)}
+.opt{margin:14px 0}
+.opt p{font-size:14px;margin-bottom:6px}
+.sw{display:flex;gap:8px}
+.sw i{width:28px;height:28px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes b{font-weight:400;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-size:14px;background:#fff}
+.sizes b.on{border-color:var(--ink)}
+.btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;padding:14px;border-radius:30px;margin:16px 0 10px;font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;text-align:center;color:var(--muted)}
+.trust div{background:var(--blush);padding:10px 6px;border-radius:10px}
+.copy h3{font-family:'Cormorant Garamond',serif;font-size:21px;margin:18px 0 6px}
+.copy p,.copy li{font-size:15px}
+.copy ul{margin-left:18px}
+.copy li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blush);font-weight:500}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:10px;flex-shrink:0}
+.fix{display:flex;align-items:flex-start;margin-bottom:18px}
+.fix h3{font-size:17px;font-weight:500;margin-bottom:4px}
+.fix p{color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .card h3{font-size:16px;font-weight:500;margin:8px 0 4px}
+.steps .card p{font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 0;border-top:1px solid var(--line)}
+@media(max-width:820px){.grid2,.pdp,.steps{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">SCULPT</div><div class="tag">Product page plan prepared by Patricia for Sculpt Shapewear</div></div></header>
+
+<div class="wrap">
+<div class="tabs">
+<button class="on" data-t="t1">Product page (after)</button>
+<button data-t="t2">Before / after listing</button>
+<button data-t="t3">Image standards</button>
+<button data-t="t4">3 fixes I'd make first</button>
+<button data-t="t5">Process and timeline</button>
+</div>
+
+<section id="t1" class="on">
+<h1>15-Steel Boned Waist Cincher Girdle</h1>
+<p class="sub">This is how your product page could look and read after the update. Same product, same theme, with cleaner images, a clear compression scale and copy written for your customer.</p>
+<div class="pdp">
+<div class="gallery">
+<div class="thumbs"><div class="thumb on"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+<div class="main-img"><span class="badge">Best seller</span><div class="sil"></div>Front view on model<br>Same warm studio background, 1:1.25 ratio, 2048px</div>
+</div>
+<div>
+<div class="brand">SCULPT SHAPEWEAR</div>
+<div class="title">15-Steel Boned Waist Cincher Girdle</div>
+<div class="stars">★★★★★ <span style="color:var(--muted)">Reviews show here</span></div>
+<div class="price">$60 <s>$75</s><span class="save">Save 20%</span></div>
+<div class="comp"><p style="font-size:14px">Compression level: <b>Firm</b></p><div class="bar"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span></div><small>Light · Medium · Firm · Extra firm</small></div>
+<div class="opt"><p>Colour: Black</p><div class="sw"><i style="background:#1d1a1a"></i><i style="background:#b23a3a"></i><i style="background:#e7b3bd"></i><i style="background:#d6b49c"></i></div></div>
+<div class="opt"><p>Size: M <a href="#" style="color:var(--rose);font-size:13px;margin-left:8px">Size guide</a></p><div class="sizes"><b>XS</b><b>S</b><b class="on">M</b><b>L</b><b>XL</b><b>2XL</b><b>3XL</b></div></div>
+<div class="btn">Add to cart</div>
+<div class="trust"><div>Free returns<br>on unworn items</div><div>Discreet<br>packaging</div><div>Buy 3,<br>get 1 free</div></div>
+<div class="copy">
+<h3>Snatched waist, smooth back, all day</h3>
+<p>Fifteen flexible steel bones and a double closure shape your waist and smooth your back without digging in. Wear it under fitted dresses, to work or on nights out.</p>
+<h3>Why you'll love it</h3>
+<ul>
+<li><b>Two-step closure:</b> inner hooks to adjust the fit, outer gold zip for a clean finish</li>
+<li><b>U-shaped bust support:</b> lifts and smooths the underarm area</li>
+<li><b>Curved hem:</b> shorter at the front, longer at the back, so it doesn't press when you sit</li>
+<li><b>15 steel bones:</b> firm hold that keeps its shape and doesn't roll</li>
+</ul>
+<h3>Fit tip</h3>
+<p>Between sizes? Size up for all-day wear, or choose your usual size for events.</p>
+<h3>Care</h3>
+<p>Hand wash cold. Hang to dry in the shade. Do not bleach, tumble dry or iron.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="t2">
+<h1>Before and after: one listing</h1>
+<p class="sub">Taken from your live 15-Steel Boned Waist Cincher page. This is the kind of rewrite you'd get for each product in the batch.</p>
+<div class="grid2">
+<div class="card before"><span class="label">Before</span>
+<div class="old">URL: /products/luxury-gold-zipper-u-shaped-steel-boned-waist-cincher-girdle-15-steel-bones-compression-shaper
+
+Body opens with: "Elevate your curves with the Luxury Gold Zipper U-Shaped Steel Boned Waist Cincher Girdle..."
+
+✨ Features: ... minimizes accessory breast ...
+🔥 Main Functions: ... reduces abdominal fat ...
+📏 Material Composition: ...</div>
+<ul class="issues">
+<li>Product name in the copy doesn't match the title</li>
+<li>Supplier wording ("accessory breast") reads like a translation</li>
+<li>Fat-loss claims a shopper may not trust</li>
+<li>No compression level or fit advice</li>
+<li>URL is the full supplier title</li>
+</ul></div>
+<div class="card after"><span class="label">After</span>
+<div class="old" style="font-family:Jost,sans-serif;white-space:normal">URL: /products/15-steel-boned-waist-cincher<br><br><b>Snatched waist, smooth back, all day</b><br>Fifteen flexible steel bones and a double closure shape your waist and smooth your back without digging in...<br><br><b>Compression:</b> Firm (4 of 5)<br><b>Why you'll love it:</b> 4 short benefit points<br><b>Fit tip:</b> when to size up<br><b>Care:</b> one line</div>
+<ul class="issues" style="color:var(--ok)">
+<li style="color:var(--ok)">One consistent product name</li>
+<li style="color:var(--ok)">Benefits and fit in plain English</li>
+<li style="color:var(--ok)">Compression level on every product</li>
+<li style="color:var(--ok)">Clean URL with a redirect from the old one</li>
+<li style="color:var(--ok)">SEO title and meta description written</li>
+</ul></div>
+</div>
+</section>
+
+<section id="t3">
+<h1>Image standards for every product</h1>
+<p class="sub">One set of rules, so every product in the store looks like it came from the same photo shoot.</p>
+<div class="card">
+<table>
+<tr><th>Rule</th><th>Standard</th><th>Why it matters</th></tr>
+<tr><td>Size and ratio</td><td>2048 x 2560 px (4:5), under 400 KB</td><td>Sharp on mobile, no awkward cropping in the grid</td></tr>
+<tr><td>Background</td><td>One warm neutral studio tone across all products</td><td>The collection page looks premium, not mixed</td></tr>
+<tr><td>Image order</td><td>1 front on model, 2 back, 3 side, 4 detail (bones, zip), 5 flat lay, 6 size chart</td><td>Shoppers see fit before they read</td></tr>
+<tr><td>Colour accuracy</td><td>Each colour variant gets its own photo, matched to the real product</td><td>Fewer "colour looks different" returns</td></tr>
+<tr><td>Supplier marks</td><td>Remove watermarks, Chinese text and warehouse labels</td><td>Builds trust in the Sculpt brand</td></tr>
+<tr><td>Alt text</td><td>"Black 15-steel boned waist cincher, front view on model"</td><td>Accessibility and Google Images traffic</td></tr>
+</table>
+<p class="note">I only edit and clean your existing photos. No AI images that change how the product actually looks.</p>
+</div>
+</section>
+
+<section id="t4">
+<h1>3 improvements I'd make first</h1>
+<p class="sub">From a look through your live store.</p>
+<div class="card">
+<div class="fix"><span class="num">1</span><div><h3>Clean up supplier titles and text</h3><p>Several products still carry supplier names, for example "+MD Round Neck Bodysuit Long Sleeve Slimming Waist Coffee Size M", "360 Cushioned Abdominal Binder REF. 09121" and "Abdominal table 6080". Image alt text also shows supplier wording such as "[USA Warehouse] Haute Contour..." and "Wholesale 2-piece solid color soport sets". Rewriting these makes the store feel like one brand.</p></div></div>
+<div class="fix"><span class="num">2</span><div><h3>Hide sold-out products and fix the filters</h3><p>Your catalog shows 1,967 products and 1,108 of them are out of stock. Moving sold-out items to the end of collections (or hiding them) puts products people can actually buy first. The size filter only picks up about 14 products, because size names aren't consistent across products.</p></div></div>
+<div class="fix"><span class="num">3</span><div><h3>Add a compression scale and fit tip to every product page</h3><p>Shapewear buyers mostly worry about how tight it will feel and which size to pick. A simple Light to Extra firm scale plus a one-line fit tip answers that before they leave the page, and cuts down on returns.</p></div></div>
+</div>
+</section>
+
+<section id="t5">
+<h1>How I'd run it</h1>
+<p class="sub">Starting with one paid sample page, as you asked, then the full batch.</p>
+<div class="steps">
+<div class="card"><span class="num">1</span><h3>Sample page</h3><p>One product: images edited, copy rewritten, uploaded to Shopify. Ready in 24 hours.</p></div>
+<div class="card"><span class="num">2</span><h3>Your feedback</h3><p>You check tone and image style. I adjust before scaling up.</p></div>
+<div class="card"><span class="num">3</span><h3>Full batch</h3><p>The same standard applied to the remaining products, about 2 to 3 days.</p></div>
+<div class="card"><span class="num">4</span><h3>QA and handoff</h3><p>Mobile and desktop check, redirects for any changed URLs, a short change log.</p></div>
+</div>
+</section>
+</div>
+<footer>Prepared by Patricia · Shopify Designer &amp; Developer · Concept only, product photos shown as placeholders</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
