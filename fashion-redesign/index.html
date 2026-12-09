@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Store Redesign Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161514;--mute:#77726b;--line:#e8e3dc;--bg:#fbf9f6;--sand:#efe8de;--accent:#1f3a2e;--sale:#b4462f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#ece8e1;color:var(--ink)}
+h1,h2,h3,.logo{font-family:Fraunces,serif;font-weight:400}
+.note{background:var(--ink);color:#fff;font-size:13px;padding:9px;text-align:center}
+.tabs{display:flex;gap:6px;justify-content:center;padding:14px;flex-wrap:wrap;position:sticky;top:0;background:#ece8e1;z-index:20}
+.tabs button{border:1px solid #cfc8bd;background:#fff;padding:9px 16px;border-radius:99px;font:600 13px Inter;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.site{max-width:1200px;margin:0 auto 40px;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.bar{background:var(--accent);color:#fff;text-align:center;font-size:12.5px;padding:8px;letter-spacing:.03em}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;letter-spacing:.02em}
+nav{display:flex;gap:26px;font-size:14px}
+.icons{display:flex;gap:16px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:520px}
+.hero .img{background:linear-gradient(160deg,#d9cbb8,#a8927a);position:relative}
+.hero .img span{position:absolute;bottom:16px;left:16px;font-size:12px;color:#fff9}
+.hero .txt{padding:70px 56px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.hero h1{font-size:56px;line-height:1.05;margin-bottom:18px}
+.hero p{color:var(--mute);margin-bottom:28px;max-width:380px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:15px 28px;font-size:14px;font-weight:600;border-radius:2px;text-align:center}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.sec{padding:64px 40px}
+.sec h2{font-size:34px;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col .ph{aspect-ratio:3/4;background:var(--sand);margin-bottom:10px;position:relative}
+.col .ph:after{content:attr(data-l);position:absolute;bottom:10px;left:10px;font-size:12px;background:#fff;padding:4px 8px}
+.prod .ph{aspect-ratio:4/5;background:linear-gradient(160deg,#e6ddd0,#cdbfae);margin-bottom:10px}
+.prod p{font-size:14px}.prod .pr{color:var(--mute);font-size:14px;margin-top:2px}
+.sw{display:flex;gap:5px;margin-top:6px}.sw i{width:12px;height:12px;border-radius:50%;border:1px solid #ccc}
+.reviews{background:var(--sand)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv div{background:#fff;padding:22px}
+.stars{color:#b38b2e;letter-spacing:2px;margin-bottom:8px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:22px;text-align:center;font-size:13.5px;border-right:1px solid var(--line)}
+.trust b{display:block;font-size:14.5px;margin-bottom:3px}
+/* PDP */
+.pdp{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:36px 40px}
+.gal{display:grid;grid-template-columns:80px 1fr;gap:12px}
+.thumbs div{aspect-ratio:4/5;background:var(--sand);margin-bottom:10px;border:1px solid transparent}
+.thumbs div.on{border-color:var(--ink)}
+.main{aspect-ratio:4/5;background:linear-gradient(160deg,#e3d7c7,#bfa98f);position:relative}
+.main span{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;padding:4px 8px}
+.info h1{font-size:34px;margin:6px 0}
+.price{font-size:20px;margin-bottom:6px}.price s{color:var(--mute);font-size:15px;margin-left:8px}
+.rating{font-size:13px;color:var(--mute);margin-bottom:20px}
+.lab{font-size:13px;font-weight:600;margin:18px 0 8px;display:flex;justify-content:space-between}
+.lab a{font-weight:500;text-decoration:underline;cursor:pointer;color:var(--accent)}
+.colors{display:flex;gap:10px}.colors i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.colors i.on{outline:2px solid var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sizes span{border:1px solid var(--line);padding:11px 0;text-align:center;font-size:13px;cursor:pointer;background:#fff}
+.sizes span.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.sizes span.x{color:#bbb;text-decoration:line-through}
+.fit{font-size:12.5px;color:var(--mute);margin-top:8px}
+.add{display:block;width:100%;margin-top:20px;padding:17px}
+.tb{margin-top:18px;border:1px solid var(--line);background:#fff}
+.tb div{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px;display:flex;gap:10px}
+.tb div:last-child{border:0}
+.acc{margin-top:16px;border-top:1px solid var(--line)}
+.acc div{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between}
+/* size guide modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;place-items:center}
+.modal.on{display:grid}
+.modal .box{background:#fff;padding:28px;max-width:520px;width:92%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+td,th{border-bottom:1px solid var(--line);padding:9px;text-align:center}
+/* mobile frames */
+.phones{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;padding:10px 0 50px}
+.phone{width:360px;border:10px solid #111;border-radius:38px;overflow:hidden;background:var(--bg);height:740px;overflow-y:auto;position:relative}
+.phone .hdr{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.phone .hdr .logo{font-size:20px}
+.mimg{aspect-ratio:4/5;background:linear-gradient(160deg,#e3d7c7,#bfa98f);position:relative}
+.dots{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:18px;letter-spacing:3px}
+.pad{padding:16px}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center}
+.sticky .btn{flex:1;padding:14px}
+.why{max-width:1000px;margin:0 auto 50px;background:#fff;padding:36px}
+.why table td,.why table th{text-align:left}
+.cap{text-align:center;font-size:13px;color:var(--mute);margin-top:-30px;margin-bottom:40px}
+@media(max-width:800px){.hero,.pdp{grid-template-columns:1fr}.cols,.rv,.trust{grid-template-columns:1fr 1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Redesign concept by Patricia · built for a duplicate Shopify theme so your live store stays untouched</div>
+<div class="tabs">
+<button class="on" onclick="show('home',this)">Homepage</button>
+<button onclick="show('pdp',this)">Product page</button>
+<button onclick="show('mobile',this)">Mobile</button>
+<button onclick="show('why',this)">Why it converts</button>
+</div>
+
+<!-- HOME -->
+<section id="home" class="view on"><div class="site">
+<div class="bar">Free shipping over $75 · Free 30-day returns & exchanges</div>
+<header><div class="logo">Brand</div><nav><span>New In</span><span>Clothing</span><span>Accessories</span><span>Best Sellers</span></nav><div class="icons"><span>Search</span><span>Account</span><span>Bag (0)</span></div></header>
+<div class="hero"><div class="img"><span>Hero image · new season campaign</span></div>
+<div class="txt"><div class="eyebrow">New season</div><h1>Pieces you'll reach for every day.</h1><p>Easy silhouettes, honest fabrics, made to be worn on repeat.</p><div><a class="btn">Shop new arrivals</a> &nbsp; <a class="btn o">Best sellers</a></div></div></div>
+<div class="trust"><div><b>Free shipping</b>On orders over $75</div><div><b>30-day returns</b>Free and easy</div><div><b>Free exchanges</b>Wrong size? Swap it</div><div><b>Secure checkout</b>Shop Pay, Apple Pay</div></div>
+<div class="sec"><h2>Shop by collection</h2><div class="cols">
+<div class="col"><div class="ph" data-l="Dresses"></div></div><div class="col"><div class="ph" data-l="Tops"></div></div><div class="col"><div class="ph" data-l="Denim"></div></div><div class="col"><div class="ph" data-l="Accessories"></div></div></div></div>
+<div class="sec" style="padding-top:0"><h2>Best sellers</h2><div class="cols">
+<div class="prod"><div class="ph"></div><p>Linen Wrap Dress</p><div class="pr">$89</div><div class="sw"><i style="background:#d8c7ad"></i><i style="background:#2c3a2f"></i><i style="background:#111"></i></div></div>
+<div class="prod"><div class="ph"></div><p>Relaxed Cotton Shirt</p><div class="pr">$64</div><div class="sw"><i style="background:#fff"></i><i style="background:#9bb0c6"></i></div></div>
+<div class="prod"><div class="ph"></div><p>High-Rise Wide Jean</p><div class="pr">$98</div><div class="sw"><i style="background:#3d5170"></i><i style="background:#9aa8bd"></i></div></div>
+<div class="prod"><div class="ph"></div><p>Leather Crossbody</p><div class="pr">$120</div><div class="sw"><i style="background:#6b4a33"></i><i style="background:#111"></i></div></div>
+</div></div>
+<div class="sec reviews"><h2>What customers say</h2><div class="rv">
+<div><div class="stars">★★★★★</div><p>"Fits exactly like the size guide said. Already ordered a second color."</p><p style="color:var(--mute);font-size:13px;margin-top:10px">Verified buyer · Wrap Dress</p></div>
+<div><div class="stars">★★★★★</div><p>"Exchanged a size in two days, no hassle at all."</p><p style="color:var(--mute);font-size:13px;margin-top:10px">Verified buyer · Wide Jean</p></div>
+<div><div class="stars">★★★★★</div><p>"The fabric is better than brands twice the price."</p><p style="color:var(--mute);font-size:13px;margin-top:10px">Verified buyer · Cotton Shirt</p></div>
+</div><p style="font-size:12px;color:var(--mute);margin-top:12px">Sample text. Your real reviews pull in from your reviews app.</p></div>
+</div></section>
+
+<!-- PDP -->
+<section id="pdp" class="view"><div class="site">
+<div class="bar">Free shipping over $75 · Free 30-day returns & exchanges</div>
+<header><div class="logo">Brand</div><nav><span>New In</span><span>Clothing</span><span>Accessories</span><span>Best Sellers</span></nav><div class="icons"><span>Search</span><span>Bag (0)</span></div></header>
+<div class="pdp">
+<div class="gal"><div class="thumbs"><div class="on"></div><div></div><div></div><div></div><div></div></div><div class="main"><span>Model is 5'8", wearing S</span></div></div>
+<div class="info">
+<div class="eyebrow">Dresses</div><h1>Linen Wrap Dress</h1>
+<div class="price">$89 <s>$110</s></div>
+<div class="rating">★★★★★ 4.8 · 126 reviews</div>
+<div class="lab">Color: Sand</div>
+<div class="colors"><i class="on" style="background:#d8c7ad"></i><i style="background:#2c3a2f"></i><i style="background:#111"></i></div>
+<div class="lab">Size <a onclick="document.getElementById('sg').classList.add('on')">Size guide</a></div>
+<div class="sizes"><span>XS</span><span class="on">S</span><span>M</span><span>L</span><span class="x">XL</span><span>XXL</span></div>
+<div class="fit">Fits true to size. Between sizes? Size down for a closer fit.</div>
+<a class="btn add">Add to bag, $89</a>
+<div class="tb">
+<div>🚚 <span><b>Free shipping</b> over $75, arrives in 3 to 5 days</span></div>
+<div>↩ <span><b>Free 30-day returns</b>, no questions asked</span></div>
+<div>⇄ <span><b>Free exchanges</b> if the size isn't right</span></div>
+</div>
+<div class="acc"><div>Description <span>+</span></div><div>Fabric & care <span>+</span></div><div>Shipping & returns <span>+</span></div></div>
+</div></div>
+<div class="sec" style="padding-top:20px"><h2>Complete the look</h2><div class="cols">
+<div class="prod"><div class="ph"></div><p>Leather Crossbody</p><div class="pr">$120</div></div><div class="prod"><div class="ph"></div><p>Woven Slide</p><div class="pr">$72</div></div><div class="prod"><div class="ph"></div><p>Gold Hoop Set</p><div class="pr">$38</div></div><div class="prod"><div class="ph"></div><p>Straw Tote</p><div class="pr">$65</div></div></div></div>
+</div></section>
+
+<!-- MOBILE -->
+<section id="mobile" class="view">
+<div class="phones">
+<div class="phone">
+<div class="bar" style="font-size:11px">Free shipping over $75 · Free returns</div>
+<div class="hdr"><span>☰</span><span class="logo">Brand</span><span>Bag</span></div>
+<div class="mimg"><div class="dots">● ○ ○ ○</div></div>
+<div class="pad">
+<div class="eyebrow" style="margin-bottom:4px">Dresses</div>
+<h3 style="font-size:24px">Linen Wrap Dress</h3>
+<div class="price" style="font-size:17px;margin-top:4px">$89 <s>$110</s></div>
+<div class="rating">★★★★★ 4.8 · 126 reviews</div>
+<div class="lab">Color: Sand</div>
+<div class="colors"><i class="on" style="background:#d8c7ad"></i><i style="background:#2c3a2f"></i><i style="background:#111"></i></div>
+<div class="lab">Size <a onclick="document.getElementById('sg').classList.add('on')">Size guide</a></div>
+<div class="sizes" style="grid-template-columns:repeat(3,1fr)"><span>XS</span><span class="on">S</span><span>M</span><span>L</span><span class="x">XL</span><span>XXL</span></div>
+<div class="fit">Fits true to size.</div>
+<div class="tb"><div>🚚 Free shipping over $75</div><div>↩ Free 30-day returns</div><div>⇄ Free exchanges</div></div>
+<div class="acc"><div>Description <span>+</span></div><div>Fabric & care <span>+</span></div></div>
+</div>
+<div class="sticky"><div style="font-size:13px"><b>$89</b><br><span style="color:var(--mute)">Sand · S</span></div><a class="btn">Add to bag</a></div>
+</div>
+<div class="phone">
+<div class="bar" style="font-size:11px">Free shipping over $75 · Free returns</div>
+<div class="hdr"><span>☰</span><span class="logo">Brand</span><span>Bag</span></div>
+<div class="mimg" style="aspect-ratio:3/4"></div>
+<div class="pad"><div class="eyebrow">New season</div><h3 style="font-size:30px;line-height:1.1">Pieces you'll reach for every day.</h3><a class="btn" style="display:block;margin-top:16px">Shop new arrivals</a></div>
+<div class="trust" style="grid-template-columns:1fr 1fr"><div><b>Free shipping</b>Over $75</div><div><b>30-day returns</b>Free</div></div>
+<div class="pad"><h3 style="font-size:22px;margin-bottom:12px">Best sellers</h3><div class="cols" style="grid-template-columns:1fr 1fr;gap:10px">
+<div class="prod"><div class="ph"></div><p>Linen Wrap Dress</p><div class="pr">$89</div></div><div class="prod"><div class="ph"></div><p>Cotton Shirt</p><div class="pr">$64</div></div></div></div>
+</div>
+</div>
+<p class="cap">Mobile product page: swipeable gallery, size picker above the fold, sticky Add to bag that always shows the chosen color and size.</p>
+</section>
+
+<!-- WHY -->
+<section id="why" class="view"><div class="why">
+<h2 style="font-size:32px;margin-bottom:8px">Why mobile shoppers leave your product pages, and the fix for each</h2>
+<p style="color:var(--mute)">Your analytics show drop-off on product pages, mostly on mobile. These are the usual causes on fashion stores and what this design changes.</p>
+<table>
+<tr><th>Why they leave</th><th>What changes</th></tr>
+<tr><td>Not sure which size to pick</td><td>Size guide one tap from the size picker, fit note under the sizes, sold-out sizes crossed out</td></tr>
+<tr><td>Can't see the product well</td><td>Swipeable full-width gallery, model height and size on the photo</td></tr>
+<tr><td>Add to cart scrolls out of view</td><td>Sticky Add to bag on mobile showing the chosen color and size</td></tr>
+<tr><td>Worried about returns</td><td>Shipping, returns and exchanges block right under the button, not hidden in the footer</td></tr>
+<tr><td>No proof others bought it</td><td>Star rating at the top, reviews on the homepage and the product page</td></tr>
+<tr><td>Picks one item and leaves</td><td>"Complete the look" to raise order value</td></tr>
+</table>
+<p style="margin-top:18px;font-size:14px"><b>Safe rollout:</b> all work happens on a duplicate theme. You preview it, approve it, then we publish with one click. Your live store never breaks.</p>
+</div></section>
+
+<div id="sg" class="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="box">
+<h3 style="font-size:24px">Size guide</h3>
+<table><tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
+<tr><td>XS</td><td>32</td><td>25</td><td>35</td></tr><tr><td>S</td><td>34</td><td>27</td><td>37</td></tr><tr><td>M</td><td>36</td><td>29</td><td>39</td></tr><tr><td>L</td><td>38.5</td><td>31.5</td><td>41.5</td></tr><tr><td>XL</td><td>41</td><td>34</td><td>44</td></tr></table>
+<p style="font-size:12px;color:var(--mute);margin-top:10px">Sample chart. Your measurements go here.</p>
+<a class="btn" style="margin-top:16px" onclick="document.getElementById('sg').classList.remove('on')">Close</a></div></div>
+
+<script>
+function show(id,b){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)}
+document.querySelectorAll('.sizes').forEach(g=>g.querySelectorAll('span:not(.x)').forEach(s=>s.onclick=()=>{g.querySelectorAll('span').forEach(x=>x.classList.remove('on'));s.classList.add('on')}));
+document.querySelectorAll('.colors').forEach(g=>g.querySelectorAll('i').forEach(s=>s.onclick=()=>{g.querySelectorAll('i').forEach(x=>x.classList.remove('on'));s.classList.add('on')}));
+</script>
+</body>
+</html>
