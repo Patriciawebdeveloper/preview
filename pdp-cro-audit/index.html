@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify PDP Optimization Plan | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161a;--muted:#646b76;--line:#e4e7ec;--bg:#f6f7f9;--accent:#1f6feb;--good:#1a7f4b;--warn:#b7791f;--bad:#c2412d;--soft:#eef4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:var(--ink);color:#fff;padding:20px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header b{font-size:17px}header span{font-size:13px;opacity:.7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:22px 0 0}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{display:none;padding:26px 0 60px}section.on{display:block}
+h1{font-size:28px;margin-bottom:6px}h2{font-size:19px;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:760px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.score{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.score h3{font-size:15px;font-weight:600}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;font-weight:600}
+.p-bad{background:#fdecea;color:var(--bad)}.p-warn{background:#fdf5e6;color:var(--warn)}.p-good{background:#e7f6ee;color:var(--good)}
+.card p,.card li{font-size:14px;color:#3a3f47}
+.card ul{margin-left:18px}.card li{margin:4px 0}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+/* phone */
+.phone{width:300px;border:10px solid #111;border-radius:30px;background:#fff;overflow:hidden;margin:0 auto}
+.ph-img{height:230px;background:linear-gradient(160deg,#eef0f3,#dde1e7);position:relative}
+.ph-body{padding:12px;font-size:12px}
+.ph-t{font-size:15px;font-weight:600;margin:4px 0}
+.ph-stars{color:#d29b18;font-size:12px}
+.ph-price{font-size:16px;font-weight:700;margin:6px 0}
+.ph-var{display:flex;gap:6px;margin:6px 0}.ph-var i{flex:1;border:1px solid var(--line);border-radius:6px;padding:6px;font-style:normal;text-align:center}
+.ph-atc{background:var(--ink);color:#fff;text-align:center;padding:10px;border-radius:8px;margin:8px 0;font-weight:600}
+.ph-row{background:var(--bg);border-radius:6px;padding:7px;margin:5px 0}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rel{position:relative}
+.fix{display:flex;gap:12px;margin-bottom:14px}
+.fix .n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fix h4{font-size:14px;margin-bottom:2px}.fix p{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.ice{font-weight:700;text-align:center}
+.lev{border-left:4px solid var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .card h3{font-size:15px;margin:6px 0 4px}.steps .card p{font-size:13px;color:var(--muted)}
+.big{font-size:13px;font-weight:700;color:var(--accent)}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.grid3,.grid2,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>PDP Optimization Plan</b><span>Prepared by Patricia, Shopify Designer &amp; Developer</span></div></header>
+<div class="wrap">
+<div class="tabs">
+<button class="on" data-t="t1">1. Audit scorecard</button>
+<button data-t="t2">2. Mobile friction map</button>
+<button data-t="t3">3. A/B test roadmap</button>
+<button data-t="t4">4. AOV levers</button>
+<button data-t="t5">5. Process and deliverables</button>
+</div>
+
+<section id="t1" class="on">
+<h1>The audit scorecard</h1>
+<p class="sub">Every PDP gets scored on the same six areas, on desktop and mobile, so fixes are ranked by impact instead of opinion. The scores below show the format. Yours get filled in from your own pages, GA4 and Clarity or Hotjar data.</p>
+<div class="grid3">
+<div class="card"><div class="score"><h3>Above the fold</h3><span class="pill p-warn">Example: 6/10</span></div><ul><li>Is price, rating and the main benefit visible without scrolling on a phone?</li><li>Does image 1 sell the outcome, not just the product?</li></ul></div>
+<div class="card"><div class="score"><h3>Copy and value props</h3><span class="pill p-bad">Example: 4/10</span></div><ul><li>Benefits before features</li><li>Answers "is it right for me" in under 10 seconds</li></ul></div>
+<div class="card"><div class="score"><h3>Social proof</h3><span class="pill p-warn">Example: 5/10</span></div><ul><li>Star rating near the title</li><li>UGC and reviews placed before the fold drop-off point</li></ul></div>
+<div class="card"><div class="score"><h3>Variants and ATC</h3><span class="pill p-good">Example: 8/10</span></div><ul><li>Clear selected state, sold-out handling</li><li>Sticky ATC on mobile that shows the chosen variant</li></ul></div>
+<div class="card"><div class="score"><h3>Objection handling</h3><span class="pill p-bad">Example: 3/10</span></div><ul><li>Shipping, returns and guarantee near the ATC button</li><li>FAQ built from real support tickets and reviews</li></ul></div>
+<div class="card"><div class="score"><h3>AOV and speed</h3><span class="pill p-warn">Example: 6/10</span></div><ul><li>Bundles, quantity breaks, subscribe and save</li><li>Image weight and app script load on mobile</li></ul></div>
+</div>
+<p class="note">Each finding is backed by a screenshot, the data point behind it (drop-off, scroll depth, rage clicks) and a recommended fix.</p>
+</section>
+
+<section id="t2">
+<h1>Mobile friction map</h1>
+<p class="sub">Most DTC traffic lands on a phone, so the audit starts there. This is the type of annotated view you get for each key PDP.</p>
+<div class="grid2">
+<div class="rel">
+<div class="phone">
+<div class="ph-img"><span class="pin" style="top:12px;left:12px">1</span></div>
+<div class="ph-body rel">
+<span class="pin" style="top:6px;right:8px">2</span>
+<div class="ph-stars">★★★★★ (reviews)</div>
+<div class="ph-t">Product name</div>
+<div class="ph-price">$XX.XX</div>
+<div class="ph-var"><i>Size A</i><i>Size B</i><i>Size C</i></div>
+<div class="rel"><span class="pin" style="top:-4px;right:-4px">3</span><div class="ph-atc">Add to cart</div></div>
+<div class="rel"><span class="pin" style="top:-4px;right:-4px">4</span><div class="ph-row">Shipping and returns ▾</div></div>
+<div class="ph-row">Description ▾</div>
+<div class="rel"><span class="pin" style="top:-4px;right:-4px">5</span><div class="ph-row">Reviews (far down the page)</div></div>
+</div></div>
+</div>
+<div class="card">
+<div class="fix"><span class="n">1</span><div><h4>Hero image shows the product, not the result</h4><p>Lead with an in-use or outcome shot, then detail shots.</p></div></div>
+<div class="fix"><span class="n">2</span><div><h4>No benefit line under the title</h4><p>One sentence that tells the shopper why this product, before price.</p></div></div>
+<div class="fix"><span class="n">3</span><div><h4>ATC has no reassurance</h4><p>Add delivery date estimate and guarantee directly under the button.</p></div></div>
+<div class="fix"><span class="n">4</span><div><h4>Key objections hidden in a collapsed tab</h4><p>Pull free shipping threshold and returns into a visible trust row.</p></div></div>
+<div class="fix"><span class="n">5</span><div><h4>Reviews sit below the drop-off point</h4><p>Bring 2 or 3 review snippets and UGC up into the first two scrolls.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="t3">
+<h1>A/B test roadmap</h1>
+<p class="sub">Every recommendation becomes a testable hypothesis, ranked by ICE (Impact, Confidence, Ease). Example entries below. Tests run in Intelligems, Convert or VWO, whichever your team already uses.</p>
+<div class="card">
+<table>
+<tr><th>#</th><th>Hypothesis</th><th>Primary metric</th><th>I</th><th>C</th><th>E</th><th>ICE</th></tr>
+<tr><td>1</td><td>Moving review snippets above the fold on mobile will raise ATC rate, because shoppers currently drop before reaching reviews</td><td>ATC rate</td><td>8</td><td>8</td><td>9</td><td class="ice">8.3</td></tr>
+<tr><td>2</td><td>A trust row (shipping, returns, guarantee) under ATC will lift checkout starts</td><td>Checkout initiation</td><td>7</td><td>8</td><td>9</td><td class="ice">8.0</td></tr>
+<tr><td>3</td><td>Quantity breaks (buy 2 save 10%) will lift AOV without hurting CVR</td><td>AOV, revenue per visitor</td><td>8</td><td>7</td><td>7</td><td class="ice">7.3</td></tr>
+<tr><td>4</td><td>A benefit-led hero image will increase scroll depth and ATC</td><td>Scroll depth, ATC</td><td>7</td><td>6</td><td>6</td><td class="ice">6.3</td></tr>
+<tr><td>5</td><td>Subscribe and save as the default option on consumables will raise subscription share</td><td>Subscription take rate</td><td>8</td><td>6</td><td>5</td><td class="ice">6.3</td></tr>
+</table>
+<p class="note">Each test gets a minimum sample size and run time before launch, so results are called on data, not on a lucky week.</p>
+</div>
+</section>
+
+<section id="t4">
+<h1>AOV levers to review</h1>
+<p class="sub">Checked against your catalog and margins, then tested one at a time so we know which lever moved the number.</p>
+<div class="grid2">
+<div class="card lev"><h2>Bundles</h2><p>Pre-built sets of products often bought together, priced below buying separately.</p></div>
+<div class="card lev"><h2>Quantity breaks</h2><p>Tiered pricing on the PDP itself (1, 2, 3+) for repeat-use products.</p></div>
+<div class="card lev"><h2>Subscribe and save</h2><p>For consumables, with clear savings and "cancel anytime" near the toggle.</p></div>
+<div class="card lev"><h2>In-cart upsells and cross-sells</h2><p>One relevant add-on, not a carousel of ten. Placed where it doesn't slow checkout.</p></div>
+</div>
+<p class="note">I work with your existing apps first (reviews, bundles, upsells) before suggesting anything new, so no extra monthly costs without your approval.</p>
+</section>
+
+<section id="t5">
+<h1>Process and deliverables</h1>
+<p class="sub">Fixed price, delivered in written form your design and dev team can act on straight away.</p>
+<div class="steps">
+<div class="card"><span class="big">Days 1 to 2</span><h3>Data review</h3><p>GA4 funnel, Clarity or Hotjar recordings and heatmaps on your top PDPs.</p></div>
+<div class="card"><span class="big">Days 3 to 5</span><h3>Full audit</h3><p>Scorecard, annotated desktop and mobile friction maps, ranked fixes.</p></div>
+<div class="card"><span class="big">Day 6</span><h3>Test roadmap</h3><p>ICE-ranked A/B hypotheses with metrics and sample sizes.</p></div>
+<div class="card"><span class="big">Days 7 to 10</span><h3>Implementation support</h3><p>Copy rewrites, wireframes and QA of your team's builds against the spec.</p></div>
+</div>
+</section>
+</div>
+<footer>Concept prepared by Patricia. Example scores and tests are illustrative and get replaced with findings from your own data.</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
