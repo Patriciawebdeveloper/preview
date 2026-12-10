@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga &amp; Pilates Membership Site | Offering Tree Setup Plan by Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2a27;--sage:#7d9a83;--sage-d:#56705c;--sand:#f4efe8;--clay:#c9a58a;--muted:#6f6a63;--line:#e6dfd5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;color:var(--ink);background:#fbf9f6;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.bar{background:var(--sage-d);color:#fff;font-size:13px;padding:12px 0}.bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:20px 0}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:30px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{display:none;padding-bottom:60px}section.on{display:block}
+h1,h2,h3.serif{font-family:Fraunces,serif;font-weight:600}
+.site{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 26px}
+.logo{font-family:Fraunces,serif;font-size:22px}
+.links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.join{background:var(--sage-d);color:#fff;padding:9px 18px;border-radius:30px;font-size:14px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:50px 26px;background:var(--sand)}
+.hero h1{font-size:42px;line-height:1.1;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:16px;margin-bottom:22px}
+.b1{display:inline-block;background:var(--ink);color:#fff;padding:13px 22px;border-radius:30px;font-weight:700;margin-right:8px}
+.b2{display:inline-block;border:2px solid var(--ink);padding:11px 20px;border-radius:30px;font-weight:700}
+.img{border-radius:200px 200px 16px 16px;background:linear-gradient(170deg,#dfe7df,#c9d6cb);min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:20px;color:var(--sage-d);font-size:13px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:30px 26px}
+.cls{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cls small{color:var(--sage-d);font-weight:700}.cls h3{font-size:17px;margin:4px 0}.cls p{font-size:13px;color:var(--muted)}
+.live{display:inline-block;background:#fdeee6;color:#b2552a;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.plan.pop{border:2px solid var(--sage-d);position:relative}
+.plan.pop:before{content:"Most popular";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sage-d);color:#fff;font-size:12px;padding:3px 12px;border-radius:20px}
+.plan h3{font-family:Fraunces,serif;font-size:22px}.price{font-size:32px;font-weight:700;margin:8px 0}.price small{font-size:14px;color:var(--muted)}
+.plan ul{list-style:none;text-align:left;margin:14px 0}.plan li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.plan li:before{content:"✓ ";color:var(--sage-d);font-weight:700}
+.sched{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:110px 1fr 120px 110px;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.row.h{background:var(--sand);font-weight:700}
+.bk{background:var(--ink);color:#fff;text-align:center;padding:7px;border-radius:20px;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check h3{font-size:16px;margin-bottom:8px}.check li{margin:5px 0 5px 18px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.days .card b{color:var(--sage-d);font-size:13px}.days .card h3{font-size:15px;margin:4px 0}.days .card p{font-size:13px;color:var(--muted)}
+.t{font-size:28px;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:22px;max-width:760px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.next,.plans,.check,.days{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Offering Tree setup plan for a yoga and pilates membership studio</span><span>Prepared by Patricia</span></div></div>
+<div class="wrap">
+<div class="tabs">
+<button class="on" data-t="t1">1. Homepage</button>
+<button data-t="t2">2. Memberships</button>
+<button data-t="t3">3. Live class schedule</button>
+<button data-t="t4">4. Setup checklist</button>
+<button data-t="t5">5. 5-day timeline</button>
+</div>
+
+<section id="t1" class="on">
+<div class="site">
+<div class="nav"><div class="logo">Your Studio</div><div class="links"><span>Live classes</span><span>On demand</span><span>Memberships</span><span>About</span></div><div class="join">Join now</div></div>
+<div class="hero">
+<div><h1>Yoga and pilates from home, live every week.</h1><p>Join a live class with a real teacher, or practise any time from the on-demand library. One membership, everything included.</p><span class="b1">Start your membership</span><span class="b2">Try a free class</span></div>
+<div class="img">Your teacher photo here</div>
+</div>
+<div class="next">
+<div class="cls"><small>MON 7:00 AM</small><span class="live">LIVE</span><h3>Morning Flow</h3><p>45 min · All levels · Zoom</p></div>
+<div class="cls"><small>WED 6:30 PM</small><span class="live">LIVE</span><h3>Mat Pilates Core</h3><p>50 min · Intermediate · Zoom</p></div>
+<div class="cls"><small>ANY TIME</small><h3>On-demand library</h3><p>Replays of every live class, ready in your account</p></div>
+</div>
+</div>
+</section>
+
+<section id="t2">
+<h1 class="t">Memberships that sell themselves</h1>
+<p class="sub">Set up as Offering Tree memberships with recurring billing through Stripe. Prices are placeholders until you confirm yours.</p>
+<div class="plans">
+<div class="plan"><h3>Drop-in</h3><div class="price">$__<small> / class</small></div><ul><li>One live class</li><li>48-hour replay access</li></ul><span class="b2" style="display:block">Book a class</span></div>
+<div class="plan pop"><h3>Unlimited</h3><div class="price">$__<small> / month</small></div><ul><li>All live classes</li><li>Full on-demand library</li><li>Cancel anytime</li></ul><span class="b1" style="display:block;margin:0">Join Unlimited</span></div>
+<div class="plan"><h3>10-class pack</h3><div class="price">$__<small> / pack</small></div><ul><li>Use any time in 3 months</li><li>Replay access included</li></ul><span class="b2" style="display:block">Buy pack</span></div>
+</div>
+</section>
+
+<section id="t3">
+<h1 class="t">Live class schedule</h1>
+<p class="sub">Members book in one click and get the Zoom link and reminder emails automatically. Recordings drop into the on-demand library after class.</p>
+<div class="sched">
+<div class="row h"><span>Day</span><span>Class</span><span>Time</span><span></span></div>
+<div class="row"><span>Monday</span><span>Morning Flow (all levels)</span><span>7:00 AM</span><span class="bk">Book</span></div>
+<div class="row"><span>Tuesday</span><span>Pilates Foundations</span><span>12:00 PM</span><span class="bk">Book</span></div>
+<div class="row"><span>Wednesday</span><span>Mat Pilates Core</span><span>6:30 PM</span><span class="bk">Book</span></div>
+<div class="row"><span>Friday</span><span>Slow Flow and Stretch</span><span>7:30 PM</span><span class="bk">Book</span></div>
+<div class="row"><span>Sunday</span><span>Restorative Yoga</span><span>9:00 AM</span><span class="bk">Book</span></div>
+</div>
+</section>
+
+<section id="t4">
+<h1 class="t">Launch checklist</h1>
+<p class="sub">Everything set up and tested before your first member signs up.</p>
+<div class="check">
+<div class="card"><h3>Site and brand</h3><ul><li>Theme, colours, fonts and logo</li><li>Homepage, About, Memberships, Schedule, FAQ</li><li>Custom domain connected</li><li>Mobile check on every page</li></ul></div>
+<div class="card"><h3>Selling</h3><ul><li>Stripe connected (you enter your own bank details)</li><li>Memberships, class packs and drop-ins</li><li>Free trial or intro offer</li><li>Tax and refund settings</li></ul></div>
+<div class="card"><h3>Live and on-demand classes</h3><ul><li>Zoom connected to the class schedule</li><li>Recurring live classes with booking limits</li><li>Replays published to the library</li><li>Member-only access rules</li></ul></div>
+<div class="card"><h3>Emails and launch</h3><ul><li>Welcome, booking and reminder emails</li><li>Newsletter signup on the homepage</li><li>Full test: sign up, pay, book, join class</li><li>Short video walkthrough for you</li></ul></div>
+</div>
+</section>
+
+<section id="t5">
+<h1 class="t">Ready to launch in 5 days</h1>
+<p class="sub">Fast, with a check-in at each step so nothing is set up wrong.</p>
+<div class="days">
+<div class="card"><b>Day 1</b><h3>Plan</h3><p>Your memberships, prices, class times and branding confirmed.</p></div>
+<div class="card"><b>Day 2</b><h3>Design</h3><p>Theme and all pages built from your content.</p></div>
+<div class="card"><b>Day 3</b><h3>Selling</h3><p>Stripe, memberships, packs and intro offer set up.</p></div>
+<div class="card"><b>Day 4</b><h3>Classes</h3><p>Zoom, schedule, replays and emails connected.</p></div>
+<div class="card"><b>Day 5</b><h3>Test and launch</h3><p>Full purchase and class test, then go live.</p></div>
+</div>
+</section>
+</div>
+<footer>Concept by Patricia. Studio name, photos and prices are placeholders.</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
