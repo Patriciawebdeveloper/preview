@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A &amp; G Testing | Wix Makeover Concept by Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16201f;--teal:#4f9a9c;--teal-d:#2f6f71;--soft:#e9f3f3;--muted:#5d6b6a;--line:#dde7e7;--bg:#f7fafa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{background:var(--ink);color:#fff;padding:14px 0;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:20px 0}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--teal-d);color:#fff;border-color:var(--teal-d)}
+section{display:none;padding-bottom:60px}section.on{display:block}
+/* site */
+.site{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em}.logo span{color:var(--teal)}
+.links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.call{background:var(--teal-d);color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;padding:46px 26px;background:linear-gradient(180deg,#fff,var(--soft))}
+.hero h1{font-size:38px;line-height:1.15;margin-bottom:12px}
+.hero p{color:var(--muted);margin-bottom:20px;font-size:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b1{background:var(--teal-d);color:#fff;padding:13px 20px;border-radius:10px;font-weight:700}
+.b2{border:2px solid var(--teal-d);color:var(--teal-d);padding:11px 18px;border-radius:10px;font-weight:700}
+.chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.chips span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:13px}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(22,32,31,.06)}
+.hero-card h3{font-size:16px;margin-bottom:12px}
+.slot{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:14px}
+.slot b{color:var(--teal-d)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:34px 26px}
+.svc div{border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc h3{font-size:17px;margin-bottom:6px}.svc p{font-size:14px;color:var(--muted);margin-bottom:10px}
+.svc a{color:var(--teal-d);font-weight:700;font-size:14px;text-decoration:none}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;text-align:center}
+.trust div{padding:22px 10px}.trust b{display:block;font-size:22px;color:#9fd3d4}.trust span{font-size:13px;opacity:.8}
+/* chat */
+.chatwrap{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.chat-h{background:var(--teal-d);color:#fff;padding:14px 16px;font-weight:700}
+.chat-b{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.m{padding:10px 12px;border-radius:12px;max-width:85%}
+.bot{background:var(--soft)}.me{background:var(--ink);color:#fff;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap}.qr span{border:1px solid var(--teal);color:var(--teal-d);padding:5px 10px;border-radius:16px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-size:20px;margin-bottom:10px}.card li{margin:6px 0 6px 18px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.y{color:#1a7f4b;font-weight:700}.n{color:#b45309;font-weight:700}
+.issue{display:flex;gap:12px;margin-bottom:14px}
+.issue i{font-style:normal;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#c2412d;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.issue h4{font-size:15px}.issue p{font-size:14px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .card h3{font-size:15px;margin:6px 0 4px}.steps .card p{font-size:13px;color:var(--muted)}
+.wk{font-size:13px;font-weight:800;color:var(--teal-d)}
+h1.t{font-size:26px;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:20px;max-width:760px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.svc,.chatwrap,.steps{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.links{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Wix makeover concept for A &amp; G Testing, Tuscaloosa</span><span>Prepared by Patricia</span></div></div>
+<div class="wrap">
+<div class="tabs">
+<button class="on" data-t="t1">1. New homepage</button>
+<button data-t="t2">2. AI assistant</button>
+<button data-t="t3">3. Wix features you already pay for</button>
+<button data-t="t4">4. What I found on the current site</button>
+<button data-t="t5">5. Plan and timeline</button>
+</div>
+
+<section id="t1" class="on">
+<div class="site">
+<div class="nav"><div class="logo">A <span>&amp;</span> G Testing</div><div class="links"><span>Drug Tests</span><span>DNA Tests</span><span>Background Checks</span><span>Employers</span><span>Pricing</span></div><div class="call">Call now</div></div>
+<div class="hero">
+<div>
+<h1>Drug, DNA and background testing in Tuscaloosa. Most visits take 5 minutes.</h1>
+<p>Walk in or book online. West Alabama's dedicated testing center since 2010, with accurate results and clear, upfront prices.</p>
+<div class="btns"><span class="b1">Book a test</span><span class="b2">Get directions</span></div>
+<div class="chips"><span>Walk-ins welcome</span><span>Employer accounts</span><span>Court-admissible DNA</span><span>Since 2010</span></div>
+</div>
+<div class="hero-card">
+<h3>Next available today</h3>
+<div class="slot"><span>Pre-employment drug test</span><b>10:15 AM</b></div>
+<div class="slot"><span>DNA paternity test</span><b>11:00 AM</b></div>
+<div class="slot"><span>Background check</span><b>Online now</b></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">Booked with Wix Bookings, included in your plan.</p>
+</div>
+</div>
+<div class="trust"><div><b>2010</b><span>Serving West Alabama</span></div><div><b>~5 min</b><span>Average wait</span></div><div><b>3</b><span>Services under one roof</span></div><div><b>★ Reviews</b><span>Pulled from Google</span></div></div>
+<div class="svc">
+<div><h3>Drug and alcohol tests</h3><p>Pre-employment, random, post-accident and DOT. Help setting up or improving your company's testing program.</p><a href="#">See tests and prices →</a></div>
+<div><h3>DNA tests</h3><p>Paternity, legal and court-admissible, immigration, ancestry and more, explained in plain English.</p><a href="#">Which DNA test do I need? →</a></div>
+<div><h3>Background checks</h3><p>Fast, affordable screening through our partnership with National Crime Search.</p><a href="#">Start a check →</a></div>
+</div>
+</div>
+</section>
+
+<section id="t2">
+<h1 class="t">An AI assistant that answers the questions your phone gets all day</h1>
+<p class="sub">Wix's AI site chat can be trained on your own services, prices and policies. It answers 24/7, books the visit, and hands anything sensitive to your team.</p>
+<div class="chatwrap">
+<div class="card">
+<h2>What it handles</h2>
+<ul>
+<li>"Which DNA test do I need for court?" explained step by step</li>
+<li>Hours, walk-in policy, directions and parking</li>
+<li>What to bring, and how long results take</li>
+<li>Employer questions, routed to a quote form that lands in your Wix inbox</li>
+<li>Books the visit straight into Wix Bookings</li>
+</ul>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">Medical and legal questions get a polite hand-off to staff, so the assistant never gives advice it shouldn't.</p>
+</div>
+<div class="chat">
+<div class="chat-h">A &amp; G Testing assistant</div>
+<div class="chat-b">
+<div class="m bot">Hi! I can help you pick a test, check hours or book a visit. What do you need today?</div>
+<div class="m me">I need a DNA test for court</div>
+<div class="m bot">You'll need a legal, chain-of-custody DNA test so the results are accepted by the court. Both parties come in with a photo ID. Want me to book a time?</div>
+<div class="qr"><span>Book now</span><span>Prices</span><span>Talk to staff</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="t3">
+<h1 class="t">Wix features you're likely paying for but not using</h1>
+<p class="sub">Your site was redesigned around 2018. Wix has added a lot since then, and most of it is already in your plan.</p>
+<div class="card">
+<table>
+<tr><th>Feature</th><th>What it does for you</th><th>On your site now</th></tr>
+<tr><td>Wix Bookings</td><td>Online booking for each test type, with reminders that cut no-shows</td><td class="n">Not set up</td></tr>
+<tr><td>AI site chat</td><td>24/7 answers and bookings, trained on your own content</td><td class="n">Not set up</td></tr>
+<tr><td>Wix Forms and Automations</td><td>Employer quote requests and follow-up emails sent automatically</td><td class="n">Not set up</td></tr>
+<tr><td>Mobile-first editor</td><td>A layout built for phones, where most local searches happen</td><td class="n">Page scrolls sideways on mobile</td></tr>
+<tr><td>Wix SEO tools (AI meta tags)</td><td>Pages written to rank for "drug testing Tuscaloosa" and "DNA test near me"</td><td class="n">Partial</td></tr>
+<tr><td>Google Business and reviews</td><td>Shows your stars on the site and keeps hours in sync</td><td class="n">Not shown</td></tr>
+<tr><td>Wix Analytics</td><td>See which services people look at and where bookings come from</td><td class="y">Available</td></tr>
+</table>
+</div>
+</section>
+
+<section id="t4">
+<h1 class="t">What I noticed on drugtestingtuscaloosa.com</h1>
+<p class="sub">A quick look on a phone, which is how most people searching for a nearby test will find you.</p>
+<div class="card">
+<div class="issue"><i>1</i><div><h4>The page scrolls sideways on mobile</h4><p>The menu gets cut off at "Drug..." and visitors have to pinch and drag to read it.</p></div></div>
+<div class="issue"><i>2</i><div><h4>No phone number, hours or booking above the fold</h4><p>The first screen is a stock lab photo. The things people came for are hidden further down.</p></div></div>
+<div class="issue"><i>3</i><div><h4>Your best selling points are buried</h4><p>"Since 2010" and "5 minute average wait" sit in a paragraph instead of being the headline.</p></div></div>
+<div class="issue"><i>4</i><div><h4>No prices or "which test do I need" help</h4><p>Visitors who aren't sure which test to get will usually call a competitor that explains it.</p></div></div>
+<div class="issue"><i>5</i><div><h4>No reviews on the site</h4><p>For a service people feel nervous about, reviews do a lot of the convincing.</p></div></div>
+</div>
+</section>
+
+<section id="t5">
+<h1 class="t">How I'd run it</h1>
+<p class="sub">Built on a copy of your site, so your current site stays live until you approve the new one.</p>
+<div class="steps">
+<div class="card"><span class="wk">Week 1</span><h3>Plan and homepage</h3><p>Check your Wix plan features, map pages, then design the new homepage for mobile first.</p></div>
+<div class="card"><span class="wk">Week 2</span><h3>Service pages</h3><p>Drug, DNA and background pages with prices, a "which test" guide and FAQs.</p></div>
+<div class="card"><span class="wk">Week 3</span><h3>AI and bookings</h3><p>Set up Wix Bookings, train the AI chat on your content, and add employer forms and automations.</p></div>
+<div class="card"><span class="wk">Week 4</span><h3>SEO and launch</h3><p>Local SEO, Google reviews, testing on every device, then go live and hand over a short walkthrough.</p></div>
+</div>
+</section>
+</div>
+<footer>Concept by Patricia for discussion. Times and slots shown are examples.</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
