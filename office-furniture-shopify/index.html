@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Furniture Store Concept | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#f4f3f0;color:#1d1f22}
+.tabs{display:flex;gap:6px;padding:14px 20px;background:#1d1f22;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.tabs button{background:transparent;color:#cfd2d6;border:1px solid #3a3e44;padding:8px 14px;border-radius:6px;font:500 13px Inter;cursor:pointer}
+.tabs button.on{background:#e8b04a;color:#1d1f22;border-color:#e8b04a}
+.tabs span{color:#fff;font-weight:600;margin-right:auto;align-self:center;font-size:14px}
+.panel{display:none;max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.panel.on{display:block}
+.shop{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.bar{background:#2d4a3e;color:#fff;font-size:12.5px;text-align:center;padding:8px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid #eee}
+.logo{font-weight:700;font-size:20px;letter-spacing:.5px}
+nav a{margin:0 12px;font-size:14px;color:#444;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:360px}
+.hero .t{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:36px;line-height:1.15;margin-bottom:14px}
+.hero p{color:#555;margin-bottom:22px;line-height:1.55}
+.btn{display:inline-block;background:#2d4a3e;color:#fff;padding:13px 22px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;margin-right:8px}
+.btn.o{background:#fff;color:#2d4a3e;border:1.5px solid #2d4a3e}
+.ph{background:linear-gradient(135deg,#d9d4cb,#bfb8ab);display:flex;align-items:center;justify-content:center;color:#6b655b;font-size:13px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eee;border-bottom:1px solid #eee}
+.trust div{padding:16px;text-align:center;font-size:13px;color:#333;border-right:1px solid #eee}
+.sec{padding:36px 28px}
+.sec h2{font-size:22px;margin-bottom:18px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat .ph{height:150px;border-radius:8px}
+.cat b{display:block;margin-top:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card .ph{height:180px;border-radius:8px}
+.card h4{font-size:14px;margin:10px 0 4px}
+.card .p{font-weight:700}
+.card small{color:#2d4a3e;font-size:12px}
+.b2b{background:#2d4a3e;color:#fff;border-radius:10px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 28px 36px}
+.b2b .btn{background:#e8b04a;color:#1d1f22}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;padding:32px 28px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.thumbs .ph{height:70px;border-radius:6px}
+.pdp h1{font-size:26px;margin-bottom:6px}
+.price{font-size:24px;font-weight:700;margin:10px 0}
+.opt{margin:14px 0}
+.opt label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+.chips span{display:inline-block;border:1px solid #ccc;padding:7px 12px;border-radius:6px;margin:0 6px 6px 0;font-size:13px}
+.chips span.s{border:2px solid #2d4a3e}
+.atc{display:block;text-align:center;background:#2d4a3e;color:#fff;padding:15px;border-radius:6px;font-weight:600;margin:16px 0 8px}
+.note{font-size:12.5px;color:#555;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+td{padding:9px 8px;border-bottom:1px solid #eee}
+td:first-child{color:#666;width:42%}
+.why{background:#fff;border-radius:10px;padding:28px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.why h2{margin-bottom:6px}
+.why>p{color:#555;margin-bottom:20px}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #eee}
+.step .n{flex:0 0 38px;height:38px;border-radius:50%;background:#e8b04a;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h4{margin-bottom:4px}
+.step p{color:#555;font-size:14px;line-height:1.5}
+@media(max-width:760px){.hero,.pdp{grid-template-columns:1fr}.cats,.grid,.trust{grid-template-columns:1fr 1fr}nav{display:none}.b2b{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="tabs">
+<span>Office Furniture Store Concept</span>
+<button class="on" onclick="show(0,this)">Homepage</button>
+<button onclick="show(1,this)">Product page</button>
+<button onclick="show(2,this)">How I'd build it</button>
+</div>
+
+<div class="panel on">
+<div class="shop">
+<div class="bar">Free delivery on orders over a set amount &middot; Bulk pricing for offices</div>
+<header><div class="logo">YOUR BRAND</div><nav><a href="#">Chairs</a><a href="#">Desks</a><a href="#">Storage</a><a href="#">Meeting Rooms</a><a href="#">Office Setup</a></nav><div>🔍 🛒</div></header>
+<div class="hero">
+<div class="t">
+<h1>Office furniture built for long workdays</h1>
+<p>Ergonomic chairs, sturdy desks and smart storage for home offices and full teams.</p>
+<div><a class="btn" href="#">Shop chairs</a><a class="btn o" href="#">Furnish an office</a></div>
+</div>
+<div class="ph">Hero photo: furnished office</div>
+</div>
+<div class="trust"><div>🚚 Delivery &amp; setup options</div><div>🛡️ Warranty on every item</div><div>💬 Help choosing the right fit</div><div>🏢 Bulk orders welcome</div></div>
+<div class="sec"><h2>Shop by category</h2>
+<div class="cats">
+<div class="cat"><div class="ph">Chairs</div><b>Ergonomic Chairs</b></div>
+<div class="cat"><div class="ph">Desks</div><b>Desks &amp; Workstations</b></div>
+<div class="cat"><div class="ph">Storage</div><b>Cabinets &amp; Storage</b></div>
+<div class="cat"><div class="ph">Meeting</div><b>Meeting Tables</b></div>
+</div></div>
+<div class="sec" style="padding-top:0"><h2>Best sellers</h2>
+<div class="grid">
+<div class="card"><div class="ph">Product</div><h4>Mesh Ergonomic Chair</h4><div class="p">Price</div><small>In stock &middot; ships fast</small></div>
+<div class="card"><div class="ph">Product</div><h4>Height-Adjustable Desk</h4><div class="p">Price</div><small>3 sizes</small></div>
+<div class="card"><div class="ph">Product</div><h4>Mobile Pedestal Drawer</h4><div class="p">Price</div><small>Lockable</small></div>
+<div class="card"><div class="ph">Product</div><h4>8-Seat Meeting Table</h4><div class="p">Price</div><small>2 finishes</small></div>
+</div></div>
+<div class="b2b"><div><h3 style="margin-bottom:6px">Furnishing a whole office?</h3><p style="opacity:.85;font-size:14px">Send your headcount and floor size. Get a quote with bulk pricing.</p></div><a class="btn" href="#">Request a quote</a></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="shop">
+<div class="pdp">
+<div><div class="ph" style="height:380px;border-radius:8px">Main product photo</div>
+<div class="thumbs"><div class="ph">Side</div><div class="ph">Back</div><div class="ph">Detail</div><div class="ph">In office</div></div></div>
+<div>
+<small style="color:#666">Chairs / Ergonomic</small>
+<h1>Mesh Ergonomic Office Chair</h1>
+<div style="font-size:13px;color:#555">★★★★★ Customer feedback goes here</div>
+<div class="price">Price</div>
+<div class="opt"><label>Colour</label><div class="chips"><span class="s">Black</span><span>Grey</span><span>White</span></div></div>
+<div class="opt"><label>Armrests</label><div class="chips"><span class="s">Adjustable</span><span>Fixed</span></div></div>
+<div class="opt"><label>Quantity</label><div class="chips"><span class="s">1</span><span>5+ (bulk price)</span></div></div>
+<a class="atc" href="#">Add to cart</a>
+<p class="note">🚚 Delivery estimate shown here &middot; 🛡️ Warranty details &middot; ↩️ Returns policy link</p>
+<table>
+<tr><td>Seat height</td><td>Spec</td></tr>
+<tr><td>Max load</td><td>Spec</td></tr>
+<tr><td>Materials</td><td>Spec</td></tr>
+<tr><td>Assembly</td><td>Spec</td></tr>
+<tr><td>Dimensions</td><td>Spec</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="why">
+<h2>How I'd build your store</h2>
+<p>Furniture is a big purchase. Buyers need to see the size, the build quality and the delivery details before they commit.</p>
+<div class="step"><div class="n">1</div><div><h4>Structure</h4><p>Collections by room and product type, plus filters for size, colour and price so buyers find the right piece fast.</p></div></div>
+<div class="step"><div class="n">2</div><div><h4>Product pages</h4><p>Clear photos, variant picker, a spec table (dimensions, load, materials) and delivery and warranty info near the button.</p></div></div>
+<div class="step"><div class="n">3</div><div><h4>Bulk and office orders</h4><p>Quantity pricing and a quote request form for businesses furnishing a full office.</p></div></div>
+<div class="step"><div class="n">4</div><div><h4>Checkout and setup</h4><p>Payments, shipping zones, taxes and policies set up, then tested with real orders on mobile and desktop.</p></div></div>
+<div class="step"><div class="n">5</div><div><h4>Launch</h4><p>Speed check, basic SEO for each product and collection, and a walkthrough so you can add products yourself.</p></div></div>
+</div>
+</div>
+
+<script>
+function show(i,b){document.querySelectorAll('.panel').forEach((p,k)=>p.classList.toggle('on',k===i));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
