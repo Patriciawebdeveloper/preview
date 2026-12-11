@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veyro Forged | Site Concept by Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0b0c;--card:#141416;--line:#26262a;--txt:#f2f2f0;--mut:#8d8d92;--acc:#c9a46a}
+body{background:var(--bg);color:var(--txt);font-family:Inter,sans-serif}
+h1,h2,h3,h4,.up{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.tabs{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px 14px;overflow-x:auto}
+.tabs button{flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--mut);padding:7px 12px;border-radius:4px;font:600 12px Inter;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#000}
+.pg{display:none}.pg.on{display:block}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+.logo{font:900 20px Archivo;letter-spacing:.32em}
+.logo small{display:block;font:500 9px Inter;letter-spacing:.5em;color:var(--mut)}
+nav a{color:var(--mut);margin:0 12px;font-size:12px;text-decoration:none;text-transform:uppercase;letter-spacing:.12em}
+.qbtn{background:var(--acc);color:#000;border:none;padding:11px 18px;font:700 12px Archivo;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.qbtn.o{background:none;color:var(--txt);border:1px solid #555}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;padding:0 7%;overflow:hidden;background:radial-gradient(circle at 70% 50%,#2a2a2e 0,#0b0b0c 60%)}
+.hero .t{max-width:520px;position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:900;line-height:.95;margin-bottom:18px}
+.hero p{color:var(--mut);margin-bottom:28px;line-height:1.6}
+.hero svg{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(52vw,560px);opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.sec{padding:70px 7%}
+.sec h2{font-size:30px;font-weight:900;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:30px;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);padding:30px 24px;cursor:pointer;transition:.2s}
+.cat:hover{border-color:var(--acc)}
+.cat svg{width:100%;height:190px}
+.cat h3{font-size:20px;margin-top:14px}
+.cat p{color:var(--mut);font-size:13px;margin-top:6px}
+.band{background:var(--acc);color:#000;padding:34px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h2{font-size:26px;font-weight:900}
+.band .qbtn{background:#000;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.spec{background:var(--card);border:1px solid var(--line);padding:24px;font-size:13px}
+.spec div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.spec span{color:var(--mut)}
+.drop{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd{display:flex;justify-content:center;gap:14px;margin:20px 0}
+.cd div{background:var(--card);border:1px solid var(--line);padding:16px 18px;min-width:78px}
+.cd b{display:block;font:900 30px Archivo}
+.cd small{color:var(--mut);font-size:10px;letter-spacing:.2em}
+.finder{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+select,input,textarea{background:#101012;border:1px solid var(--line);color:var(--txt);padding:13px;font:14px Inter;border-radius:2px;width:100%}
+.finder select{flex:1;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;cursor:pointer;position:relative}
+.card svg{width:100%;height:200px;transition:.4s}
+.card:hover svg{transform:rotate(30deg) scale(1.04)}
+.card h4{font-size:16px;margin-top:12px}
+.card .m{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
+.chips{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);padding:7px 14px;font-size:12px;color:var(--mut);cursor:pointer;text-transform:uppercase;letter-spacing:.1em}
+.chips span.on{border-color:var(--acc);color:var(--acc)}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;padding:50px 7%}
+.main{background:var(--card);border:1px solid var(--line);padding:30px}
+.main svg{width:100%;height:380px}
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.th div{background:var(--card);border:1px solid var(--line);height:74px}
+.pdp h1{font-size:44px;font-weight:900}
+.tag{color:var(--acc);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.desc{color:var(--mut);margin:14px 0 22px;line-height:1.6}
+.sw{display:flex;gap:10px;margin:18px 0}
+.sw i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:block}
+.ask{display:block;color:var(--mut);font-size:13px;margin-top:12px}
+.form{max-width:760px;margin:0 auto;padding:50px 7%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{display:block;font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.pre{border-color:var(--acc)!important;box-shadow:0 0 0 1px var(--acc)}
+.note{background:#17150f;border:1px solid #4a3d24;color:#e5cf9e;padding:12px 14px;font-size:13px;margin-bottom:20px;display:none}
+.veh{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.faq div{border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}
+.faq b{display:block;margin-bottom:4px}
+.faq span{color:var(--mut)}
+.plan{max-width:900px;margin:0 auto;padding:50px 7%}
+.plan h2{font-size:28px;font-weight:900;margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--line);padding:22px;margin:16px 0}
+.box h4{color:var(--acc);margin-bottom:8px;font-size:14px}
+.box p,.box li{color:#c9c9cc;font-size:14px;line-height:1.6}
+.box ul{padding-left:18px}
+code{background:#000;padding:2px 6px;color:var(--acc);font-size:12px}
+footer{padding:30px 7%;color:var(--mut);font-size:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+@media(max-width:800px){nav{display:none}.cats,.grid{grid-template-columns:1fr}.two,.pdp,.veh,.row{grid-template-columns:1fr}.hero svg{opacity:.25;width:90vw;right:-20%}.pdp h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<radialGradient id="rim" cx="50%" cy="45%"><stop offset="0" stop-color="#5a5a60"/><stop offset=".8" stop-color="#1d1d20"/><stop offset="1" stop-color="#3a3a3f"/></radialGradient>
+<linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#8a8a90"/><stop offset=".5" stop-color="#d4d4d8"/><stop offset="1" stop-color="#6a6a70"/></linearGradient>
+<symbol id="w1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e0e10"/><circle cx="100" cy="100" r="88" fill="url(#rim)" stroke="#55555a" stroke-width="2"/><g fill="url(#sp)"><path id="s" d="M96 30 L104 30 L108 84 L92 84Z"/><use href="#s" transform="rotate(72 100 100)"/><use href="#s" transform="rotate(144 100 100)"/><use href="#s" transform="rotate(216 100 100)"/><use href="#s" transform="rotate(288 100 100)"/></g><circle cx="100" cy="100" r="18" fill="#1a1a1d" stroke="#c9a46a" stroke-width="1.5"/><text x="100" y="104" text-anchor="middle" font-size="9" font-family="Archivo" font-weight="900" fill="#c9a46a">V</text></symbol>
+<symbol id="w2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e0e10"/><circle cx="100" cy="100" r="88" fill="url(#rim)" stroke="#55555a" stroke-width="2"/><circle cx="100" cy="100" r="76" fill="none" stroke="#c9a46a" stroke-width="1" stroke-dasharray="2 6"/><g fill="url(#sp)"><path id="t" d="M98 26 L102 26 L106 82 L94 82Z"/><use href="#t" transform="rotate(36 100 100)"/><use href="#t" transform="rotate(72 100 100)"/><use href="#t" transform="rotate(108 100 100)"/><use href="#t" transform="rotate(144 100 100)"/><use href="#t" transform="rotate(180 100 100)"/><use href="#t" transform="rotate(216 100 100)"/><use href="#t" transform="rotate(252 100 100)"/><use href="#t" transform="rotate(288 100 100)"/><use href="#t" transform="rotate(324 100 100)"/></g><circle cx="100" cy="100" r="18" fill="#1a1a1d" stroke="#c9a46a" stroke-width="1.5"/><text x="100" y="104" text-anchor="middle" font-size="9" font-family="Archivo" font-weight="900" fill="#c9a46a">V</text></symbol>
+<symbol id="w3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e0e10"/><circle cx="100" cy="100" r="88" fill="url(#rim)" stroke="#55555a" stroke-width="2"/><circle cx="100" cy="100" r="84" fill="none" stroke="#9a9aa0" stroke-width="6"/><g fill="#c9c9cc"><circle id="b" cx="100" cy="16" r="2.4"/><use href="#b" transform="rotate(20 100 100)"/><use href="#b" transform="rotate(40 100 100)"/><use href="#b" transform="rotate(60 100 100)"/><use href="#b" transform="rotate(80 100 100)"/><use href="#b" transform="rotate(100 100 100)"/><use href="#b" transform="rotate(120 100 100)"/><use href="#b" transform="rotate(140 100 100)"/><use href="#b" transform="rotate(160 100 100)"/><use href="#b" transform="rotate(180 100 100)"/><use href="#b" transform="rotate(200 100 100)"/><use href="#b" transform="rotate(220 100 100)"/><use href="#b" transform="rotate(240 100 100)"/><use href="#b" transform="rotate(260 100 100)"/><use href="#b" transform="rotate(280 100 100)"/><use href="#b" transform="rotate(300 100 100)"/><use href="#b" transform="rotate(320 100 100)"/><use href="#b" transform="rotate(340 100 100)"/></g><g fill="url(#sp)"><path id="u" d="M94 34 L106 34 L110 82 L90 82Z"/><use href="#u" transform="rotate(60 100 100)"/><use href="#u" transform="rotate(120 100 100)"/><use href="#u" transform="rotate(180 100 100)"/><use href="#u" transform="rotate(240 100 100)"/><use href="#u" transform="rotate(300 100 100)"/></g><circle cx="100" cy="100" r="18" fill="#1a1a1d" stroke="#c9a46a" stroke-width="1.5"/><text x="100" y="104" text-anchor="middle" font-size="9" font-family="Archivo" font-weight="900" fill="#c9a46a">V</text></symbol>
+</defs>
+</svg>
+
+<div class="tabs">
+<button class="on" onclick="go(0)">Home</button>
+<button onclick="go(1)">Wheels</button>
+<button onclick="go(2)">Wheel page</button>
+<button onclick="go(3)">Shop by vehicle</button>
+<button onclick="go(4)">Request a quote</button>
+<button onclick="go(5)">How it's built</button>
+</div>
+
+<header><div class="logo">VEYRO<small>FORGED</small></div><nav><a href="#" onclick="go(1)">Wheels</a><a href="#" onclick="go(3)">Vehicles</a><a href="#">Gallery</a><a href="#">Drops</a><a href="#">About</a></nav><button class="qbtn" onclick="quote()">Request a quote</button></header>
+
+<!-- HOME -->
+<div class="pg on">
+<section class="hero"><div class="t"><div class="tag">Made to order · built for your car</div><h1>Forged for one car. Yours.</h1><p>Monoblock, two-piece and beadlock wheels, made to your exact fitment.</p><button class="qbtn" onclick="quote()">Get a quote</button> <button class="qbtn o" onclick="go(1)">View wheels</button></div><svg viewBox="0 0 200 200"><use href="#w1"/></svg></section>
+<section class="sec"><h2>Choose your construction</h2><p class="sub">Every design. Three ways to build it.</p>
+<div class="cats">
+<div class="cat" onclick="go(1)"><svg viewBox="0 0 200 200"><use href="#w1"/></svg><h3>Monoblock</h3><p>One solid forged piece. Lightest and strongest.</p></div>
+<div class="cat" onclick="go(1)"><svg viewBox="0 0 200 200"><use href="#w2"/></svg><h3>Two-piece</h3><p>Forged face and barrel. Deep lips, wide fitment.</p></div>
+<div class="cat" onclick="go(1)"><svg viewBox="0 0 200 200"><use href="#w3"/></svg><h3>Beadlock</h3><p>Locked bead for track and drag builds.</p></div>
+</div></section>
+<div class="band"><h2>Tell us your car. We'll spec the set.</h2><button class="qbtn" onclick="quote()">Get a quote</button></div>
+<section class="sec"><div class="two"><div><h2>See it before we make it</h2><p class="sub" style="margin-top:10px">Free render on your car and a full spec sheet before you pay a deposit.</p><button class="qbtn o" onclick="quote()">Start with a render</button></div>
+<div class="spec"><div><span>Vehicle</span>BMW M4 G82</div><div><span>Design</span>VR-01 Monoblock</div><div><span>Front</span>20 x 9.5 ET22</div><div><span>Rear</span>21 x 11 ET32</div><div><span>Finish</span>Satin Bronze</div><div style="border:none"><span>Lead time</span>4–6 weeks</div></div></div></section>
+<section class="sec drop"><div class="tag">Next drop</div><h2>VR-04 Series</h2><div class="cd"><div><b id="d">12</b><small>DAYS</small></div><div><b id="h">08</b><small>HRS</small></div><div><b id="m">41</b><small>MIN</small></div></div><div style="max-width:420px;margin:0 auto;display:flex;gap:8px"><input placeholder="Email for drop alerts"><button class="qbtn">Notify me</button></div></section>
+<section class="sec"><h2>Find wheels for your car</h2><div class="finder"><select><option>Make</option><option>BMW</option><option>Porsche</option><option>Toyota</option></select><select><option>Model</option><option>M4</option></select><select><option>Generation</option><option>G82 (2021+)</option></select><button class="qbtn" onclick="go(3)">Show fitment</button></div></section>
+</div>
+
+<!-- WHEELS -->
+<div class="pg">
+<section class="sec"><h2>Wheels</h2><p class="sub">Hover a card to see the second angle. Every card links to its own page.</p>
+<div class="chips"><span class="on">All</span><span>Monoblock</span><span>Two-piece</span><span>Beadlock</span></div>
+<div class="grid">
+<div class="card" onclick="go(2)"><svg viewBox="0 0 200 200"><use href="#w1"/></svg><h4>VR-01</h4><div class="m"><span>Monoblock</span><span>From $X</span></div></div>
+<div class="card" onclick="go(2)"><svg viewBox="0 0 200 200"><use href="#w2"/></svg><h4>VR-02</h4><div class="m"><span>Two-piece</span><span>From $X</span></div></div>
+<div class="card" onclick="go(2)"><svg viewBox="0 0 200 200"><use href="#w3"/></svg><h4>VR-03 BL</h4><div class="m"><span>Beadlock</span><span>From $X</span></div></div>
+</div></section>
+</div>
+
+<!-- WHEEL DETAIL -->
+<div class="pg">
+<div class="pdp">
+<div><div class="main"><svg viewBox="0 0 200 200"><use href="#w1"/></svg></div><div class="th"><div></div><div></div><div></div><div></div></div></div>
+<div>
+<div class="tag">Monoblock · Forged 6061-T6</div>
+<h1>VR-01</h1>
+<p class="desc">Five clean spokes with deep concavity. Built to the exact offset for your car.</p>
+<button class="qbtn" style="width:100%;padding:16px" onclick="quote('VR-01','Monoblock')">Request a quote · from $X</button>
+<a class="ask" href="#">Ask a question about this wheel →</a>
+<div class="sw"><i style="background:#1a1a1a"></i><i style="background:#8c6a3f"></i><i style="background:#b9b9bd"></i><i style="background:#3d4a3f"></i></div>
+<div class="spec"><div><span>Construction</span>Monoblock / Two-piece / Beadlock</div><div><span>Diameters</span>18" to 22"</div><div><span>Widths</span>8.5" to 12.5"</div><div><span>Bolt pattern</span>Made to your car</div><div><span>Offset</span>Custom</div><div><span>Lead time</span>4–6 weeks</div><div style="border:none"><span>Price</span>Per set, from $X</div></div>
+</div></div>
+<section class="sec" style="padding-top:10px"><h2>Cars running VR-01</h2><p class="sub">Pulled automatically from the Builds collection.</p></section>
+</div>
+
+<!-- VEHICLE -->
+<div class="pg">
+<section class="sec"><div class="tag">Shop by vehicle / BMW / M4</div><h2>BMW M4 forged wheels</h2><p class="sub">Factory specs and recommended setups for each generation.</p>
+<div class="veh"><div class="spec"><div><span>Generation</span>G82 (2021+)</div><div><span>Bolt pattern</span>5x112</div><div><span>Center bore</span>66.5 mm</div><div><span>Factory front</span>19 x 9.5</div><div><span>Factory rear</span>20 x 10.5</div><div style="border:none"><span>Recommended</span>20 x 10 / 21 x 11.5</div></div>
+<div><button class="qbtn" style="width:100%;padding:16px;margin-bottom:20px" onclick="quote('','', 'BMW M4 G82')">Get a quote for your M4</button>
+<div class="faq"><div><b>Will these clear the factory brakes?</b><span>Yes. We check caliper clearance on every spec sheet.</span></div><div><b>Do I need spacers?</b><span>No. Offset is built to your car.</span></div></div></div></div></section>
+</div>
+
+<!-- QUOTE -->
+<div class="pg">
+<div class="form"><h2 style="font-size:30px;font-weight:900;margin-bottom:6px">Request a quote</h2><p class="sub">Free render and spec sheet before any deposit.</p>
+<div class="note" id="pn">Pre-filled from the page you came from.</div>
+<div class="row"><div><label>Name</label><input></div><div><label>Email</label><input></div></div>
+<div class="row"><div><label>Wheel model</label><input id="fw" placeholder="Choose a design"></div><div><label>Construction</label><select id="fc"><option value="">Select</option><option>Monoblock</option><option>Two-piece</option><option>Beadlock</option></select></div></div>
+<div class="row"><div><label>Year / make / model / trim</label><input id="fv" placeholder="e.g. 2023 BMW M4 Competition"></div><div><label>Fitment goal</label><select><option>OEM+</option><option>Flush</option><option>Aggressive</option></select></div></div>
+<div class="row"><div><label>Front diameter</label><select><option>19"</option><option>20"</option><option>21"</option></select></div><div><label>Rear diameter</label><select><option>20"</option><option>21"</option><option>22"</option></select></div></div>
+<div class="row"><div><label>Stock or modified</label><select><option>Stock</option><option>Modified (add details)</option></select></div><div><label>Referral code</label><input></div></div>
+<label>Photo of your car (optional)</label><input type="file" style="margin-bottom:12px">
+<label>Notes</label><textarea rows="3" style="margin-bottom:16px"></textarea>
+<button class="qbtn" style="width:100%;padding:16px">Send request</button></div>
+</div>
+
+<!-- PLAN -->
+<div class="pg">
+<div class="plan"><h2>How I'd build it</h2><p class="sub">Webflow, one week, and you can edit everything yourself.</p>
+<div class="box"><h4>Why Webflow</h4><p>Built-in CMS for wheels, vehicles, builds and drops, native forms with spam protection, fast image hosting, and clean SEO URLs like <code>/vehicles/bmw-m4</code>. You edit content in the Editor without touching design.</p></div>
+<div class="box"><h4>CMS collections</h4><ul><li>Wheels: name, category, gallery, specs, finishes, from price</li><li>Vehicles: make, model, generation, factory specs, FAQ</li><li>Builds: photos, car, wheel, finish (linked by reference fields)</li><li>Drops: name, date, teaser image (countdown reads the date)</li></ul><p style="margin-top:8px">Because builds reference wheels and vehicles, "Cars running this wheel" and "Builds on this car" fill in automatically.</p></div>
+<div class="box"><h4>Quote form pre-fill</h4><p>Each quote button links to <code>/quote?wheel=vr-01&amp;type=monoblock</code> or <code>/quote?vehicle=bmw-m4-g82</code>. A small script reads the link and fills those fields. Try it on the Wheel page and Vehicle tabs in this concept.</p></div>
+<div class="box"><h4>Where requests go</h4><p>Webflow form emails you and saves every request. A Make.com scenario copies it to Airtable as your dashboard and sends the customer an automatic confirmation email.</p></div>
+<div class="box"><h4>Launch week</h4><ul><li>Day 1–2: design system, home, wheels grid</li><li>Day 3–4: wheel, vehicle, gallery, drops pages and CMS</li><li>Day 5: quote and dealer forms, Klaviyo, pixels, analytics</li><li>Day 6: load 5 launch designs, SEO, domain and SSL</li><li>Day 7: testing on mobile, walkthrough video, launch</li></ul></div>
+</div>
+</div>
+
+<footer><span>Concept by Patricia for Veyro Forged</span><span>Wheel art is placeholder</span></footer>
+
+<script>
+const pgs=document.querySelectorAll('.pg'),tb=document.querySelectorAll('.tabs button');
+function go(i){pgs.forEach((p,k)=>p.classList.toggle('on',k===i));tb.forEach((b,k)=>b.classList.toggle('on',k===i));window.scrollTo(0,0)}
+function quote(w,c,v){const fw=document.getElementById('fw'),fc=document.getElementById('fc'),fv=document.getElementById('fv'),pn=document.getElementById('pn');[fw,fc,fv].forEach(e=>e.classList.remove('pre'));pn.style.display='none';
+if(w){fw.value=w;fw.classList.add('pre')}if(c){fc.value=c;fc.classList.add('pre')}if(v){fv.value=v;fv.classList.add('pre')}if(w||v)pn.style.display='block';go(4)}
+let t=Date.now()+12*864e5+8*36e5+41*6e4;setInterval(()=>{let s=Math.max(0,t-Date.now())/1e3;d.textContent=Math.floor(s/86400);h.textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');m.textContent=String(Math.floor(s%3600/60)).padStart(2,'0')},1000);
+</script>
+</body>
+</html>
