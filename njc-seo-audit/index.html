@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NotJustCookies.com SEO Quick Check | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#faf6f1;color:#2b2118}
+.top{background:#3b2a1d;color:#fff;padding:28px 6% 0}
+.top h1{font:400 30px 'DM Serif Display',serif}
+.top p{opacity:.8;font-size:14px;margin:6px 0 18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#e8d9c6;border:none;padding:12px 16px;font:600 13px Inter;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button.on{background:#faf6f1;color:#3b2a1d}
+.pg{display:none;max-width:980px;margin:0 auto;padding:30px 6% 60px}.pg.on{display:block}
+h2{font:400 26px 'DM Serif Display',serif;margin-bottom:6px}
+.sub{color:#7a6a5a;font-size:14px;margin-bottom:22px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.score div{background:#fff;border-radius:12px;padding:18px;border:1px solid #eadfd2}
+.score b{display:block;font-size:26px}
+.score span{font-size:12px;color:#7a6a5a}
+.f{background:#fff;border:1px solid #eadfd2;border-radius:12px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:90px 1fr;gap:14px}
+.tag{font-size:11px;font-weight:700;padding:5px 8px;border-radius:6px;text-align:center;height:fit-content}
+.hi{background:#fde3df;color:#a3291a}.md{background:#fff1d6;color:#8a5a00}.lo{background:#e3f1e5;color:#2c6b36}
+.f h4{font-size:15px;margin-bottom:5px}
+.f p{font-size:13.5px;color:#5c4d40;line-height:1.55}
+.f code{background:#f5ede3;padding:1px 6px;border-radius:4px;font-size:12.5px;color:#3b2a1d}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.cmp div{font-size:13px;padding:10px 12px;border-radius:8px}
+.cmp .b{background:#fbeceb}.cmp .a{background:#eaf5ec}
+.cmp small{display:block;font-weight:700;font-size:11px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #eadfd2;font-size:13.5px}
+th{background:#3b2a1d;color:#fff;text-align:left;padding:12px}
+td{padding:12px;border-top:1px solid #eadfd2;vertical-align:top}
+.step{display:flex;gap:16px;background:#fff;border:1px solid #eadfd2;border-radius:12px;padding:18px;margin-bottom:12px}
+.step .n{flex:0 0 40px;height:40px;border-radius:50%;background:#c47a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h4{margin-bottom:4px}.step p{font-size:13.5px;color:#5c4d40;line-height:1.5}
+.note{font-size:12px;color:#8a7a6a;margin-top:18px}
+@media(max-width:700px){.score{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>NotJustCookies.com: SEO quick check</h1>
+<p>A first look at the live site, prepared by Patricia. A full audit with Search Console data comes in step 1.</p>
+<div class="tabs">
+<button class="on" onclick="go(0,this)">What I found</button>
+<button onclick="go(1,this)">Keyword map</button>
+<button onclick="go(2,this)">Migration check</button>
+<button onclick="go(3,this)">Plan &amp; timeline</button>
+</div></div>
+
+<div class="pg on">
+<h2>What I found on the homepage and sitemap</h2>
+<p class="sub">Checked from the public site. No logins used.</p>
+<div class="score">
+<div><b>13 / 51</b><span>homepage images with no alt text</span></div>
+<div><b>0</b><span>pages for co-packing, private label or contract manufacturing</span></div>
+<div><b>2</b><span>product URLs starting with "copy-of"</span></div>
+<div><b>4</b><span>review tool pages listed in the sitemap</span></div>
+</div>
+
+<div class="f"><div class="tag hi">HIGH</div><div><h4>Homepage title and description don't target B2B searches</h4><p>The title leads with "Baking happiness" and the description talks about gluten free and vegan treats. Neither mentions wholesale, co-packing or private label, which are the searches you want.</p>
+<div class="cmp"><div class="b"><small>NOW</small>Not Just Cookies Wholesale Bakery | Baking happiness.</div><div class="a"><small>SUGGESTED</small>Chicago Wholesale Bakery, Co-Packing &amp; Private Label | Not Just Cookies</div></div></div></div>
+
+<div class="f"><div class="tag hi">HIGH</div><div><h4>No dedicated service pages for your main B2B offers</h4><p>The menu has Corporate Gifting, Our Story, Contact and Get a Quote. Co-packing, private labeling and contract manufacturing don't have their own pages, so Google has nothing to rank for those terms.</p></div></div>
+
+<div class="f"><div class="tag hi">HIGH</div><div><h4>Leftover "copy-of" product URLs</h4><p><code>/products/copy-of-pumpkin-pie</code> and <code>/products/copy-of-peach-cobbler-mini-size</code> are in the sitemap. These should get clean handles with 301 redirects from the old ones.</p></div></div>
+
+<div class="f"><div class="tag md">MED</div><div><h4>Review tool pages are indexable</h4><p><code>/pages/review-tool</code>, <code>/pages/review-response</code>, <code>/pages/response-negative</code> and <code>/pages/review-survey-page</code> are in the sitemap. These thin pages should be set to noindex so they don't dilute the site.</p></div></div>
+
+<div class="f"><div class="tag md">MED</div><div><h4>Homepage H1 is vague</h4><p>The H1 reads "Chicago-made / Built for your business". Adding "wholesale bakery" to it gives Google a clear signal.</p></div></div>
+
+<div class="f"><div class="tag md">MED</div><div><h4>Only basic Organization schema</h4><p>Adding LocalBusiness (Bakery) schema with your Chicago address, plus Product schema checks, helps local and B2B search.</p></div></div>
+
+<div class="f"><div class="tag lo">LOW</div><div><h4>13 homepage images missing alt text</h4><p>Quick win for image search and accessibility. I'd write descriptive alt text for every product and section image.</p></div></div>
+</div>
+
+<div class="pg">
+<h2>Keyword map</h2>
+<p class="sub">One main target per page so pages don't compete. Volumes get confirmed in Semrush during step 1.</p>
+<table>
+<tr><th>Page</th><th>Main target</th><th>Supporting terms</th></tr>
+<tr><td>Homepage</td><td>Chicago wholesale bakery</td><td>wholesale cookies Chicago, bakery supplier</td></tr>
+<tr><td>Co-packing (new)</td><td>bakery co-packing Chicago</td><td>cookie co-packer, co-manufacturing baked goods</td></tr>
+<tr><td>Private label (new)</td><td>private label cookies</td><td>private label baked goods, white label pies</td></tr>
+<tr><td>Contract manufacturing (new)</td><td>contract bakery manufacturer</td><td>contract baking Midwest</td></tr>
+<tr><td>Corporate gifting</td><td>corporate cookie gifts Chicago</td><td>holiday cookie boxes for clients</td></tr>
+<tr><td>Wholesale</td><td>wholesale pies and cookies</td><td>sweet potato pie wholesale</td></tr>
+<tr><td>Our Story</td><td>Brand and media coverage</td><td>Links out to press features for trust</td></tr>
+</table>
+</div>
+
+<div class="pg">
+<h2>Keeping the old site's rankings</h2>
+<p class="sub">This is the part most redesigns get wrong.</p>
+<div class="step"><div class="n">1</div><div><h4>Pull the old URL list</h4><p>From Search Console, Google Analytics and the Wayback Machine, so no page that ranked or got links is missed.</p></div></div>
+<div class="step"><div class="n">2</div><div><h4>Crawl the new site</h4><p>Screaming Frog crawl for broken links, missing titles, duplicate content, canonicals and indexing.</p></div></div>
+<div class="step"><div class="n">3</div><div><h4>Map and add 301 redirects</h4><p>Every old URL points to its closest new page in Shopify URL Redirects. No old link lands on a 404.</p></div></div>
+<div class="step"><div class="n">4</div><div><h4>Protect your backlinks</h4><p>Check where your media coverage links point and make sure each one lands on a live page.</p></div></div>
+<div class="step"><div class="n">5</div><div><h4>Resubmit and watch</h4><p>Submit the sitemap in Search Console and track clicks and rankings against the old site for 30 days.</p></div></div>
+</div>
+
+<div class="pg">
+<h2>Plan &amp; timeline</h2>
+<p class="sub">Fixes get implemented in your store, not just written up in a report.</p>
+<div class="step"><div class="n">1</div><div><h4>Days 1–2: Audit</h4><p>Full technical crawl, Search Console and Analytics review, old vs new comparison, keyword and competitor research.</p></div></div>
+<div class="step"><div class="n">2</div><div><h4>Days 3–4: Fix</h4><p>Redirects, clean URLs, titles, descriptions, headings, alt text, noindex on utility pages, schema.</p></div></div>
+<div class="step"><div class="n">3</div><div><h4>Days 5–6: Build</h4><p>Optimized co-packing, private label and contract manufacturing pages, internal links between them.</p></div></div>
+<div class="step"><div class="n">4</div><div><h4>Day 7: Report</h4><p>What was changed, before and after, and a 90-day plan if you want ongoing monthly SEO.</p></div></div>
+<p class="note">Findings above come from the public homepage and sitemap on Dec 11, 2026.</p>
+</div>
+
+<script>function go(i,b){document.querySelectorAll('.pg').forEach((p,k)=>p.classList.toggle('on',k===i));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}</script>
+</body>
+</html>
