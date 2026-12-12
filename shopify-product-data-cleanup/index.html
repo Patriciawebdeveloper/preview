@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8,000 SKU Data Cleanup Plan | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#f6f7f9;color:#1d2330;line-height:1.5}
+header{background:#14213d;color:#fff;padding:28px 6vw}
+header h1{font-size:26px;font-weight:700}
+header p{opacity:.8;margin-top:6px;font-size:15px}
+nav{display:flex;gap:6px;padding:14px 6vw;background:#fff;border-bottom:1px solid #e3e6eb;flex-wrap:wrap}
+nav button{border:1px solid #d5d9e0;background:#fff;padding:8px 14px;border-radius:6px;font:500 14px Inter;cursor:pointer}
+nav button.on{background:#14213d;color:#fff;border-color:#14213d}
+main{padding:28px 6vw 60px}
+section{display:none}section.on{display:block}
+h2{font-size:20px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:10px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat b{display:block;font-size:28px;color:#14213d}
+.stat span{font-size:13px;color:#5b6474}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf0f3;vertical-align:top}
+th{background:#f2f4f7;font-weight:600}
+.bad{color:#b42318;background:#fef3f2}
+.good{color:#067647;background:#ecfdf3}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eef2ff;color:#3538cd;margin:2px 2px 0 0}
+ol{padding-left:20px}ol li{margin-bottom:10px}
+.note{font-size:12px;color:#7a8394;margin-top:10px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>8,000 SKU Shopify Data Cleanup: How I'd Run It</h1>
+<p>Sample plan by Patricia. The data shown is example data, not your client's.</p>
+</header>
+<nav>
+<button class="on" data-t="audit">1. Audit</button>
+<button data-t="before">2. Before / After</button>
+<button data-t="process">3. Process</button>
+<button data-t="tracker">4. Daily tracker</button>
+</nav>
+<main>
+
+<section id="audit" class="on">
+<h2>Step 1: Find the problems before fixing anything</h2>
+<div class="grid">
+<div class="card stat"><b>8,000</b><span>SKUs exported with Matrixify into one master sheet</span></div>
+<div class="card stat"><b>12</b><span>Checks run on every row: titles, vendor, type, tags, options, SKU, barcode, weight, price, images, SEO, metafields</span></div>
+<div class="card stat"><b>1</b><span>Issue report grouped by problem, so the worst errors get fixed first</span></div>
+</div>
+<div class="card">
+<h3 style="font-size:16px;margin-bottom:10px">Sample issue report</h3>
+<table>
+<tr><th>Issue</th><th>Example rows</th><th>Fix</th></tr>
+<tr><td>Duplicate or missing SKUs</td><td>412</td><td>Rebuild SKU from a naming rule you approve</td></tr>
+<tr><td>Inconsistent variant options (Color vs Colour, "Blk" vs "Black")</td><td>1,180</td><td>Map to one approved value list</td></tr>
+<tr><td>Wrong or empty product type / vendor</td><td>655</td><td>Assign from a type and vendor lookup table</td></tr>
+<tr><td>Missing weight (breaks shipping rates)</td><td>903</td><td>Fill from vendor spec sheets</td></tr>
+<tr><td>Images not linked to the right variant</td><td>377</td><td>Reassign by SKU</td></tr>
+<tr><td>Missing SEO title or description</td><td>2,240</td><td>Template written per product type</td></tr>
+</table>
+<p class="note">Numbers above are an example of what the report looks like.</p>
+</div>
+</section>
+
+<section id="before">
+<h2>Step 2: Before and after on the same product</h2>
+<div class="card scroll">
+<table>
+<tr><th>Field</th><th>Before</th><th>After</th></tr>
+<tr><td>Title</td><td class="bad">exec chair blk mesh NEW!!</td><td class="good">Executive Mesh Office Chair, Black</td></tr>
+<tr><td>SKU</td><td class="bad">(empty)</td><td class="good">OFC-CHR-EXM-BLK</td></tr>
+<tr><td>Option 1</td><td class="bad">Colour: blk</td><td class="good">Color: Black</td></tr>
+<tr><td>Product type</td><td class="bad">misc</td><td class="good">Office Chairs</td></tr>
+<tr><td>Vendor</td><td class="bad">vendor2</td><td class="good">Brand name from supplier file</td></tr>
+<tr><td>Weight</td><td class="bad">0 kg</td><td class="good">14.5 kg</td></tr>
+<tr><td>Tags</td><td class="bad">chair, Chair, CHAIRS, sale</td><td class="good"><span class="tag">office-chairs</span><span class="tag">mesh</span><span class="tag">black</span></td></tr>
+<tr><td>SEO title</td><td class="bad">(empty)</td><td class="good">Executive Mesh Office Chair in Black | Store Name</td></tr>
+</table>
+</div>
+</section>
+
+<section id="process">
+<h2>Step 3: How the work runs</h2>
+<div class="card">
+<ol>
+<li><b>Export and back up.</b> Full Matrixify export before any change, so nothing is ever lost.</li>
+<li><b>Agree the rules.</b> You and your client sign off on naming, SKU format, option values and tags for each product type. The industry details matter here, so I ask questions early.</li>
+<li><b>Test batch.</b> 100 SKUs fixed and imported first. You check them in the store before I go further.</li>
+<li><b>Work in batches of 500 to 1,000.</b> Each batch is cleaned in the sheet, checked, then imported.</li>
+<li><b>Spot check after every import.</b> Storefront, filters, variants and images checked on desktop and mobile.</li>
+<li><b>Daily update.</b> What was done, what's next, and any questions for your client.</li>
+</ol>
+</div>
+</section>
+
+<section id="tracker">
+<h2>Step 4: Daily progress you can see</h2>
+<div class="card scroll">
+<table>
+<tr><th>Batch</th><th>SKUs</th><th>Status</th><th>Questions for client</th></tr>
+<tr><td>Test batch</td><td>100</td><td class="good">Approved</td><td>None</td></tr>
+<tr><td>Batch 1: Chairs</td><td>900</td><td class="good">Imported</td><td>Confirm "Grey" vs "Gray"</td></tr>
+<tr><td>Batch 2: Desks</td><td>1,100</td><td>In progress</td><td>Missing weights on 40 items</td></tr>
+<tr><td>Batch 3: Storage</td><td>850</td><td>Next</td><td></td></tr>
+</table>
+<p class="note">Sample tracker layout.</p>
+</div>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');});
+</script>
+</body>
+</html>
