@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Website: Page Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16150f;--paper:#f3f0ea;--white:#fbfaf7;--mute:#77736a;--line:#d9d4c9;--stone:#c9c2b4;--clay:#a8735a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e7e3db;color:var(--ink);line-height:1.55}
+.bar{background:var(--ink);color:#fff;padding:18px 28px 0}
+.wrap{max-width:1240px;margin:0 auto}
+.bar h1{font-family:Fraunces;font-weight:400;font-size:24px}
+.bar p{color:#aaa49a;font-size:13px;margin-top:4px}
+.tabs{display:flex;gap:2px;margin-top:16px;overflow-x:auto}
+.tab{background:none;border:0;color:#aaa49a;font:inherit;font-size:13px;font-weight:600;padding:11px 16px;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+.tab.on{background:#e7e3db;color:var(--ink)}
+.pane{display:none;padding:28px 28px 60px}.pane.on{display:block}
+.note{font-size:12px;color:var(--mute);margin-bottom:14px}
+.frame{background:var(--white);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.08);overflow:hidden}
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 56px;border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces;font-size:22px;letter-spacing:.02em}
+.links{display:flex;gap:34px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.links span.on{border-bottom:1px solid var(--ink);padding-bottom:3px}
+.cta{font-size:12px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--ink);padding:11px 20px}
+/* type */
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.h-xl{font-family:Fraunces;font-weight:300;font-size:76px;line-height:1.02;letter-spacing:-.01em}
+.h-lg{font-family:Fraunces;font-weight:300;font-size:46px;line-height:1.08}
+.h-md{font-family:Fraunces;font-weight:400;font-size:26px;line-height:1.2}
+.lead{font-size:17px;color:#4b4840;max-width:520px}
+.small{font-size:13px;color:var(--mute)}
+.ph{background:repeating-linear-gradient(135deg,#d7d1c5 0 1px,#e2ddd2 1px 12px);position:relative}
+.ph::after{content:attr(data-l);position:absolute;bottom:10px;left:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8b8577}
+.sec{padding:96px 56px}
+.sec.tight{padding:64px 56px}
+.sec.dark{background:var(--ink);color:#fff}
+.sec.dark .small,.sec.dark .eyebrow{color:#9a958a}
+.sec.paper{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.rule{border-top:1px solid var(--line);padding-top:18px}
+.dark .rule{border-color:#3a382f}
+.num{font-family:Fraunces;font-size:52px;font-weight:300}
+.btnline{display:inline-block;margin-top:26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+.foot{background:var(--ink);color:#9a958a;padding:56px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:13px}
+.foot .logo{color:#fff;margin-bottom:12px}
+.foot b{color:#fff;font-weight:500;display:block;margin-bottom:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.list li{list-style:none;padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:80px 1fr 1fr 40px;gap:24px;align-items:center}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .n{font-size:12px;color:var(--mute)}
+.list .t{font-family:Fraunces;font-size:28px;font-weight:300}
+.arrow{font-size:20px;text-align:right}
+.chip{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 12px;margin:0 6px 6px 0}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.faq div{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;font-family:Fraunces;font-size:20px}
+.faq div:last-child{border-bottom:1px solid var(--line)}
+.crumb{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.article{max-width:720px;margin:0 auto}
+.article p{font-size:17px;color:#3f3c35;margin:18px 0}
+.article h3{font-family:Fraunces;font-weight:400;font-size:28px;margin-top:40px}
+.quote{font-family:Fraunces;font-size:30px;font-weight:300;line-height:1.3;border-left:2px solid var(--clay);padding-left:24px;margin:40px 0}
+.masonry{columns:3;column-gap:20px}
+.masonry .ph{margin-bottom:20px;break-inside:avoid}
+.annot{background:#fff8e6;border:1px dashed #d8b86a;font-size:12px;color:#7a5d16;padding:10px 14px;margin:0 56px 0;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<h1>Architecture Website: Page Concepts</h1>
+<p>Desktop page concepts by Patricia: clean, editorial layout, one type and spacing system across all pages. Images are placeholders.</p>
+<div class="tabs">
+<button class="tab on" data-t="agency">Agency</button>
+<button class="tab" data-t="services">Services overview</button>
+<button class="tab" data-t="service">Service template</button>
+<button class="tab" data-t="location">Location template</button>
+<button class="tab" data-t="bloghub">Blog hub</button>
+<button class="tab" data-t="post">Blog post</button>
+<button class="tab" data-t="gallery">Gallery</button>
+</div></div></div>
+
+<!-- shared nav/footer injected by script -->
+
+<section class="pane on" id="agency"><div class="wrap">
+<p class="note">Agency page: studio story, approach, numbers, team, CTA.</p>
+<div class="frame">
+<div data-nav="Agency"></div>
+<div class="sec"><div class="grid2"><div><div class="eyebrow">The studio</div><h2 class="h-xl" style="margin-top:18px">Architecture shaped by place, light and people.</h2></div><p class="lead">We design homes, workplaces and public spaces that feel calm, last for decades and belong to their surroundings.</p></div></div>
+<div class="ph" data-l="Hero image · 1440 × 640" style="height:520px;margin:0 56px"></div>
+<div class="sec"><div class="grid3">
+<div class="rule"><div class="eyebrow">01</div><h3 class="h-md" style="margin:10px 0">Listen first</h3><p class="small">Every project starts with how you live and work, not with a style.</p></div>
+<div class="rule"><div class="eyebrow">02</div><h3 class="h-md" style="margin:10px 0">Design with the site</h3><p class="small">Orientation, light and materials guide each decision.</p></div>
+<div class="rule"><div class="eyebrow">03</div><h3 class="h-md" style="margin:10px 0">Build it right</h3><p class="small">We stay involved through construction to protect the design.</p></div>
+</div></div>
+<div class="sec dark tight"><div class="grid4">
+<div><div class="num">00+</div><p class="small">Projects completed</p></div>
+<div><div class="num">00</div><p class="small">Years in practice</p></div>
+<div><div class="num">00</div><p class="small">Cities served</p></div>
+<div><div class="num">00</div><p class="small">Design awards</p></div>
+</div></div>
+<div class="sec"><div class="eyebrow">Our team</div><h2 class="h-lg" style="margin:14px 0 40px">The people behind the work</h2>
+<div class="grid4">
+<div><div class="ph" data-l="Portrait 4:5" style="aspect-ratio:4/5"></div><p style="margin-top:14px;font-weight:500">Name Surname</p><p class="small">Founding Partner</p></div>
+<div><div class="ph" data-l="Portrait 4:5" style="aspect-ratio:4/5"></div><p style="margin-top:14px;font-weight:500">Name Surname</p><p class="small">Design Director</p></div>
+<div><div class="ph" data-l="Portrait 4:5" style="aspect-ratio:4/5"></div><p style="margin-top:14px;font-weight:500">Name Surname</p><p class="small">Project Architect</p></div>
+<div><div class="ph" data-l="Portrait 4:5" style="aspect-ratio:4/5"></div><p style="margin-top:14px;font-weight:500">Name Surname</p><p class="small">Interior Lead</p></div>
+</div></div>
+<div class="sec paper"><div class="grid2"><h2 class="h-lg">Have a project in mind?</h2><div><p class="lead">Tell us about your site and plans. We reply within two working days.</p><span class="btnline">Start a conversation →</span></div></div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="services"><div class="wrap">
+<p class="note">Services overview: indexed list that links to each service template.</p>
+<div class="frame">
+<div data-nav="Services"></div>
+<div class="sec"><div class="eyebrow">Services</div><h2 class="h-xl" style="margin:18px 0 0;max-width:900px">From first sketch to final handover.</h2></div>
+<div class="sec" style="padding-top:0"><ul class="list">
+<li><span class="n">01</span><span class="t">Residential architecture</span><span class="small">New homes, extensions and renovations.</span><span class="arrow">→</span></li>
+<li><span class="n">02</span><span class="t">Commercial & workplace</span><span class="small">Offices, retail and hospitality spaces.</span><span class="arrow">→</span></li>
+<li><span class="n">03</span><span class="t">Interior architecture</span><span class="small">Layouts, materials and custom joinery.</span><span class="arrow">→</span></li>
+<li><span class="n">04</span><span class="t">Planning & permits</span><span class="small">Feasibility, approvals and compliance.</span><span class="arrow">→</span></li>
+<li><span class="n">05</span><span class="t">Project management</span><span class="small">On-site oversight through construction.</span><span class="arrow">→</span></li>
+</ul></div>
+<div class="sec paper"><div class="grid3">
+<div class="ph" data-l="Image 4:3" style="aspect-ratio:4/3"></div><div class="ph" data-l="Image 4:3" style="aspect-ratio:4/3"></div><div class="ph" data-l="Image 4:3" style="aspect-ratio:4/3"></div>
+</div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="service"><div class="wrap">
+<p class="note">Individual service template: same blocks for every service, content swaps in.</p>
+<div class="frame">
+<div data-nav="Services"></div>
+<div class="sec" style="padding-bottom:56px"><p class="crumb">Services / Residential architecture</p><div class="grid2" style="margin-top:24px"><h2 class="h-xl">Residential architecture</h2><p class="lead">Homes designed around how you live, with light, storage and flow worked out from day one.</p></div></div>
+<div class="ph" data-l="Service hero · 1440 × 560" style="height:460px;margin:0 56px"></div>
+<div class="sec"><div class="eyebrow">What's included</div><div class="grid3" style="margin-top:28px">
+<div class="rule"><h3 class="h-md">Concept design</h3><p class="small" style="margin-top:8px">Site study, massing options and mood direction.</p></div>
+<div class="rule"><h3 class="h-md">Detailed design</h3><p class="small" style="margin-top:8px">Plans, sections, materials and specifications.</p></div>
+<div class="rule"><h3 class="h-md">Construction support</h3><p class="small" style="margin-top:8px">Tendering, site visits and quality checks.</p></div>
+</div></div>
+<div class="sec dark"><div class="eyebrow">Process</div><div class="grid4" style="margin-top:28px">
+<div class="rule"><div class="num">1</div><p>Brief</p></div><div class="rule"><div class="num">2</div><p>Concept</p></div><div class="rule"><div class="num">3</div><p>Design</p></div><div class="rule"><div class="num">4</div><p>Build</p></div>
+</div></div>
+<div class="sec"><div class="grid2" style="align-items:start"><div><div class="eyebrow">Questions</div><h2 class="h-lg" style="margin-top:14px">Good to know</h2></div><div class="faq"><div>How long does design take?<span>+</span></div><div>Do you handle permits?<span>+</span></div><div>Can you work with my builder?<span>+</span></div></div></div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="location"><div class="wrap">
+<p class="note">Location template: local intro, nearby projects, services available, CTA. Built for local SEO.</p>
+<div class="frame">
+<div data-nav="Locations"></div>
+<div class="sec"><p class="crumb">Locations / City Name</p><div class="grid2" style="margin-top:24px"><h2 class="h-xl">Architects in City Name</h2><p class="lead">A short local introduction: neighborhoods served, typical project types and local planning knowledge.</p></div></div>
+<div class="sec paper tight"><div class="eyebrow">Projects nearby</div><div class="grid3" style="margin-top:24px">
+<div><div class="ph" data-l="Project 4:3" style="aspect-ratio:4/3"></div><p style="margin-top:12px;font-weight:500">Project name</p><p class="small">Neighborhood · Year</p></div>
+<div><div class="ph" data-l="Project 4:3" style="aspect-ratio:4/3"></div><p style="margin-top:12px;font-weight:500">Project name</p><p class="small">Neighborhood · Year</p></div>
+<div><div class="ph" data-l="Project 4:3" style="aspect-ratio:4/3"></div><p style="margin-top:12px;font-weight:500">Project name</p><p class="small">Neighborhood · Year</p></div>
+</div></div>
+<div class="sec"><div class="grid2" style="align-items:start"><div><div class="eyebrow">Services in City Name</div><h2 class="h-lg" style="margin-top:14px">What we offer here</h2></div><div>
+<span class="chip on">Residential</span><span class="chip">Commercial</span><span class="chip">Interiors</span><span class="chip">Planning</span><span class="chip">Project management</span>
+<p class="lead" style="margin-top:24px">Local notes on permits, building styles and climate considerations.</p></div></div></div>
+<div class="sec dark tight"><div class="grid2"><h2 class="h-lg">Planning a project in City Name?</h2><div><span class="btnline">Book a consultation →</span></div></div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="bloghub"><div class="wrap">
+<p class="note">Blog hub: featured article, category filter, article grid.</p>
+<div class="frame">
+<div data-nav="Journal"></div>
+<div class="sec" style="padding-bottom:40px"><div class="eyebrow">Journal</div><h2 class="h-xl" style="margin-top:18px">Ideas, projects and process.</h2></div>
+<div class="sec" style="padding-top:0"><div class="grid2" style="align-items:center"><div class="ph" data-l="Featured 16:10" style="aspect-ratio:16/10"></div><div><span class="eyebrow">Featured · Design</span><h3 class="h-lg" style="margin:14px 0">Featured article title goes here</h3><p class="small">Short excerpt that explains what the article is about in two lines.</p><span class="btnline">Read article →</span></div></div></div>
+<div class="sec paper tight"><span class="chip on">All</span><span class="chip">Design</span><span class="chip">Residential</span><span class="chip">Materials</span><span class="chip">Planning</span>
+<div class="grid3" style="margin-top:28px">
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><p class="eyebrow" style="margin-top:14px">Materials</p><h4 class="h-md" style="margin-top:6px">Article title</h4></div>
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><p class="eyebrow" style="margin-top:14px">Planning</p><h4 class="h-md" style="margin-top:6px">Article title</h4></div>
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><p class="eyebrow" style="margin-top:14px">Residential</p><h4 class="h-md" style="margin-top:6px">Article title</h4></div>
+</div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="post"><div class="wrap">
+<p class="note">Blog post template: readable column, pull quote, related articles.</p>
+<div class="frame">
+<div data-nav="Journal"></div>
+<div class="sec" style="padding-bottom:40px"><div class="article"><p class="crumb">Journal / Design</p><h2 class="h-lg" style="margin-top:16px">Article title set in the display serif across two lines</h2><p class="small" style="margin-top:14px">Author name · 6 min read · Date</p></div></div>
+<div class="ph" data-l="Article hero · 1440 × 620" style="height:480px;margin:0 56px"></div>
+<div class="sec"><div class="article">
+<p>Body copy sits in a 720px column so long reads stay comfortable. Paragraph spacing and line height match the rest of the site.</p>
+<h3>Section heading</h3>
+<p>Supporting paragraph with the same body style. Images can break out to full width between sections.</p>
+<div class="quote">"A pull quote that highlights one key idea from the article."</div>
+<p>Closing paragraph and a soft call to action back to services.</p>
+</div></div>
+<div class="sec paper tight"><div class="eyebrow">Related</div><div class="grid3" style="margin-top:20px">
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><h4 class="h-md" style="margin-top:12px">Related article</h4></div>
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><h4 class="h-md" style="margin-top:12px">Related article</h4></div>
+<div><div class="ph" data-l="Card 4:3" style="aspect-ratio:4/3"></div><h4 class="h-md" style="margin-top:12px">Related article</h4></div>
+</div></div>
+<div data-foot></div>
+</div></div></section>
+
+<section class="pane" id="gallery"><div class="wrap">
+<p class="note">Gallery: filter by project type, masonry grid for mixed image ratios.</p>
+<div class="frame">
+<div data-nav="Gallery"></div>
+<div class="sec" style="padding-bottom:40px"><div class="grid2"><div><div class="eyebrow">Gallery</div><h2 class="h-xl" style="margin-top:18px">Selected work</h2></div><div><span class="chip on">All</span><span class="chip">Residential</span><span class="chip">Commercial</span><span class="chip">Interiors</span></div></div></div>
+<div class="sec" style="padding-top:0"><div class="masonry">
+<div class="ph" data-l="Portrait" style="height:420px"></div><div class="ph" data-l="Landscape" style="height:240px"></div><div class="ph" data-l="Square" style="height:320px"></div>
+<div class="ph" data-l="Landscape" style="height:260px"></div><div class="ph" data-l="Portrait" style="height:440px"></div><div class="ph" data-l="Square" style="height:300px"></div>
+<div class="ph" data-l="Portrait" style="height:380px"></div><div class="ph" data-l="Landscape" style="height:230px"></div><div class="ph" data-l="Square" style="height:310px"></div>
+</div></div>
+<div data-foot></div>
+</div></div></section>
+
+<script>
+const navHTML=a=>`<div class="nav"><div class="logo">Studio Name</div><div class="links">${['Agency','Services','Locations','Gallery','Journal'].map(x=>`<span class="${x===a?'on':''}">${x}</span>`).join('')}</div><div class="cta">Contact</div></div>`;
+const footHTML=`<div class="foot"><div><div class="logo">Studio Name</div><p>Architecture and interiors. Address line, City.</p></div><div><b>Studio</b>Agency<br>Services<br>Gallery</div><div><b>Explore</b>Locations<br>Journal<br>Contact</div><div><b>Follow</b>Instagram<br>LinkedIn<br>Pinterest</div></div>`;
+document.querySelectorAll('[data-nav]').forEach(e=>e.outerHTML=navHTML(e.dataset.nav));
+document.querySelectorAll('[data-foot]').forEach(e=>e.outerHTML=footHTML);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+</script>
+</body>
+</html>
