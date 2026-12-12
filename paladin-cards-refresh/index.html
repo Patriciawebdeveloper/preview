@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paladin Cards: Store Refresh Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17213f;--navy2:#22305a;--gold:#f2b632;--gold2:#ffd36e;--cream:#f7f5f0;--ink:#1b1f2a;--mute:#69707f;--line:#e4e1d8;--red:#d94a3d;--green:#2f9d62;--blue:#3d6fd9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+.top{background:var(--navy);color:#fff;padding:22px 24px 0}
+.wrap{max-width:1120px;margin:0 auto}
+.top h1{font-size:26px;font-weight:700}
+.top h1 span{color:var(--gold)}
+.top p{color:#b9c0d6;font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tab{background:none;border:0;color:#b9c0d6;font:inherit;font-weight:600;font-size:14px;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--cream);color:var(--navy)}
+.pane{display:none;padding:32px 24px 60px}
+.pane.on{display:block}
+h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mute);margin-bottom:24px;max-width:760px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:16px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.card p,.card li{font-size:14px;color:#444a57}
+.card ul{padding-left:18px;margin-top:6px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.t-red{background:#fde8e6;color:var(--red)}.t-gold{background:#fff3d6;color:#a8740a}.t-green{background:#e3f5ea;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600}
+code{background:#f1efe9;padding:1px 5px;border-radius:4px;font-size:12px}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+/* store mock */
+.device{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(23,33,63,.08)}
+.ann{background:var(--navy);color:#fff;font-size:12px;text-align:center;padding:7px;display:flex;justify-content:center;gap:24px}
+.ann b{color:var(--gold)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;color:var(--navy)}.logo span{color:var(--gold)}
+.search{flex:1;max-width:380px;margin:0 20px;background:#f3f2ee;border-radius:99px;padding:9px 16px;font-size:13px;color:var(--mute)}
+.icons{display:flex;gap:14px;font-size:13px;font-weight:600;color:var(--navy)}
+.pts{background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:99px;font-size:12px}
+.menu{display:flex;gap:22px;padding:10px 22px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);position:relative}
+.menu span{cursor:pointer;padding-bottom:4px}
+.menu span.hot{color:var(--red)}
+.mega{display:none;position:absolute;left:22px;right:22px;top:38px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.08);grid-template-columns:repeat(4,1fr);gap:18px}
+.menu:hover .mega{display:grid}
+.mega h4{font-size:12px;color:var(--mute);text-transform:uppercase;margin-bottom:6px}
+.mega a{display:block;font-size:13px;color:var(--ink);text-decoration:none;padding:3px 0;font-weight:500}
+.mega .feat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}
+.mega .feat b{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+.hero .txt{padding:40px 34px}
+.kicker{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.hero h3{font-size:34px;line-height:1.1;margin:8px 0 12px}
+.hero p{color:#c9cfe2;font-size:14px;max-width:380px}
+.cd{display:flex;gap:8px;margin:18px 0}
+.cd div{background:rgba(255,255,255,.1);border-radius:8px;padding:8px 10px;text-align:center;min-width:54px}
+.cd b{display:block;font-size:20px}.cd small{font-size:10px;color:#b9c0d6}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:11px 20px;border-radius:10px;font-size:14px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);margin-left:8px}
+.boxart{display:flex;align-items:center;justify-content:center;padding:30px}
+.box{width:180px;height:200px;border-radius:12px;background:linear-gradient(150deg,#ffd36e,#f29a32 55%,#d94a3d);box-shadow:16px 16px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:var(--navy);font-weight:800;transform:rotate(-4deg)}
+.box small{font-weight:600;font-size:11px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.trust div{padding:14px;font-size:12px;text-align:center;border-right:1px solid var(--line)}
+.trust b{display:block;font-size:13px;color:var(--navy)}
+.sec{padding:26px 22px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.sec-h h4{font-size:20px}.sec-h a{font-size:13px;color:var(--blue);font-weight:600}
+.pills{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;background:#fff}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.p .im{height:130px;position:relative;display:flex;align-items:center;justify-content:center}
+.p .im i{width:70px;height:84px;border-radius:6px;display:block;box-shadow:6px 6px 0 rgba(0,0,0,.15)}
+.badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;color:#fff;text-transform:uppercase}
+.b-pre{background:var(--blue)}.b-new{background:var(--green)}.b-re{background:#8a4fd1}.b-lim{background:var(--red)}
+.p .in{padding:10px 12px}
+.p .in div{font-size:13px;font-weight:600;line-height:1.3;min-height:34px}
+.p .in small{font-size:11px;color:var(--mute);display:block;margin-top:2px}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.p .row b{font-size:15px}
+.p .row span{font-size:11px;font-weight:700;color:var(--navy);background:var(--gold);padding:5px 9px;border-radius:7px}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cal div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:13px}
+.cal b{display:block;color:var(--blue);font-size:12px}
+.vip{background:var(--navy);color:#fff;border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}
+.vip h4{font-size:22px}.vip p{color:#c9cfe2;font-size:13px;margin-top:6px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tiers div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center;font-size:11px}
+.tiers b{display:block;font-size:13px;color:var(--gold)}
+.foot{background:var(--navy);color:#b9c0d6;font-size:12px;padding:18px 22px;display:flex;justify-content:space-between}
+/* PDP */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px}
+.gal .main{height:300px;border-radius:14px;background:#f3f2ee;display:flex;align-items:center;justify-content:center}
+.thumbs{display:flex;gap:8px;margin-top:8px}.thumbs i{width:60px;height:60px;border-radius:8px;background:#f3f2ee;display:block}
+.crumb{font-size:12px;color:var(--mute)}
+.pdp h3{font-size:24px;line-height:1.2;margin:6px 0}
+.state{border-radius:12px;padding:14px;margin:14px 0;border:1px solid}
+.state.pre{background:#eef3fd;border-color:#c9d8f7}
+.state h5{font-size:14px;display:flex;justify-content:space-between}
+.state p{font-size:13px;color:#444a57;margin-top:4px}
+.limit{font-size:12px;background:#fff3d6;color:#7a5507;padding:8px 10px;border-radius:8px;margin-top:8px}
+.statebar{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.price{font-size:26px;font-weight:700}
+.vipline{font-size:13px;margin-top:8px;color:var(--navy)}.vipline b{color:#a8740a}
+.full{width:100%;text-align:center;margin-top:10px;padding:14px}
+.specs{margin-top:14px;font-size:13px}
+.specs div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.specs span{color:var(--mute)}
+/* plan */
+.steps{counter-reset:s}
+.step{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step h3{font-size:16px}.step p,.step li{font-size:14px;color:#444a57}
+.step ul{padding-left:18px;margin-top:4px}
+.amt{font-weight:700;font-size:18px;color:var(--navy);white-space:nowrap}
+.safe{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:20px;margin-top:20px}
+@media(max-width:820px){.hero,.pdp,.vip{grid-template-columns:1fr}.prods,.cal{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,1fr)}.search{display:none}.tiers{grid-template-columns:repeat(3,1fr)}.step{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>Paladin Cards <span>Store Refresh Plan</span></h1>
+<p>A quick look at paladincards20.com plus a concept for a cleaner, more premium storefront. Prepared by Patricia.</p>
+<div class="tabs">
+<button class="tab on" data-t="found">What I found</button>
+<button class="tab" data-t="home">Homepage concept</button>
+<button class="tab" data-t="pdp">Product page concept</button>
+<button class="tab" data-t="plan">Plan, price &amp; safety</button>
+</div></div></div>
+
+<!-- FOUND -->
+<section class="pane on" id="found"><div class="wrap">
+<h2>What I found on your live store</h2>
+<p class="lead">I reviewed your homepage, menu, collections, a preorder product page and your FAQ from the outside. Here's what's holding the store back. The good news: none of this needs a rebuild from zero.</p>
+<div class="grid g2">
+<div class="card"><h3><span class="tag t-red">High</span> Several menu links open the wrong or an empty collection</h3>
+<p>Some menu items look shifted by one collection, and others are empty while you have live preorders:</p>
+<table><tr><th>Menu item</th><th>Opens</th><th>Products</th></tr>
+<tr><td>Pokémon Preorders</td><td><code>custom-copy</code></td><td class="bad">0</td></tr>
+<tr><td>New Releases</td><td><code>new-releases</code></td><td class="bad">0</td></tr>
+<tr><td>Accessories</td><td><code>sealed-cases-copy</code></td><td class="bad">0</td></tr>
+<tr><td>Weiss Schwarz</td><td><code>union-arena-copy</code></td><td class="bad">0</td></tr>
+<tr><td>Ultra Pro</td><td><code>bcw-copy</code></td><td>BCW items</td></tr>
+<tr><td>Custom</td><td><code>ultra-pro-copy</code></td><td>Ultra Pro items</td></tr></table>
+<p style="margin-top:8px">Meanwhile, your Flowing Fists preorders are live but don't show under "Pokémon Preorders".</p></div>
+<div class="card"><h3><span class="tag t-red">High</span> The homepage doesn't sell products</h3>
+<ul><li>Only 3 text and image blocks, with no product rows at all</li>
+<li>No new releases, preorders, restocks or best sellers on the page</li>
+<li>No visible VIP program section, just the floating "Paladin Points" button</li>
+<li>The page has an empty H1 heading</li></ul></div>
+<div class="card"><h3><span class="tag t-gold">Medium</span> Preorder pages can confuse buyers</h3>
+<ul><li>A preorder product shows "Out of stock" and a "Sold out" button at the top</li>
+<li>The release date and ship date are lower down, inside the description</li>
+<li>No clear "Preorder", "Releases Feb 6" or purchase-limit badge near the price</li></ul></div>
+<div class="card"><h3><span class="tag t-gold">Medium</span> Theme and structure are dated</h3>
+<ul><li>Your live theme is "Copy of paladincards/main", built on Dawn 13.0.1. Dawn has had newer releases since then.</li>
+<li>Around 28 collections, many named "-copy", and many with 0 products</li>
+<li>Products have no tags, which limits filters like set, product type, language and in-stock</li>
+<li>Most products have 1 image</li></ul></div>
+<div class="card"><h3><span class="tag t-gold">Medium</span> SEO basics need a refresh</h3>
+<ul><li>Homepage meta description: "Pokemon, Darkness Ablaze, Rebel Clash, Champions path" (sets from 2020)</li>
+<li>Homepage title is just "Pokemon Cards – Paladin Cards"</li>
+<li>3 of 4 homepage images have no alt text</li></ul></div>
+<div class="card"><h3><span class="tag t-red">Quick fix</span> FAQ page shows raw code</h3>
+<p>The FAQ heading reads "Paladin Cards – FAQ (Rewritten HTML Version)" and shows <code>```html</code> code fences and markdown "#" marks on the live page. Customers can see this, so I'd fix it on day one at no extra cost.</p></div>
+</div>
+<p class="note">Checked from the public storefront on Dec 12, 2026. Some of this may be on purpose (for example a preorder allocation that has sold out), so I'll confirm everything with you before changing anything.</p>
+</div></section>
+
+<!-- HOME -->
+<section class="pane" id="home"><div class="wrap">
+<h2>Homepage concept</h2>
+<p class="lead">Built around what your buyers come for: what's new, what's coming, what's back in stock, and their VIP perks. Hover "Shop" to see the mega menu. Product images are placeholders.</p>
+<div class="device">
+<div class="ann"><span>Free shipping on orders over <b>$300</b></span><span>Flowing Fists preorders <b>open now</b></span><span>Earn Paladin Points on every order</span></div>
+<div class="hdr"><div class="logo">Paladin<span>Cards</span></div><div class="search">Search sets, booster boxes, ETBs...</div><div class="icons"><span class="pts">VIP · 1,240 pts</span><span>Account</span><span>Cart (2)</span></div></div>
+<div class="menu"><span>Shop ▾</span><span class="hot">Preorders</span><span>New Releases</span><span>Restocks</span><span>Release Calendar</span><span>Other TCGs</span><span>Supplies</span><span>Paladin VIP</span>
+<div class="mega"><div><h4>Pokémon</h4><a href="#">Booster Boxes</a><a href="#">Elite Trainer Boxes</a><a href="#">Booster Bundles</a><a href="#">Collection Boxes</a><a href="#">Sleeved Packs &amp; Blisters</a><a href="#">Sealed Cases</a></div>
+<div><h4>Other TCGs</h4><a href="#">One Piece</a><a href="#">Riftbound</a><a href="#">Gundam TCG</a><a href="#">Yu-Gi-Oh!</a><a href="#">Weiss Schwarz</a><a href="#">Union Arena</a></div>
+<div><h4>Supplies</h4><a href="#">Vault X</a><a href="#">Ultra Pro</a><a href="#">BCW</a><a href="#">Custom</a></div>
+<div class="feat"><b>Next release</b><p style="font-size:13px;margin:6px 0 10px">Mega Evolution: Flowing Fists<br>Releases Feb 6, 2027</p><span class="btn" style="padding:8px 14px;font-size:12px">Preorder now</span></div></div></div>
+<div class="hero"><div class="txt"><div class="kicker">Preorders open</div><h3>Mega Evolution:<br>Flowing Fists</h3><p>Lock in your boxes before release. VIP members get early access and member pricing on select items.</p>
+<div class="cd" id="cd"><div><b>--</b><small>DAYS</small></div><div><b>--</b><small>HRS</small></div><div><b>--</b><small>MIN</small></div></div>
+<span class="btn">Shop preorders</span><span class="btn ghost">Release calendar</span></div>
+<div class="boxart"><div class="box">ELITE TRAINER BOX<small>Product image placeholder</small></div></div></div>
+<div class="trust"><div><b>Street-date compliant</b>We follow publisher release rules</div><div><b>Factory sealed</b>Straight from distributors</div><div><b>Paladin VIP</b>5 tiers of perks</div><div><b>Community</b>Join us on Discord</div></div>
+<div class="sec"><div class="sec-h"><h4>Shop the drops</h4><a href="#">View all</a></div>
+<div class="pills" id="pills"><span class="pill on" data-f="all">All</span><span class="pill" data-f="pre">Preorders</span><span class="pill" data-f="new">New releases</span><span class="pill" data-f="re">Restocked</span></div>
+<div class="prods" id="prods"></div></div>
+<div class="sec" style="padding-top:0"><div class="sec-h"><h4>Release calendar</h4><a href="#">Full schedule</a></div>
+<div class="cal"><div><b>JAN 2027</b>Upcoming set placeholder</div><div><b>FEB 6, 2027</b>Flowing Fists, full wave</div><div><b>MAR 2027</b>Upcoming set placeholder</div><div><b>APR 2027</b>Upcoming set placeholder</div></div></div>
+<div class="sec" style="padding-top:0"><div class="vip"><div><div class="kicker">Paladin Perks</div><h4>The more you collect, the more you unlock</h4><p>Shipping perks, discounts, early access and exclusive items. Qualifying spend counts once your order ships.</p><span class="btn" style="margin-top:14px">See my tier</span></div>
+<div class="tiers"><div><b>Poké Ball</b>$200+</div><div><b>Premier Ball</b>$1,000+</div><div><b>Great Ball</b>$2,500+</div><div><b>Ultra Ball</b>$5,000+</div><div><b>Master Ball</b>$7,500+</div></div></div></div>
+<div class="foot"><span>© Paladin Cards</span><span>FAQ · Shipping · Preorder policy · Contact · Discord</span></div>
+</div>
+</div></section>
+
+<!-- PDP -->
+<section class="pane" id="pdp"><div class="wrap">
+<h2>Product page concept</h2>
+<p class="lead">Every product shows its real status right next to the price, with the purchase limit and VIP perk in plain sight. Tap a status below to preview it.</p>
+<div class="statebar" id="sb"><span class="pill on" data-s="pre">Preorder open</span><span class="pill" data-s="soldpre">Preorder sold out</span><span class="pill" data-s="in">In stock</span><span class="pill" data-s="out">Out of stock</span></div>
+<div class="device"><div class="pdp">
+<div class="gal"><div class="main"><div class="box" style="transform:none">ELITE TRAINER BOX<small>Image placeholder</small></div></div><div class="thumbs"><i></i><i></i><i></i><i></i></div></div>
+<div><div class="crumb">Pokémon › Elite Trainer Boxes</div>
+<h3>Mega Evolution: Flowing Fists Elite Trainer Box</h3>
+<div class="price">$54.99</div>
+<div class="vipline">VIP members earn <b>double points</b> on preorders</div>
+<div id="stateBox"></div>
+<div class="specs"><div><span>Release date</span>Feb 6, 2027</div><div><span>Product type</span>Elite Trainer Box</div><div><span>Language</span>English</div><div><span>Condition</span>Factory sealed</div></div>
+</div></div></div>
+<p class="note">Status badges and limits read from your existing preorder and purchase-limit apps. I'll match whatever rules you already have set.</p>
+</div></section>
+
+<!-- PLAN -->
+<section class="pane" id="plan"><div class="wrap">
+<h2>Plan, price &amp; safety</h2>
+<p class="lead">Fixed price: <b>$3,900</b> in 3 milestones. All work happens on an unpublished copy of your theme, so your live store keeps selling until you approve the launch.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><h3>Audit, fixes and design direction</h3><ul><li>App and feature checklist (loyalty, purchase limits, preorders, discounts)</li><li>Fix the menu links, clean up "-copy" collections and the FAQ page</li><li>Theme recommendation and homepage and product page designs for your approval</li></ul></div><div class="amt">$1,300</div></div>
+<div class="step"><div class="n">2</div><div><h3>Build on a duplicate theme</h3><ul><li>New homepage, mega menu, collection pages with filters, product page status badges</li><li>Preorder, New Release and Restock collections that update on their own using tags</li><li>VIP section and release calendar</li></ul></div><div class="amt">$1,300</div></div>
+<div class="step"><div class="n">3</div><div><h3>Test, speed and launch</h3><ul><li>Test every app and checkout path on mobile and desktop</li><li>Speed cleanup, SEO titles, meta and alt text</li><li>Launch when you approve, plus a short video walkthrough</li></ul></div><div class="amt">$1,300</div></div>
+</div>
+<div class="grid g2" style="margin-top:8px">
+<div class="card"><h3>Refresh or new theme?</h3><p>My recommendation: move to a premium theme built for big catalogs (mega menus, badges, filters and quick add are built in), set up as a duplicate so nothing on your live store changes. If you'd rather stay on Dawn, I can update it to the latest version and rebuild the sections instead. I'll show you both options in milestone 1 before we choose.</p></div>
+<div class="card"><h3>Ongoing support</h3><p>After launch I'm available for monthly updates: new set launches, banners, collections, app changes and fixes. We can agree on a simple monthly plan once the refresh is live.</p></div>
+</div>
+<div class="safe"><h3 style="font-size:16px;margin-bottom:6px">How your apps stay safe</h3>
+<ul style="padding-left:18px;font-size:14px;color:#444a57">
+<li>Before I touch anything, I list every app, its theme blocks and its settings</li>
+<li>All design work is done on a duplicate theme. Your live theme isn't edited.</li>
+<li>Loyalty, purchase limits, preorders and discounts are tested with test orders before launch</li>
+<li>Your current theme stays saved, so we can switch back with one click if needed</li></ul></div>
+</div></section>
+
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+const P=[
+{n:'Flowing Fists Booster Box',s:'Releases Feb 6, 2027',p:'161.97',t:'pre',c:'#f29a32,#d94a3d'},
+{n:'Flowing Fists Elite Trainer Box',s:'Limit 2 per customer',p:'54.99',t:'pre',c:'#ffd36e,#f29a32'},
+{n:'Flowing Fists Booster Bundle',s:'Releases Feb 6, 2027',p:'29.99',t:'pre',c:'#7fb0ff,#3d6fd9'},
+{n:'Weiss Schwarz Forbidden Door Booster Box',s:'In stock',p:'39.99',t:'new',c:'#b98cff,#6b3fc4'},
+{n:'Sealed product placeholder',s:'Back in stock',p:'49.99',t:'re',c:'#7fe0a8,#2f9d62'},
+{n:'Accessory placeholder',s:'Back in stock',p:'24.99',t:'re',c:'#c9cfe2,#6b7590'},
+{n:'Sealed product placeholder',s:'Just released',p:'64.99',t:'new',c:'#ffb3a8,#d94a3d'},
+{n:'Build & Battle Box',s:'Releases Feb 6, 2027',p:'29.99',t:'pre',c:'#ffe08a,#e0a21a'}];
+const L={pre:['b-pre','Preorder','Preorder'],new:['b-new','New','Add to cart'],re:['b-re','Restocked','Add to cart']};
+function draw(f){document.getElementById('prods').innerHTML=P.filter(x=>f==='all'||x.t===f).map(x=>`<div class="p"><div class="im" style="background:linear-gradient(135deg,#f6f4ee,#ebe7dc)"><span class="badge ${L[x.t][0]}">${L[x.t][1]}</span><i style="background:linear-gradient(150deg,${x.c})"></i></div><div class="in"><div>${x.n}</div><small>${x.s}</small><div class="row"><b>$${x.p}</b><span>${L[x.t][2]}</span></div></div></div>`).join('')}
+draw('all');
+document.querySelectorAll('#pills .pill').forEach(p=>p.onclick=()=>{document.querySelectorAll('#pills .pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');draw(p.dataset.f)});
+const S={pre:`<div class="state pre"><h5><span>Preorder open</span><span style="color:var(--blue)">Ships on or after Feb 6, 2027</span></h5><p>You'll be charged now and your order ships on release day. Street-date rules apply.</p><div class="limit">Limit 2 per customer</div></div><span class="btn full">Preorder now · $54.99</span>`,
+soldpre:`<div class="state" style="background:#fdf1ef;border-color:#f3c9c3"><h5><span>Preorder allocation sold out</span><span style="color:var(--red)">Release Feb 6, 2027</span></h5><p>We've filled our allocation. Get an email if more stock comes in.</p></div><span class="btn full" style="background:var(--navy);color:#fff">Notify me</span>`,
+in:`<div class="state" style="background:#eef8f2;border-color:#bfe5cd"><h5><span>In stock, ready to ship</span><span style="color:var(--green)">Ships in 1-2 business days</span></h5><div class="limit">Limit 3 per customer</div></div><span class="btn full">Add to cart · $54.99</span>`,
+out:`<div class="state" style="background:#f4f4f6;border-color:#dcdde3"><h5><span>Out of stock</span><span style="color:var(--mute)">Restock not confirmed</span></h5><p>Join the restock list and we'll email you first. VIP members get early access.</p></div><span class="btn full" style="background:var(--navy);color:#fff">Notify me on restock</span>`};
+function st(k){document.getElementById('stateBox').innerHTML=S[k]}
+st('pre');
+document.querySelectorAll('#sb .pill').forEach(p=>p.onclick=()=>{document.querySelectorAll('#sb .pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');st(p.dataset.s)});
+function cd(){const t=new Date('2027-02-06T00:00:00-05:00')-new Date();const d=Math.max(0,Math.floor(t/864e5)),h=Math.max(0,Math.floor(t/36e5)%24),m=Math.max(0,Math.floor(t/6e4)%60);document.getElementById('cd').innerHTML=`<div><b>${d}</b><small>DAYS</small></div><div><b>${h}</b><small>HRS</small></div><div><b>${m}</b><small>MIN</small></div>`}
+cd();setInterval(cd,30000);
+</script>
+</body>
+</html>
