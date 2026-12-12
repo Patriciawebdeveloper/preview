@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Care Co.: Store Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--cream:#f4efe6;--paper:#fffdf8;--acc:#e8492b;--mute:#6f6a62;--line:#e2dccf;--sage:#8aa58a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+.top{background:var(--ink);color:#fff;padding:22px 24px 0}
+.wrap{max-width:1100px;margin:0 auto}
+.top h1{font-family:'Archivo Black';font-size:24px;letter-spacing:.01em}
+.top h1 span{color:var(--acc)}
+.top p{color:#bdb7ad;font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tab{background:none;border:0;color:#bdb7ad;font:inherit;font-weight:600;font-size:14px;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--cream);color:var(--ink)}
+.pane{display:none;padding:30px 24px 60px}.pane.on{display:block}
+h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mute);margin-bottom:22px;max-width:740px}
+.device{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.ann{background:var(--acc);color:#fff;text-align:center;font-size:12px;font-weight:600;padding:7px;letter-spacing:.04em}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Archivo Black';font-size:20px}
+.nav{display:flex;gap:22px;font-size:13px;font-weight:600}
+.cart{font-size:13px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:360px}
+.hero .t{padding:46px 34px;display:flex;flex-direction:column;justify-content:center}
+.k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.hero h3{font-family:'Archivo Black';font-size:44px;line-height:1;margin:10px 0 14px}
+.hero p{color:var(--mute);max-width:380px}
+.btns{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.a{background:var(--acc)}
+.hero .v{background:#1d1d1d;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.tin{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3a3a,#111 70%);border:10px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 30px 50px rgba(0,0,0,.5)}
+.tin b{font-family:'Archivo Black';font-size:20px}.tin small{font-size:10px;letter-spacing:.2em;color:var(--acc);margin-top:4px}
+.ph{position:absolute;bottom:10px;right:12px;font-size:10px;color:#777}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar div{padding:14px;text-align:center;font-size:12px;font-weight:600;border-right:1px solid var(--line)}
+.sec{padding:30px 26px}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.sh h4{font-family:'Archivo Black';font-size:22px}.sh a{font-size:13px;font-weight:600;color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pc .im{height:170px;display:flex;align-items:center;justify-content:center;background:#efe9de}
+.pc .im .s{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3a3a,#111 70%);border:6px solid #2a2a2a}
+.pc .im .tee{width:100px;height:96px;background:var(--c,#141414);clip-path:polygon(25% 0,40% 6%,60% 6%,75% 0,100% 18%,88% 36%,80% 30%,80% 100%,20% 100%,20% 30%,12% 36%,0 18%)}
+.pc .in{padding:12px 14px}
+.pc .in b{display:block;font-size:14px}.pc .in small{color:var(--mute);font-size:12px}
+.pc .in .r{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700}
+.pc .in .r span{font-size:11px;background:var(--ink);color:#fff;padding:5px 10px;border-radius:999px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:var(--ink);color:#fff;padding:34px 26px}
+.story h4{font-family:'Archivo Black';font-size:28px;line-height:1.05}
+.story p{color:#c9c3b8;font-size:14px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.steps3 div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;font-size:13px}
+.steps3 b{display:block;font-size:22px;font-family:'Archivo Black';color:var(--acc)}
+.mail{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mail h4{font-family:'Archivo Black';font-size:20px}
+.mail .f{display:flex;gap:8px}.mail .f span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:13px;color:var(--mute);min-width:220px}
+.foot{background:var(--ink);color:#9d978c;font-size:12px;padding:16px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px}
+.gm{height:340px;border-radius:16px;background:#1d1d1d;display:flex;align-items:center;justify-content:center}
+.th{display:flex;gap:8px;margin-top:8px}.th i{width:62px;height:62px;border-radius:10px;background:#efe9de;display:block}
+.pdp h3{font-family:'Archivo Black';font-size:30px;line-height:1.05;margin:6px 0}
+.price{font-size:22px;font-weight:700;margin:8px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#efe9de}
+.qty{display:flex;gap:10px;margin-top:14px}
+.qty span{border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:700}
+.acc{margin-top:18px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line);padding:12px 0}
+.acc summary{font-weight:700;cursor:pointer;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:'+'}.acc details[open] summary::after{content:'–'}
+.acc p,.acc li{font-size:13px;color:#4c4841;margin-top:8px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ing div{background:#f6f2ea;border-radius:8px;padding:8px 10px;font-size:12px}
+.ing b{display:block;font-size:13px}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.howto div{background:#f6f2ea;border-radius:8px;padding:10px;font-size:12px}
+.howto b{color:var(--acc)}
+.sizes{display:flex;gap:6px;margin-top:8px}.sizes span{border:1px solid var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.sizes span.on{background:var(--ink);color:#fff}
+.sw{display:flex;gap:8px;margin-top:8px}.sw i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+/* plan */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card li{font-size:14px;color:#4c4841;margin:3px 0 0 18px}
+.card p{font-size:14px;color:#4c4841}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.tl div{background:var(--ink);color:#fff;border-radius:14px;padding:18px}
+.tl b{color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tl h4{font-size:16px;margin:4px 0}.tl p{font-size:13px;color:#c9c3b8}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:800px){.hero,.pdp,.story{grid-template-columns:1fr}.nav{display:none}.bar,.tl,.steps3,.howto{grid-template-columns:1fr 1fr}.hero h3{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>Don't Care Co. <span>Store Concept</span></h1>
+<p>A launch-ready Shopify store for your aftercare balm and tees. Colors and photos are placeholders until your brand files are in. Prepared by Patricia.</p>
+<div class="tabs"><button class="tab on" data-t="home">Homepage</button><button class="tab" data-t="pdp">Balm product page</button><button class="tab" data-t="tee">Tee product page</button><button class="tab" data-t="plan">Setup plan</button></div>
+</div></div>
+
+<section class="pane on" id="home"><div class="wrap">
+<h2>Homepage</h2>
+<p class="lead">Short, bold and fast on phones. Balm first, tees second, brand story and email signup to build your list from day one.</p>
+<div class="device">
+<div class="ann">FREE U.S. SHIPPING OVER $50 · JOIN THE LIST FOR 10% OFF</div>
+<div class="hdr"><div class="logo">DON'T CARE CO.</div><div class="nav"><span>Aftercare</span><span>Apparel</span><span>Our Story</span><span>FAQ</span><span>Contact</span></div><div class="cart">Cart (0)</div></div>
+<div class="hero"><div class="t"><div class="k">Premium tattoo aftercare</div><h3>Heal it right.<br>Wear it loud.</h3><p>A clean, small-batch balm made for fresh ink, plus tees for people who don't care what anyone thinks.</p><div class="btns"><span class="btn a">Shop the balm</span><span class="btn o">Shop apparel</span></div></div>
+<div class="v"><div class="tin"><b>DON'T CARE</b><small>AFTERCARE BALM · 2 OZ</small></div><span class="ph">Product photo placeholder</span></div></div>
+<div class="bar"><div>Made in small batches</div><div>Ingredients listed in full</div><div>U.S. shipping only</div><div>Secure checkout</div></div>
+<div class="sec"><div class="sh"><h4>Aftercare</h4><a href="#">Shop all</a></div>
+<div class="g"><div class="pc"><div class="im"><div class="s"></div></div><div class="in"><b>Aftercare Balm</b><small>2 oz tin</small><div class="r">$00.00<span>Add to cart</span></div></div></div>
+<div class="pc"><div class="im"><div class="s" style="border-color:#c9b28a"></div></div><div class="in"><b>Balm No. 2</b><small>2 oz tin</small><div class="r">$00.00<span>Add to cart</span></div></div></div></div></div>
+<div class="sec" style="padding-top:0"><div class="sh"><h4>Apparel</h4><a href="#">Shop all</a></div>
+<div class="g"><div class="pc"><div class="im"><div class="tee"></div></div><div class="in"><b>Tee Design 1</b><small>S to 3XL · 3 colors</small><div class="r">$00.00<span>Choose size</span></div></div></div>
+<div class="pc"><div class="im"><div class="tee" style="--c:#e8492b"></div></div><div class="in"><b>Tee Design 2</b><small>S to 3XL · 3 colors</small><div class="r">$00.00<span>Choose size</span></div></div></div>
+<div class="pc"><div class="im"><div class="tee" style="--c:#8aa58a"></div></div><div class="in"><b>Tee Design 3</b><small>S to 3XL · 3 colors</small><div class="r">$00.00<span>Choose size</span></div></div></div></div></div>
+<div class="story"><div><div class="k">Our story</div><h4>Your brand story goes here, in your own words.</h4></div><div><p>This block pulls from your About page copy, with a photo and a link to the full story.</p><div class="steps3" style="margin-top:14px;color:var(--ink)"><div><b>1</b>Clean</div><div><b>2</b>Thin layer</div><div><b>3</b>Repeat</div></div></div></div>
+<div class="mail"><h4>Get 10% off your first order</h4><div class="f"><span>Email address</span><span class="btn a" style="min-width:0">Join</span></div></div>
+<div class="foot"><span>© Don't Care Co.</span><span>Shipping &amp; Returns · Privacy · Terms · FAQ · Contact</span></div>
+</div></div></section>
+
+<section class="pane" id="pdp"><div class="wrap">
+<h2>Balm product page</h2>
+<p class="lead">Ingredients, how to use and shipping info are easy to find, so buyers trust what they're putting on fresh ink.</p>
+<div class="device"><div class="pdp">
+<div><div class="gm"><div class="tin"><b>DON'T CARE</b><small>AFTERCARE BALM · 2 OZ</small></div></div><div class="th"><i></i><i></i><i></i><i></i></div></div>
+<div><div class="k">Aftercare</div><h3>Aftercare Balm</h3><div class="price">$00.00 <small style="font-size:13px;color:var(--mute);font-weight:500">· 2 oz tin</small></div>
+<div class="chips"><span class="chip">Small batch</span><span class="chip">Full ingredient list</span><span class="chip">Your claims here</span></div>
+<p style="font-size:14px;color:#4c4841">Short product description from your copy goes here.</p>
+<div class="qty"><span>− 1 +</span><span class="btn a" style="flex:1;text-align:center">Add to cart</span></div>
+<div class="acc">
+<details open><summary>Ingredients</summary><div class="ing"><div><b>Ingredient 1</b>What it does</div><div><b>Ingredient 2</b>What it does</div><div><b>Ingredient 3</b>What it does</div><div><b>Ingredient 4</b>What it does</div></div><p>Full INCI list shown exactly as on your label.</p></details>
+<details><summary>How to use</summary><div class="howto"><div><b>01</b> Wash hands and clean the tattoo</div><div><b>02</b> Apply a thin layer</div><div><b>03</b> Repeat as directed</div></div></details>
+<details><summary>Shipping &amp; returns</summary><p>U.S. shipping only. Rates and return policy pulled from your policy pages.</p></details>
+<details><summary>FAQ</summary><p>Common questions about the balm, answered from your copy.</p></details>
+</div></div></div></div>
+</div></section>
+
+<section class="pane" id="tee"><div class="wrap">
+<h2>Tee product page</h2>
+<p class="lead">Size and color variants that sync with your print-on-demand provider, plus a size chart so returns stay low.</p>
+<div class="device"><div class="pdp">
+<div><div class="gm" style="background:#efe9de"><div class="tee" id="bigtee" style="width:200px;height:190px;background:#141414;clip-path:polygon(25% 0,40% 6%,60% 6%,75% 0,100% 18%,88% 36%,80% 30%,80% 100%,20% 100%,20% 30%,12% 36%,0 18%)"></div></div><div class="th"><i></i><i></i><i></i></div></div>
+<div><div class="k">Apparel</div><h3>Tee Design 1</h3><div class="price">$00.00</div>
+<p style="font-size:13px;font-weight:700;margin-top:10px">Color</p>
+<div class="sw"><i style="background:#141414" data-c="#141414"></i><i style="background:#e8492b" data-c="#e8492b"></i><i style="background:#8aa58a" data-c="#8aa58a"></i></div>
+<p style="font-size:13px;font-weight:700;margin-top:12px">Size <span style="font-weight:500;color:var(--acc);text-decoration:underline;cursor:pointer">Size chart</span></p>
+<div class="sizes"><span>S</span><span class="on">M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span></div>
+<div class="qty"><span>− 1 +</span><span class="btn" style="flex:1;text-align:center">Add to cart</span></div>
+<div class="acc"><details open><summary>Details</summary><p>Fabric, fit and care info from your print-on-demand provider.</p></details><details><summary>Shipping</summary><p>Printed to order, ships in X business days. U.S. only.</p></details></div>
+</div></div></div>
+</div></section>
+
+<section class="pane" id="plan"><div class="wrap">
+<h2>Setup plan</h2>
+<p class="lead">A store you can run yourself, set up on a Shopify Theme Store theme. No custom code, nothing to maintain.</p>
+<div class="tl"><div><b>Week 1</b><h4>Theme and pages</h4><p>Theme setup with your logo and colors, homepage, About, Contact, FAQ and policy pages.</p></div>
+<div><b>Week 2</b><h4>Products and integrations</h4><p>2 balms and 3 tees with variants, print-on-demand, domains, payments, shipping and tax.</p></div>
+<div><b>Week 3</b><h4>Test and hand over</h4><p>Email signup, order email, SEO basics, speed check, test order and video walkthrough.</p></div></div>
+<div class="cards">
+<div class="card"><h3>Theme recommendation</h3><p>Start with a free Shopify theme like Dawn. With 5 products you don't need a paid theme. It's fast, mobile-first and easy for you to edit. If you'd like a more editorial look, a paid theme around $300 to $400 is the next step, and I'll show you options before you buy.</p></div>
+<div class="card"><h3>Domains</h3><ul><li>dontcareco.com as the main store domain</li><li>Your 2 product domains redirected to the matching product or collection page</li><li>SSL checked on all three</li></ul></div>
+<div class="card"><h3>Checkout and compliance</h3><ul><li>Shopify Payments and Shop Pay</li><li>U.S. shipping rates and sales tax setup</li><li>Privacy, terms, shipping and returns from Shopify templates</li></ul></div>
+<div class="card"><h3>Nice to haves I can include</h3><ul><li>SEO titles, descriptions and image alt text</li><li>Facebook, Instagram and TikTok Shop connections</li><li>Ingredient-first product page layout</li></ul></div>
+</div>
+<p class="note">Prices shown as $00.00 and all images are placeholders until your brand files arrive.</p>
+</div></section>
+
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+document.querySelectorAll('.sizes span').forEach(s=>s.onclick=()=>{document.querySelectorAll('.sizes span').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+document.querySelectorAll('.sw i').forEach(i=>i.onclick=()=>{document.getElementById('bigtee').style.background=i.dataset.c});
+</script>
+</body>
+</html>
