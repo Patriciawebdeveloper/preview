@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTC Fashion Shopify: Concept & Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f6f4f0;--mute:#6d6a64;--line:#e2ded6;--acc:#c8553d;--sage:#8a9a85}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#ece9e3;color:var(--ink);line-height:1.5}
+.bar{background:var(--ink);color:#fff;padding:18px 28px 0}
+.wrap{max-width:1200px;margin:0 auto}
+.bar h1{font-family:'Instrument Serif';font-weight:400;font-size:28px}
+.bar p{color:#a5a29b;font-size:13px}
+.tabs{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
+.tab{background:none;border:0;color:#a5a29b;font:inherit;font-size:13px;font-weight:600;padding:11px 16px;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+.tab.on{background:#ece9e3;color:var(--ink)}
+.pane{display:none;padding:26px 28px 60px}.pane.on{display:block}
+.note{font-size:12px;color:var(--mute);margin-bottom:14px}
+.frame{background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.08);overflow:hidden}
+.ann{background:var(--ink);color:#fff;text-align:center;font-size:12px;padding:8px;letter-spacing:.06em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Instrument Serif';font-size:28px}
+.links{display:flex;gap:26px;font-size:13px;font-weight:500}
+.icons{font-size:13px;font-weight:600;display:flex;gap:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:540px}
+.hero .t{padding:60px 48px;display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+.k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.d1{font-family:'Instrument Serif';font-size:68px;line-height:1;margin:14px 0}
+.d1 i{color:var(--acc)}
+.d2{font-family:'Instrument Serif';font-size:40px;line-height:1.05}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:15px 26px;border-radius:2px}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ph{background:linear-gradient(160deg,#ddd6cb,#b9ae9d);position:relative}
+.ph::after{content:attr(data-l);position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6e6455}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:16px;text-align:center;font-size:12px;font-weight:600;border-right:1px solid var(--line)}
+.sec{padding:64px 40px}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.p .ph{aspect-ratio:3/4}
+.p .tag{position:absolute;top:10px;left:10px;background:#fff;font-size:10px;font-weight:700;padding:4px 8px;letter-spacing:.06em;z-index:1}
+.p .rel{position:relative}
+.p b{display:block;font-size:14px;margin-top:10px;font-weight:600}
+.p span{font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:5px;margin-top:6px}.sw i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid #ccc}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split .ph{height:420px;display:flex;align-items:flex-end;padding:28px}
+.split .ph b{position:relative;z-index:1;font-family:'Instrument Serif';font-size:36px;font-weight:400;color:#fff}
+.reviews{background:var(--paper)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv div{background:#fff;padding:24px;font-size:14px}
+.stars{color:var(--acc);letter-spacing:2px;margin-bottom:8px}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:36px 40px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal .ph{aspect-ratio:3/4}
+.price{font-size:20px;font-weight:600;margin:10px 0}
+.sizes{display:flex;gap:6px;margin:10px 0}.sizes span{border:1px solid var(--line);padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer}.sizes span.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.fit{background:var(--paper);padding:12px 14px;font-size:13px;margin:12px 0}
+.ups{border:1px solid var(--line);padding:14px;display:flex;gap:12px;align-items:center;margin-top:14px;font-size:13px}
+.ups .ph{width:56px;height:70px}
+.acc div{border-top:1px solid var(--line);padding:14px 0;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+/* process */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);padding:24px}
+.card h3{font-family:'Instrument Serif';font-weight:400;font-size:26px;margin-bottom:8px}
+.card li{font-size:14px;color:#47443f;margin:4px 0 0 18px}
+.num{font-family:'Instrument Serif';font-size:44px;color:var(--acc);line-height:1}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.kpi div{background:var(--ink);color:#fff;padding:22px}
+.kpi b{display:block;font-family:'Instrument Serif';font-size:26px;font-weight:400}
+.kpi span{font-size:12px;color:#a5a29b}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<h1>DTC Fashion on Shopify: Concept & Process</h1>
+<p>How I'd turn your brand concepts into high-converting Shopify stores. Sample brand, placeholder imagery. Prepared by Patricia.</p>
+<div class="tabs"><button class="tab on" data-t="home">Homepage</button><button class="tab" data-t="pdp">Product page</button><button class="tab" data-t="how">How I work with you</button></div>
+</div></div>
+
+<section class="pane on" id="home"><div class="wrap">
+<p class="note">Homepage for a sample fashion brand: editorial hero, best sellers, category split, social proof.</p>
+<div class="frame">
+<div class="ann">FREE SHIPPING OVER $100 · EASY 30-DAY RETURNS</div>
+<div class="nav"><div class="links"><span>New In</span><span>Women</span><span>Men</span><span>Sale</span></div><div class="logo">Maison Sample</div><div class="icons"><span>Search</span><span>Account</span><span>Bag (0)</span></div></div>
+<div class="hero"><div class="t"><div class="k">Winter Collection</div><h2 class="d1">Made to be <i>lived in.</i></h2><p style="color:var(--mute);max-width:380px">Elevated essentials in natural fabrics, designed to last season after season.</p><div style="margin-top:26px;display:flex;gap:10px"><span class="btn">Shop women</span><span class="btn o">Shop men</span></div></div><div class="ph" data-l="Campaign image"></div></div>
+<div class="trust"><div>Free shipping over $100</div><div>30-day returns</div><div>Sustainably made</div><div>4.8 ★ customer rating</div></div>
+<div class="sec"><div class="sh"><h3 class="d2">Best sellers</h3><span style="font-size:13px;font-weight:600;text-decoration:underline">Shop all</span></div>
+<div class="grid4">
+<div class="p"><div class="rel"><span class="tag">NEW</span><div class="ph" data-l="3:4"></div></div><b>The Relaxed Knit</b><span>$000</span><div class="sw"><i style="background:#e9e2d6"></i><i style="background:#3a3a3a"></i><i style="background:#8a9a85"></i></div></div>
+<div class="p"><div class="rel"><div class="ph" data-l="3:4"></div></div><b>Wide Leg Trouser</b><span>$000</span><div class="sw"><i style="background:#1d1d1d"></i><i style="background:#b9a68a"></i></div></div>
+<div class="p"><div class="rel"><span class="tag">BEST SELLER</span><div class="ph" data-l="3:4"></div></div><b>Wool Overcoat</b><span>$000</span><div class="sw"><i style="background:#6b5a48"></i><i style="background:#2b2b2b"></i></div></div>
+<div class="p"><div class="rel"><div class="ph" data-l="3:4"></div></div><b>Everyday Tee</b><span>$000</span><div class="sw"><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#c8553d"></i></div></div>
+</div></div>
+<div class="sec" style="padding-top:0"><div class="split"><div class="ph" data-l=""><b>Women</b></div><div class="ph" data-l="" style="background:linear-gradient(160deg,#c9c6bd,#8a8578)"><b>Men</b></div></div></div>
+<div class="sec reviews"><h3 class="d2" style="margin-bottom:22px">What customers say</h3><div class="rv"><div><div class="stars">★★★★★</div>Review text placeholder from a real customer.<p style="margin-top:10px;color:var(--mute);font-size:12px">Name · Verified buyer</p></div><div><div class="stars">★★★★★</div>Review text placeholder from a real customer.<p style="margin-top:10px;color:var(--mute);font-size:12px">Name · Verified buyer</p></div><div><div class="stars">★★★★★</div>Review text placeholder from a real customer.<p style="margin-top:10px;color:var(--mute);font-size:12px">Name · Verified buyer</p></div></div></div>
+</div></div></section>
+
+<section class="pane" id="pdp"><div class="wrap">
+<p class="note">Product page built to convert: fit guidance, size picker, upsell, clear shipping and returns.</p>
+<div class="frame">
+<div class="nav"><div class="links"><span>New In</span><span>Women</span><span>Men</span><span>Sale</span></div><div class="logo">Maison Sample</div><div class="icons"><span>Search</span><span>Account</span><span>Bag (0)</span></div></div>
+<div class="pdp"><div class="gal"><div class="ph" data-l="Front"></div><div class="ph" data-l="Back"></div><div class="ph" data-l="Detail"></div><div class="ph" data-l="On model"></div></div>
+<div><p class="k">Women / Knitwear</p><h2 class="d2" style="margin-top:8px">The Relaxed Knit</h2><div class="price">$000 <span style="font-size:13px;color:var(--mute);font-weight:400">· or 4 payments with Shop Pay</span></div>
+<div class="stars" style="font-size:13px">★★★★★ <span style="color:var(--mute);letter-spacing:0">(000 reviews)</span></div>
+<p style="font-size:13px;font-weight:600;margin-top:14px">Color: Oat</p><div class="sw" style="gap:8px"><i style="width:26px;height:26px;background:#e9e2d6"></i><i style="width:26px;height:26px;background:#3a3a3a"></i><i style="width:26px;height:26px;background:#8a9a85"></i></div>
+<p style="font-size:13px;font-weight:600;margin-top:14px">Size <span style="font-weight:400;text-decoration:underline;color:var(--mute)">Size guide</span></p>
+<div class="sizes"><span>XS</span><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+<div class="fit">Fits true to size. Model is 5'9" and wears S.</div>
+<span class="btn" style="display:block;text-align:center">Add to bag</span>
+<div class="ups"><div class="ph"></div><div style="flex:1"><b>Complete the look</b><br><span style="color:var(--mute)">Wide Leg Trouser · $000</span></div><span style="font-weight:600;text-decoration:underline">Add</span></div>
+<div class="acc" style="margin-top:16px"><div>Details & fabric<span>+</span></div><div>Shipping & returns<span>+</span></div><div>Care<span>+</span></div></div>
+</div></div>
+</div></div></section>
+
+<section class="pane" id="how"><div class="wrap">
+<p class="note">How I'd work with you across multiple brands.</p>
+<div class="cards">
+<div class="card"><div class="num">01</div><h3>Your concept in</h3><ul><li>Brand guide, Figma or moodboard</li><li>Target customer and key products</li><li>Store goals and must-have features</li></ul></div>
+<div class="card"><div class="num">02</div><h3>Build</h3><ul><li>Premium OS 2.0 theme, customized to the brand</li><li>Homepage, collections, product and content pages</li><li>Reviews, upsells, size guides, email capture</li></ul></div>
+<div class="card"><div class="num">03</div><h3>Convert</h3><ul><li>Mobile-first layouts and fast load times</li><li>Clear product info, trust signals near the button</li><li>Checkout and analytics tested before launch</li></ul></div>
+<div class="card"><div class="num">04</div><h3>Repeat</h3><ul><li>A reusable section library for every new brand</li><li>Faster launches each time</li><li>Ongoing updates as brands grow</li></ul></div>
+</div>
+<div class="kpi"><div><b>Mobile first</b><span>Designed and tested on phones</span></div><div><b>Fast</b><span>Optimized images and lean apps</span></div><div><b>Consistent</b><span>One system across brands</span></div><div><b>Hands-off</b><span>Clear updates in chat</span></div></div>
+</div></section>
+
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+document.querySelectorAll('.sizes span').forEach(s=>s.onclick=()=>{document.querySelectorAll('.sizes span').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+</script>
+</body>
+</html>
