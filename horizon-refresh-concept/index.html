@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft to Horizon Refresh Concept | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1f1d1a;--paper:#f7f4ef;--sand:#e8e1d6;--clay:#b5674a;--mute:#6f6a63}
+body{font-family:Inter,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.top{background:var(--ink);color:#fff;padding:14px 5vw;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tabs{display:flex;gap:6px;padding:14px 5vw;flex-wrap:wrap;border-bottom:1px solid var(--sand);background:#fff}
+.tabs button{border:1px solid var(--sand);background:#fff;padding:8px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.v{display:none}section.v.on{display:block}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.ann{background:var(--clay);color:#fff;text-align:center;font-size:12px;padding:7px;letter-spacing:.04em}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#fff}
+header.site nav{display:flex;gap:22px;font-size:14px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px}
+.hero{position:relative;min-height:520px;display:flex;align-items:flex-end;padding:60px 5vw;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),linear-gradient(120deg,#8c7b68,#c9b8a2 55%,#a28c74);color:#fff}
+.hero .play{position:absolute;top:24px;right:5vw;font-size:12px;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;max-width:640px}
+.hero p{max-width:460px;margin:14px 0 22px;opacity:.9}
+.btn{display:inline-block;background:#fff;color:var(--ink);padding:13px 26px;border-radius:4px;font-weight:600;font-size:14px}
+.btn.dark{background:var(--ink);color:#fff}
+.wrap{padding:60px 5vw}
+.wrap h2{font-size:38px;margin-bottom:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{aspect-ratio:3/4;border-radius:6px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:600}
+.c1{background:linear-gradient(160deg,#a99580,#6e5e4e)}.c2{background:linear-gradient(160deg,#c7b59c,#8d7a62)}.c3{background:linear-gradient(160deg,#8f9a8a,#56614f)}.c4{background:linear-gradient(160deg,#c49a84,#8b5f4a)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.video{aspect-ratio:16/10;border-radius:6px;background:linear-gradient(130deg,#3a342e,#7a6a5a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.p .img{aspect-ratio:1;background:var(--sand);border-radius:6px}
+.p b{display:block;font-size:14px;margin-top:8px}.p span{font-size:13px;color:var(--mute)}
+.trust{background:#fff}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.rev{border:1px solid var(--sand);border-radius:6px;padding:18px;font-size:14px}
+.stars{color:var(--clay);letter-spacing:2px}
+.badges{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:var(--mute)}
+.badges div b{display:block;font-size:22px;color:var(--ink)}
+.note{font-size:12px;color:var(--mute);padding:14px 5vw;background:#fff;border-top:1px solid var(--sand)}
+.col{display:grid;grid-template-columns:220px 1fr;gap:30px}
+.filters h4{font-size:13px;margin:14px 0 8px}
+.filters label{display:block;font-size:13px;color:var(--mute);margin:4px 0}
+.sw{display:inline-block;width:20px;height:20px;border-radius:50%;margin:2px;border:2px solid #fff;box-shadow:0 0 0 1px var(--sand)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phone{width:340px;margin:40px auto;background:#fff;border-radius:28px;border:8px solid var(--ink);overflow:hidden}
+.phone .img{aspect-ratio:1;background:linear-gradient(150deg,#d8cbb8,#a8957d)}
+.phone .in{padding:18px}
+.opt{display:flex;gap:8px;margin:10px 0}
+.opt span{border:1px solid var(--sand);padding:7px 12px;border-radius:4px;font-size:13px}
+.opt span.sel{border-color:var(--ink)}
+.call{font-size:12px;color:var(--mute);border-top:1px solid var(--sand);padding:9px 0}
+.drawerwrap{position:relative;min-height:520px;background:rgba(31,29,26,.4)}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:100%;background:#fff;padding:24px;display:flex;flex-direction:column}
+.line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--sand);font-size:14px}
+.line .img{width:64px;height:64px;background:var(--sand);border-radius:4px}
+.bar{height:6px;background:var(--sand);border-radius:6px;margin:8px 0 4px}.bar i{display:block;height:100%;width:72%;background:var(--clay);border-radius:6px}
+.plan{max-width:860px}
+.plan .ms{background:#fff;border:1px solid var(--sand);border-radius:8px;padding:20px;margin-bottom:14px}
+.plan .ms h3{font-size:17px;display:flex;justify-content:space-between}
+.plan ul{padding-left:18px;margin-top:8px;font-size:14px}
+@media(max-width:760px){.grid4,.grid3,.reviews{grid-template-columns:1fr 1fr}.split,.col{grid-template-columns:1fr}header.site nav{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><span><b>Horizon refresh concept</b> by Patricia</span><span>Sample brand and layout only. Your real brand assets go in at kickoff.</span></div>
+<div class="tabs">
+<button class="on" data-v="home">Homepage</button>
+<button data-v="collection">Collection</button>
+<button data-v="pdp">Mobile product page</button>
+<button data-v="cart">Cart drawer</button>
+<button data-v="plan">Plan and milestones</button>
+</div>
+
+<section class="v on" id="home">
+<div class="ann">Free shipping over $75 · Wholesale accounts available</div>
+<header class="site"><div class="logo">Sample Co.</div><nav><span>Shop</span><span>Collections</span><span>Our Story</span><span>Wholesale</span></nav><span>Cart (2)</span></header>
+<div class="hero"><span class="play">▶ Lifestyle video header</span><div><h1 class="serif">Made to be lived with, every day.</h1><p>One clear value line here, written from your homepage copy, with a single primary button.</p><a class="btn">Shop bestsellers</a></div></div>
+<div class="wrap"><h2 class="serif">Shop by collection</h2>
+<div class="grid4"><div class="cat c1">Priority collection 1</div><div class="cat c2">Priority collection 2</div><div class="cat c3">Priority collection 3</div><div class="cat c4">Priority collection 4</div></div></div>
+<div class="wrap" style="padding-top:0"><div class="split"><div class="video">▶ Existing product video, autoplay muted</div>
+<div><h2 class="serif" style="font-size:32px">Featured this season</h2><div class="prods"><div class="p"><div class="img"></div><b>Product name</b><span>$48</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$62</span></div></div><br><a class="btn dark">View all</a></div></div></div>
+<div class="wrap trust"><h2 class="serif">Trusted by customers and retailers</h2>
+<div class="reviews"><div class="rev"><div class="stars">★★★★★</div><p>Your real customer review goes here, pulled from your reviews app.</p><small>Verified buyer</small></div><div class="rev"><div class="stars">★★★★★</div><p>Your real customer review goes here, pulled from your reviews app.</p><small>Verified buyer</small></div><div class="rev"><div class="stars">★★★★★</div><p>Your real customer review goes here, pulled from your reviews app.</p><small>Verified buyer</small></div></div>
+<div class="badges"><div><b>Your number</b>Happy customers</div><div><b>Your number</b>Retail stockists</div><div><b>Your year</b>Founded</div><div><b>Free</b>30-day returns</div></div></div>
+<p class="note">Every section above is a native Horizon section or block, so it stays editable in the theme editor and safe through theme updates.</p>
+</section>
+
+<section class="v" id="collection">
+<div class="wrap"><h2 class="serif">Priority collection</h2>
+<div class="col"><div class="filters"><h4>Color</h4><span class="sw" style="background:#1f1d1a"></span><span class="sw" style="background:#b5674a"></span><span class="sw" style="background:#8f9a8a"></span><span class="sw" style="background:#e8e1d6"></span>
+<h4>Product type</h4><label>☐ Type A</label><label>☐ Type B</label><label>☐ Type C</label><h4>Price</h4><label>☐ Under $50</label><label>☐ $50 to $100</label><h4>Availability</h4><label>☐ In stock</label></div>
+<div class="grid3"><div class="p"><div class="img"></div><b>Product name</b><span>$48 · 4 colors</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$62 · 3 colors</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$54 · 2 colors</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$38</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$71</span></div><div class="p"><div class="img"></div><b>Product name</b><span>$45</span></div></div></div></div>
+<p class="note">Filters use Shopify Search and Discovery, so there's no filter app to pay for. Swatches use Shopify's native color swatches.</p>
+</section>
+
+<section class="v" id="pdp">
+<div class="phone"><div class="img"></div><div class="in"><small style="color:var(--mute)">Sample Co.</small><h3 class="serif" style="font-size:26px">Product name</h3><b>$62</b>
+<div style="font-size:13px;margin-top:10px">Color: Clay</div><div><span class="sw" style="background:#1f1d1a"></span><span class="sw" style="background:#b5674a;box-shadow:0 0 0 2px #1f1d1a"></span><span class="sw" style="background:#8f9a8a"></span></div>
+<div style="font-size:13px;margin-top:8px">Size</div><div class="opt"><span>S</span><span class="sel">M</span><span>L</span></div>
+<a class="btn dark" style="display:block;text-align:center;margin:12px 0">Add to cart</a>
+<div class="call">🚚 Ships in 1 to 2 business days</div><div class="call">↩ Free 30-day returns</div><div class="call">★ 4.8 from your reviews app</div></div></div>
+<p class="note">Variant picker, shipping and return callouts are all Horizon blocks. Nothing is hard coded.</p>
+</section>
+
+<section class="v" id="cart">
+<div class="drawerwrap"><div class="drawer"><h3 class="serif" style="font-size:26px">Your cart</h3>
+<div style="font-size:13px;margin-top:10px">You're $21 away from free shipping</div><div class="bar"><i></i></div>
+<div class="line"><div class="img"></div><div>Product name<br><small style="color:var(--mute)">Clay / M · $62</small></div></div>
+<div class="line"><div class="img"></div><div>Product name<br><small style="color:var(--mute)">Black · $48</small></div></div>
+<div style="margin-top:auto"><div style="display:flex;justify-content:space-between;font-weight:600;margin:14px 0">Subtotal<span>$110</span></div><a class="btn dark" style="display:block;text-align:center">Checkout</a></div></div></div>
+<p class="note">Horizon's native slide-out cart drawer, so customers keep shopping instead of leaving the page.</p>
+</section>
+
+<section class="v" id="plan">
+<div class="wrap plan"><h2 class="serif">How I'd run it: $1,000, about 10 days</h2>
+<div class="ms"><h3>Milestone 1: Theme setup and brand styling <span>$300</span></h3><ul><li>Horizon (or Heritage / Dwell preset) installed as an unpublished draft. Your live Craft store stays untouched.</li><li>Brand colors, fonts and button styles applied across all templates</li><li>Apps, menus and footer links reconnected</li></ul></div>
+<div class="ms"><h3>Milestone 2: Homepage redesign <span>$450</span></h3><ul><li>Video hero with value line and CTA</li><li>Priority collections grid below the fold</li><li>Product videos and featured products</li><li>Reviews, brand story, wholesale and retail trust section</li></ul></div>
+<div class="ms"><h3>Milestone 3: Templates, QA and handoff <span>$250</span></h3><ul><li>Collection filters and native swatches</li><li>Mobile product page and cart drawer</li><li>Testing on iOS, Android, tablet and desktop, plus speed check</li><li>Recorded Loom walkthrough of editing sections and blocks</li></ul></div>
+</div>
+</section>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,section.v').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.v).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
