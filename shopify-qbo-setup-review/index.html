@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Setup Review + QuickBooks Sync Plan | Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16201C;--g:#1F7A54;--gl:#E8F4EE;--amber:#B7791F;--al:#FDF3E1;--red:#C0392B;--rl:#FBEAEA;--line:#E4E7E5;--muted:#69736E;--bg:#F7F8F7}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.bar{position:sticky;top:0;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 18px;font-size:13px;z-index:5}
+.bar b{margin-right:auto}.bar button{background:none;border:1px solid #3d4a44;color:#fff;padding:7px 13px;border-radius:4px;font:inherit;cursor:pointer}.bar button.on{background:#fff;color:var(--ink)}
+.note{background:#FFF6D6;font-size:12px;padding:8px 18px}
+.tab{display:none}.tab.on{display:block}.w{max-width:1040px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:28px}h2{font-size:20px;margin:30px 0 12px}.sub{color:var(--muted);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.3fr 2fr 110px;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.row.h{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;text-align:center}
+.ok{background:var(--gl);color:var(--g)}.warn{background:var(--al);color:var(--amber)}.bad{background:var(--rl);color:var(--red)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:180px}.node b{display:block}.node span{font-size:13px;color:var(--muted)}
+.arrow{font-size:22px;color:var(--g)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}.box h3{font-size:16px;margin-bottom:8px}.box li{list-style:none;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}td,th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--bg);font-size:12px;color:var(--muted);text-transform:uppercase}
+@media(max-width:760px){.kpis,.cols{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><b>Shopify setup review · sample report</b><button class="on" data-t="a">Store review</button><button data-t="b">QuickBooks sync</button><button data-t="c">SEO + plan</button></div>
+<div class="note">Sample report by Patricia showing the format you'd get. All findings are examples, not from your store.</div>
+
+<div class="tab on" id="a"><div class="w">
+<h1>Store setup review</h1><p class="sub">Every setting checked and marked: fine, needs a tweak, or needs fixing. Each fix comes with the reason.</p>
+<div class="kpis"><div class="kpi"><b>32</b><span>settings checked</span></div><div class="kpi"><b style="color:var(--g)">21</b><span>fine as is</span></div><div class="kpi"><b style="color:var(--amber)">8</b><span>quick tweaks</span></div><div class="kpi"><b style="color:var(--red)">3</b><span>fix before launch</span></div></div>
+<h2>Sample findings</h2>
+<div class="card">
+<div class="row h"><div>Area</div><div>Finding</div><div>Status</div></div>
+<div class="row"><div>Taxes</div><div>Tax settings checked against where you ship and your product types</div><div class="pill ok">Fine</div></div>
+<div class="row"><div>Inventory</div><div>Same item set up as separate products instead of variants, so stock and reports split</div><div class="pill bad">Fix</div></div>
+<div class="row"><div>SKUs</div><div>Some variants missing SKUs, which QuickBooks needs to match items</div><div class="pill bad">Fix</div></div>
+<div class="row"><div>Collections</div><div>Manual collections that could be automatic by product type or tag</div><div class="pill warn">Tweak</div></div>
+<div class="row"><div>Shipping</div><div>Rates and zones match your fulfilment setup</div><div class="pill ok">Fine</div></div>
+<div class="row"><div>Payments</div><div>Payment methods and payout schedule confirmed</div><div class="pill ok">Fine</div></div>
+<div class="row"><div>Notifications</div><div>Default order emails still unbranded</div><div class="pill warn">Tweak</div></div>
+<div class="row"><div>Checkout</div><div>Test order run end to end, refund flow checked</div><div class="pill ok">Fine</div></div>
+</div>
+<h2>Inventory: recommended structure</h2>
+<div class="cols"><div class="box"><h3>One product, many variants</h3><ul><li>Size, colour or pack as variants</li><li>One SKU per variant, unique and consistent</li><li>Stock tracked per variant and location</li></ul></div>
+<div class="box"><h3>Clean organising</h3><ul><li>Product type for what it is</li><li>Tags for filters and automatic collections</li><li>Vendor field used the same way everywhere</li></ul></div></div>
+</div></div>
+
+<div class="tab" id="b"><div class="w">
+<h1>Shopify to QuickBooks Online sync</h1><p class="sub">Connect the PAREX bridge, map everything once, then prove the numbers match.</p>
+<div class="flow"><div class="node"><b>Shopify</b><span>Orders, refunds, payouts, fees</span></div><div class="arrow">→</div><div class="node"><b>PAREX bridge</b><span>Mapping rules</span></div><div class="arrow">→</div><div class="node"><b>QuickBooks Online</b><span>Sales, deposits, COGS</span></div></div>
+<h2>What gets mapped</h2>
+<table><tr><th>Shopify</th><th>QuickBooks Online</th><th>Check</th></tr>
+<tr><td>Orders</td><td>Sales receipts or invoices</td><td>Totals match by day</td></tr>
+<tr><td>Products / SKUs</td><td>Items</td><td>Every SKU matched, none created twice</td></tr>
+<tr><td>Sales tax</td><td>Tax agency / liability account</td><td>Tax per order matches</td></tr>
+<tr><td>Shipping charged</td><td>Shipping income account</td><td>Matches order report</td></tr>
+<tr><td>Discounts</td><td>Discounts account</td><td>Matches discount report</td></tr>
+<tr><td>Refunds</td><td>Refund receipts</td><td>Each refund lands once</td></tr>
+<tr><td>Shopify Payments payouts</td><td>Bank deposits, net of fees</td><td>Deposit = payout in bank</td></tr>
+<tr><td>Processing fees</td><td>Merchant fees expense</td><td>Matches payout report</td></tr></table>
+<h2>How I verify it</h2>
+<div class="cols"><div class="box"><h3>Test first</h3><ul><li>Place test orders with tax, discount and shipping</li><li>Run one refund and one partial refund</li><li>Check each lands correctly in QBO</li></ul></div>
+<div class="box"><h3>Then reconcile</h3><ul><li>Compare a full week of Shopify reports to QBO</li><li>Match a payout to the bank deposit</li><li>Write up the mapping so your bookkeeper has it</li></ul></div></div>
+</div></div>
+
+<div class="tab" id="c"><div class="w">
+<h1>SEO setup and plan</h1>
+<div class="cols" style="margin-top:20px"><div class="box"><h3>SEO basics</h3><ul><li>Titles and meta descriptions on key pages</li><li>Clean collection and product URLs</li><li>Image alt text</li><li>Google Search Console + sitemap submitted</li><li>Product schema and speed check</li></ul></div>
+<div class="box"><h3>Order of work</h3><ul><li>1. Store review + written report</li><li>2. Inventory and SKU clean-up</li><li>3. PAREX to QBO setup and testing</li><li>4. One-week reconciliation check</li><li>5. SEO setup</li></ul></div></div>
+</div></div>
+<script>document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));scrollTo(0,0)})</script>
+</body></html>

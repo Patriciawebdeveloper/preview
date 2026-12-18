@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Seat Covers Store Refresh | Concept by Patricia</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14171A;--steel:#2A3036;--red:#D7261E;--sand:#F3F1EC;--line:#E3E0D9;--muted:#6B6F73;--green:#1F8A4C}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+h1,h2,h3,h4{font-family:Archivo,sans-serif}
+.bar{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 18px;font-size:13px}
+.bar b{margin-right:auto}.bar button{background:none;border:1px solid #444;color:#fff;padding:7px 13px;border-radius:3px;font:inherit;cursor:pointer}.bar button.on{background:#fff;color:var(--ink)}
+.note{background:#FFF6D6;font-size:12px;padding:8px 18px}
+.tab{display:none}.tab.on{display:block}.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.ann{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1160px;margin:0 auto;font-size:14px}
+.nav .logo{font-family:Archivo;font-weight:800;font-size:20px}.nav .logo span{color:var(--red)}
+.nav ul{display:flex;gap:22px;list-style:none}
+.hero{background:linear-gradient(120deg,#14171A 0%,#2A3036 100%);color:#fff}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:60px 24px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:800}
+.hero p{color:#C9CDD1;margin:16px 0 22px;max-width:470px}
+.finder{background:#fff;color:var(--ink);border-radius:8px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;margin-top:8px}
+.finder select,.finder button{padding:12px;border:1px solid var(--line);border-radius:5px;font:inherit}
+.finder button{background:var(--red);color:#fff;border:0;font-weight:600}
+.stars{color:#F5B301;font-size:14px}
+.hero svg{width:100%}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.trust div{padding:20px;font-size:14px;text-align:center;border-right:1px solid var(--line)}.trust b{display:block;font-size:15px}
+section{padding:60px 0}h2{font-size:32px;font-weight:800}.sub{color:var(--muted);margin-top:6px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.cat{background:var(--sand);border-radius:8px;padding:20px;height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:600}
+.cat small{font-weight:400;color:var(--muted)}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.p .img{aspect-ratio:1;background:var(--sand);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}
+.p .tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px}
+.p h4{font-size:15px;margin:10px 0 2px}.p .pr{font-weight:600}.p .pr s{color:var(--muted);font-weight:400;margin-left:6px}
+.why{background:var(--sand)}.why .g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+.why .g div{background:#fff;border-radius:8px;padding:22px}.why h3{font-size:18px;margin-bottom:6px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.rev div{border:1px solid var(--line);border-radius:8px;padding:18px;font-size:14px}.rev i{display:block;color:var(--muted);font-style:normal;margin-top:8px;font-size:13px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin-top:8px;font-size:14px}
+footer{background:var(--ink);color:#aaa;padding:36px 0;font-size:13px}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:36px 24px 60px}
+.pdp .main{aspect-ratio:1;background:var(--sand);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.th{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.th div{aspect-ratio:1;background:var(--sand);border-radius:6px}
+.pdp h1{font-size:30px;line-height:1.15;margin:6px 0}
+.price{font-size:26px;font-weight:700;margin:10px 0}.price s{font-size:16px;color:var(--muted);font-weight:400;margin-left:8px}.price em{font-style:normal;font-size:13px;background:#FDE8E7;color:var(--red);padding:3px 8px;border-radius:3px;margin-left:8px}
+.fit{background:#EAF6EE;border:1px solid #BFE3CC;border-radius:6px;padding:12px 14px;font-size:14px;color:var(--green);font-weight:500;margin:14px 0}
+.sw{display:flex;gap:8px;margin:8px 0 14px}.sw span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}
+.lab{font-size:13px;font-weight:600;margin-top:10px}
+.atc{display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;padding:16px;border-radius:6px;margin-top:14px}
+.pay{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.ticks{list-style:none;margin-top:16px;font-size:14px}.ticks li{padding:5px 0}.ticks li:before{content:"✓ ";color:var(--green);font-weight:700}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:none}
+/* plan */
+.doc{padding:40px 24px 70px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box{border:1px solid var(--line);border-radius:8px;padding:22px}.box h3{font-size:18px;margin-bottom:10px}.box li{font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line);list-style:none}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tot td{font-weight:700;border-top:2px solid var(--ink)}
+@media(max-width:860px){.hero .w,.pdp,.cols{grid-template-columns:1fr}.cats,.prods{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.why .g,.rev{grid-template-columns:1fr}.finder{grid-template-columns:1fr}.nav ul{display:none}}
+</style></head><body>
+<div class="bar"><b>Car seat covers store · refresh concept</b><button class="on" data-t="home">Homepage</button><button data-t="pdp">Product page</button><button data-t="plan">CRO + SEO plan</button></div>
+<div class="note">Concept by Patricia to show direction. Store name, products, prices and reviews are sample placeholders, not real data.</div>
+
+<div class="tab on" id="home">
+<div class="ann">Free shipping across Canada · 30-day fit guarantee</div>
+<div class="nav"><span class="logo">SEAT<span>COVERS</span>.CA</span><ul><li>Shop by vehicle</li><li>Front seats</li><li>Full sets</li><li>Fit guide</li><li>Reviews</li></ul><span>🛒 0</span></div>
+<div class="hero"><div class="w">
+<div><div class="stars">★★★★★ <span style="color:#C9CDD1">Rated by Canadian drivers (sample)</span></div>
+<h1>Seat covers made to fit your vehicle. Not "one size fits most."</h1>
+<p>Waterproof, pet-proof and built for Canadian winters. Pick your vehicle and see only the covers that fit.</p>
+<div class="finder"><select><option>Year</option></select><select><option>Make</option></select><select><option>Model</option></select><button>Find my fit</button></div></div>
+<svg viewBox="0 0 400 300" aria-hidden="true"><rect x="110" y="40" width="150" height="190" rx="40" fill="#3A4148"/><rect x="128" y="58" width="114" height="100" rx="26" fill="#22272C"/><rect x="90" y="210" width="210" height="60" rx="24" fill="#3A4148"/><g stroke="#D7261E" stroke-width="3" stroke-dasharray="6 6" fill="none"><rect x="128" y="58" width="114" height="100" rx="26"/><rect x="106" y="222" width="178" height="36" rx="16"/></g><rect x="160" y="10" width="50" height="34" rx="10" fill="#3A4148"/></svg>
+</div></div>
+<div class="trust w" style="padding:0"><div><b>Vehicle-fit check</b>before you buy</div><div><b>Free shipping</b>across Canada</div><div><b>30-day returns</b>if it doesn't fit</div><div><b>Secure checkout</b>Shop Pay, Apple Pay</div></div>
+
+<section><div class="w"><h2>Shop by need</h2><p class="sub">Clear categories instead of one long product list.</p>
+<div class="cats"><div class="cat">Front seats<small>Bucket covers</small></div><div class="cat">Full sets<small>Front + rear</small></div><div class="cat">Trucks &amp; SUVs<small>Heavy-duty</small></div><div class="cat">Pet &amp; waterproof<small>Easy clean</small></div></div></div></section>
+
+<section style="padding-top:0"><div class="w"><h2>Best sellers</h2>
+<div class="prods">
+<div class="p"><div class="img"><span class="tag">Best seller</span><svg width="90" viewBox="0 0 100 120"><rect x="20" y="10" width="60" height="70" rx="16" fill="#2A3036"/><rect x="12" y="76" width="76" height="34" rx="12" fill="#2A3036"/></svg></div><h4>Waterproof Front Seat Set</h4><div class="stars">★★★★★</div><div class="pr">$XX <s>$XX</s></div></div>
+<div class="p"><div class="img"><svg width="90" viewBox="0 0 100 120"><rect x="20" y="10" width="60" height="70" rx="16" fill="#6B4A32"/><rect x="12" y="76" width="76" height="34" rx="12" fill="#6B4A32"/></svg></div><h4>Leatherette Full Set</h4><div class="stars">★★★★★</div><div class="pr">$XX</div></div>
+<div class="p"><div class="img"><span class="tag">New</span><svg width="90" viewBox="0 0 100 120"><rect x="20" y="10" width="60" height="70" rx="16" fill="#5C6670"/><rect x="12" y="76" width="76" height="34" rx="12" fill="#5C6670"/></svg></div><h4>Heavy-Duty Truck Covers</h4><div class="stars">★★★★☆</div><div class="pr">$XX</div></div>
+<div class="p"><div class="img"><svg width="90" viewBox="0 0 100 120"><rect x="20" y="10" width="60" height="70" rx="16" fill="#1E2B3A"/><rect x="12" y="76" width="76" height="34" rx="12" fill="#1E2B3A"/></svg></div><h4>Pet Hammock Rear Cover</h4><div class="stars">★★★★★</div><div class="pr">$XX</div></div>
+</div></div></section>
+
+<section class="why"><div class="w"><h2>Why drivers switch to us</h2><div class="g">
+<div><h3>Fit first</h3><p>Every product page shows which vehicles it fits, so there's no guessing and fewer returns.</p></div>
+<div><h3>Built for winter</h3><p>Salt, slush and snow wipe off. Waterproof backing protects your original seats.</p></div>
+<div><h3>Installs in minutes</h3><p>Short install video on every product page. No tools needed.</p></div></div></div></section>
+
+<section><div class="w"><h2>Real reviews with photos</h2><p class="sub">Imported and displayed with Loox. Sample reviews shown.</p>
+<div class="rev"><div>★★★★★<br>"Fit my RAV4 perfectly, looks factory."<i>Sample reviewer · Ontario</i></div><div>★★★★★<br>"Dog hair wipes right off."<i>Sample reviewer · Alberta</i></div><div>★★★★★<br>"Took 15 minutes to install."<i>Sample reviewer · BC</i></div></div></div></section>
+
+<section style="padding-top:0"><div class="w"><h2>Questions</h2>
+<details open><summary>Will these fit my car?</summary><p>Use the vehicle finder above. Each product lists the makes and models it fits.</p></details>
+<details><summary>Do they work with side airbags?</summary><p>Placeholder answer, confirmed with your supplier specs.</p></details>
+<details><summary>How long does shipping take in Canada?</summary><p>Placeholder answer based on your current shipping times.</p></details></div></section>
+<footer><div class="w">Concept footer · Shipping · Returns · Fit guide · Contact</div></footer>
+</div>
+
+<div class="tab" id="pdp"><div class="ann">Free shipping across Canada · 30-day fit guarantee</div>
+<div class="nav"><span class="logo">SEAT<span>COVERS</span>.CA</span><ul><li>Shop by vehicle</li><li>Front seats</li><li>Full sets</li><li>Fit guide</li></ul><span>🛒 0</span></div>
+<div class="w pdp">
+<div><div class="main"><svg width="230" viewBox="0 0 100 120"><rect x="20" y="10" width="60" height="70" rx="16" fill="#2A3036"/><rect x="12" y="76" width="76" height="34" rx="12" fill="#2A3036"/><g stroke="#D7261E" stroke-width="1.5" stroke-dasharray="3 3" fill="none"><rect x="26" y="18" width="48" height="54" rx="12"/></g></svg></div><div class="th"><div></div><div></div><div></div><div></div><div></div></div></div>
+<div><div class="stars">★★★★★ <span style="color:var(--muted)">(sample reviews)</span></div>
+<h1>Waterproof Front Seat Cover Set</h1>
+<div class="price">$XX <s>$XX</s><em>Save XX%</em></div>
+<div class="fit">✓ Select your vehicle to confirm fit before checkout</div>
+<div class="lab">Colour: Black</div><div class="sw"><span style="background:#14171A"></span><span style="background:#5C6670"></span><span style="background:#6B4A32"></span><span style="background:#C9C2B6"></span></div>
+<div class="lab">Fits</div><div style="font-size:14px;color:var(--muted)">Most sedans and compact SUVs · see the full fit list</div>
+<a class="atc" href="#">Add to cart</a>
+<div class="pay">Shop Pay · Apple Pay · Visa · Mastercard</div>
+<ul class="ticks"><li>Waterproof backing, protects original seats</li><li>Side-airbag compatible stitching</li><li>Installs in about 15 minutes, no tools</li><li>Free shipping across Canada, 30-day returns</li></ul>
+<details open><summary>Description</summary><p>SEO-written description that answers what buyers search for: fit, material, winter use, cleaning and install.</p></details>
+<details><summary>Install video</summary><p>Short video embed placeholder.</p></details>
+<details><summary>Shipping &amp; returns</summary><p>Placeholder copy.</p></details>
+</div></div></div>
+
+<div class="tab" id="plan"><div class="w doc">
+<h2>CRO + SEO plan</h2><p class="sub">Goal: move the conversion rate up from 0.5% and grow organic traffic, finished before the end of December.</p>
+<div class="cols">
+<div class="box"><h3>Conversion fixes</h3><ul><li>Vehicle finder on homepage and product pages</li><li>Trust bar: shipping, returns, secure checkout</li><li>Loox photo reviews on product pages and homepage</li><li>Clear price, savings and payment badges above the fold</li><li>Sticky add to cart on mobile</li><li>Faster pages: compress images, remove unused apps</li></ul></div>
+<div class="box"><h3>SEO fixes</h3><ul><li>Rewrite all ~70 product descriptions for buyer searches</li><li>New collections by vehicle type and use</li><li>Unique titles and meta descriptions</li><li>Product + review schema, FAQ schema</li><li>Image alt text on every product image</li><li>301 redirects for any URLs that change</li></ul></div>
+</div>
+<table><tr><th>Step</th><th>Work</th><th>Estimate</th></tr>
+<tr><td>1</td><td>Audit: theme, speed, analytics, current top pages</td><td>3 hrs</td></tr>
+<tr><td>2</td><td>Theme, colours, new homepage</td><td>8 hrs</td></tr>
+<tr><td>3</td><td>Product page template + Loox setup and review import</td><td>5 hrs</td></tr>
+<tr><td>4</td><td>Categories, product reorganising, new products</td><td>5 hrs</td></tr>
+<tr><td>5</td><td>~70 SEO product descriptions + meta</td><td>10 hrs</td></tr>
+<tr><td>6</td><td>Speed, schema, mobile QA, launch</td><td>4 hrs</td></tr>
+<tr class="tot"><td></td><td>Total, done in about 7 to 9 working days</td><td>~35 hrs</td></tr></table>
+</div></div>
+<script>document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));scrollTo(0,0)})</script>
+</body></html>
