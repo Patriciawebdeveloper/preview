@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loox to Klaviyo Reviews: Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a17;--muted:#6f6a62;--line:#e6e0d6;--cream:#faf7f2;--gold:#a8834a;--dark:#14120f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+.serif{font-family:"Cormorant Garamond",serif}
+.top{background:var(--dark);color:#efe8dc;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top b{letter-spacing:.2em;font-size:13px}
+.top span{font-size:12px;opacity:.7}
+.tabs{display:flex;gap:6px;padding:16px 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;font:500 13px Inter;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.tabs button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+section{display:none;max-width:1080px;margin:0 auto;padding:40px 24px 70px}
+section.on{display:block}
+.note{font-size:12px;color:var(--muted);background:#fff;border:1px dashed var(--line);padding:10px 14px;border-radius:8px;margin-bottom:28px}
+h1{font-size:46px;font-weight:500;line-height:1.1}
+h2{font-size:30px;font-weight:500;margin-bottom:6px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.stars{color:var(--gold);letter-spacing:2px}
+/* testimonies */
+.hero{text-align:center;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.hero p{color:var(--muted);max-width:540px;margin:12px auto 0}
+.score{display:flex;justify-content:center;gap:40px;margin-top:26px;flex-wrap:wrap}
+.score div{text-align:center}
+.score strong{display:block;font:500 40px "Cormorant Garamond",serif}
+.score small{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.filters span{font-size:12px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.filters span.on{border-color:var(--ink)}
+.grid{columns:3 260px;column-gap:18px}
+.card{break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.card .ph{height:160px;border-radius:6px;margin-bottom:14px;background:linear-gradient(135deg,#d9cbb3,#b39a74)}
+.card .ph.b{background:linear-gradient(135deg,#2b2620,#5b4c38)}
+.card .ph.c{background:linear-gradient(135deg,#e9e1d4,#c9b597)}
+.card h4{font-size:14px;margin:6px 0 4px}
+.card p{font-size:13.5px;color:#3d3933}
+.meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:12px}
+.ver{color:#3f6b47;font-weight:600}
+/* pdp */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pdp .img{aspect-ratio:4/5;border-radius:10px;background:linear-gradient(160deg,#cdbb9d,#8f7552)}
+.pdp .price{font-size:20px;margin:8px 0 14px}
+.btn{display:block;text-align:center;background:var(--dark);color:#fff;padding:14px;border-radius:6px;font-weight:600;font-size:14px;margin-top:18px}
+.revsum{display:flex;gap:30px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:40px;flex-wrap:wrap}
+.bars div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.bars i{display:block;height:6px;width:160px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.bars i b{position:absolute;inset:0;background:var(--gold)}
+/* plan */
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;align-items:start}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.step h4{font-size:15px;margin-bottom:4px}
+.step p{font-size:13.5px;color:#4a453e}
+.step em{font-style:normal;font-size:12px;color:var(--gold);font-weight:600;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px;font-size:13.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:#f3eee6;font-weight:600}
+.total td{font-weight:600;background:#f8f4ec}
+@media(max-width:760px){.pdp{grid-template-columns:1fr}h1{font-size:34px}.step{grid-template-columns:36px 1fr}.step em{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="top"><b>REVIEWS CONSOLIDATION · CONCEPT</b><span>Loox → Klaviyo Reviews · prepared by Patricia</span></div>
+<div class="tabs">
+<button class="on" data-t="t1">Testimonies page</button>
+<button data-t="t2">Product page reviews</button>
+<button data-t="t3">Migration plan</button>
+<button data-t="t4">Quote & timeline</button>
+</div>
+
+<section id="t1" class="on">
+<div class="note">Concept only, with placeholder reviews and images. Final version uses your real Klaviyo reviews, fonts and brand colors.</div>
+<div class="hero">
+<div class="eyebrow">Testimonies</div>
+<h1 class="serif">In our clients' words</h1>
+<p>Every review below is from a verified purchase, collected and shown through Klaviyo Reviews.</p>
+<div class="score">
+<div><strong>4.9</strong><span class="stars">★★★★★</span><br><small>Average rating</small></div>
+<div><strong>1,240</strong><small>Verified reviews</small></div>
+<div><strong>38%</strong><small>Include photos</small></div>
+</div>
+</div>
+<div class="filters"><span class="on">All</span><span>With photos</span><span>5 stars</span><span>Newest</span><span>By collection</span></div>
+<div class="grid">
+<div class="card"><div class="ph"></div><span class="stars">★★★★★</span><h4>Exceeded every expectation</h4><p>The quality is obvious the moment you open the box. Packaging felt like a gift to myself.</p><div class="meta"><span>Amelia R.</span><span class="ver">✓ Verified buyer</span></div></div>
+<div class="card"><span class="stars">★★★★★</span><h4>Worth every penny</h4><p>Ordered on Monday, arrived Thursday. Customer service answered my sizing question within an hour.</p><div class="meta"><span>Daniel K.</span><span class="ver">✓ Verified buyer</span></div></div>
+<div class="card"><div class="ph b"></div><span class="stars">★★★★★</span><h4>My third order</h4><p>Consistent every single time. I keep coming back.</p><div class="meta"><span>Sofia M.</span><span class="ver">✓ Verified buyer</span></div></div>
+<div class="card"><span class="stars">★★★★☆</span><h4>Beautiful finish</h4><p>Looks even better in person. Took a little longer to ship than I hoped, but worth the wait.</p><div class="meta"><span>Grace T.</span><span class="ver">✓ Verified buyer</span></div></div>
+<div class="card"><div class="ph c"></div><span class="stars">★★★★★</span><h4>Gifted to my mother</h4><p>She hasn't stopped talking about it. Already planning my next purchase.</p><div class="meta"><span>Marcus L.</span><span class="ver">✓ Verified buyer</span></div></div>
+<div class="card"><span class="stars">★★★★★</span><h4>Luxury without the attitude</h4><p>Premium feel, friendly brand. That combination is rare.</p><div class="meta"><span>Hannah P.</span><span class="ver">✓ Verified buyer</span></div></div>
+</div>
+</section>
+
+<section id="t2">
+<div class="note">How Klaviyo stars and reviews would sit on a product page. Stars under the title link down to the full review block.</div>
+<div class="pdp">
+<div class="img"></div>
+<div>
+<div class="eyebrow">Signature Collection</div>
+<h2 class="serif">The Heritage Piece</h2>
+<div><span class="stars">★★★★★</span> <a href="#rev" style="font-size:13px;color:var(--muted)">4.9 · 312 reviews</a></div>
+<div class="price">$248.00</div>
+<p style="font-size:14px;color:#4a453e">Placeholder product copy. Your existing layout stays the same. Only the review elements change.</p>
+<span class="btn">Add to bag</span>
+</div>
+</div>
+<div class="revsum" id="rev">
+<div><strong class="serif" style="font-size:48px">4.9</strong><br><span class="stars">★★★★★</span><br><small style="color:var(--muted)">312 verified reviews</small></div>
+<div class="bars">
+<div>5★ <i><b style="width:90%"></b></i> 281</div>
+<div>4★ <i><b style="width:7%"></b></i> 22</div>
+<div>3★ <i><b style="width:2%"></b></i> 6</div>
+<div>2★ <i><b style="width:1%"></b></i> 2</div>
+<div>1★ <i><b style="width:.5%"></b></i> 1</div>
+</div>
+<div style="flex:1;min-width:200px;font-size:13px;color:var(--muted)">Photo reviews first, then newest. Filters for rating and "with photos". Styled in your fonts so it doesn't look like a plug-in.</div>
+</div>
+</section>
+
+<section id="t3">
+<div class="eyebrow">Migration plan</div>
+<h2 class="serif">Moving from Loox to Klaviyo without losing reviews</h2>
+<p style="color:var(--muted);font-size:14px">The goal is to keep every review, star count and rich result in Google while removing the second app.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><h4>Audit and backup</h4><p>Export all Loox reviews to CSV, including photos, dates, ratings and verified status. Count reviews per product so we can check the numbers match after import.</p></div><em>Day 1</em></div>
+<div class="step"><div class="n">2</div><div><h4>Import into Klaviyo</h4><p>Map the Loox CSV to Klaviyo's import format (product, rating, title, body, name, email, date, media). Import in a test batch first, then the rest.</p></div><em>Day 1–2</em></div>
+<div class="step"><div class="n">3</div><div><h4>Verify counts and photos</h4><p>Compare review totals per product before and after. Spot check photos, dates and verified badges on a sample of products.</p></div><em>Day 2</em></div>
+<div class="step"><div class="n">4</div><div><h4>Widgets and Testimonies page</h4><p>Add Klaviyo star ratings under product titles, the full review block on product pages, and build the Testimonies page. Styled to match your brand on desktop and mobile.</p></div><em>Day 2–3</em></div>
+<div class="step"><div class="n">5</div><div><h4>Remove Loox cleanly</h4><p>Uninstall Loox, then search the theme for leftover snippets, app blocks and scripts so nothing slows the site down or shows empty boxes.</p></div><em>Day 3</em></div>
+<div class="step"><div class="n">6</div><div><h4>Review request flows</h4><p>Set up one Klaviyo review request flow triggered after delivery, with a follow-up reminder. Turn off the Loox emails so customers never get two requests.</p></div><em>Day 3–4</em></div>
+<div class="step"><div class="n">7</div><div><h4>SEO and final testing</h4><p>Check product review schema with Google's Rich Results Test, run a speed test before and after, and place a test order to confirm the flow fires once.</p></div><em>Day 4</em></div>
+</div>
+</section>
+
+<section id="t4">
+<div class="eyebrow">Quote & timeline</div>
+<h2 class="serif">Fixed price, about 4 working days</h2>
+<table>
+<tr><th>Part</th><th>Hours</th><th>Cost</th></tr>
+<tr><td>Audit, export and Klaviyo import with verification</td><td>4</td><td>$100</td></tr>
+<tr><td>Product page widgets + Testimonies page</td><td>5</td><td>$125</td></tr>
+<tr><td>Loox removal and theme cleanup</td><td>1.5</td><td>$37.50</td></tr>
+<tr><td>Review request flow setup and dedupe</td><td>1.5</td><td>$37.50</td></tr>
+<tr><td>SEO schema check, speed test, final QA</td><td>1</td><td>$25</td></tr>
+<tr class="total"><td>Total</td><td>13</td><td>$325 fixed</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted);margin-top:14px">Delivered with a short recorded video walkthrough of everything that changed. Final quote confirmed after I see the number of reviews and your theme.</p>
+</section>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button,section').forEach(e=>e.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0)});
+</script>
+</body>
+</html>
