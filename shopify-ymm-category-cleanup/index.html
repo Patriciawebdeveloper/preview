@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Cleanup Plan: Categories + YMM Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.55}
+header{background:#141b26;color:#fff;padding:36px 24px 28px}
+.wrap{max-width:1080px;margin:0 auto}
+header small{color:#f5a524;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:32px;margin:6px 0 8px}
+header p{color:#b9c2d0;max-width:680px}
+.note{font-size:12px;color:#8a94a5;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tabs button{background:#232c3a;color:#cfd6e2;border:0;padding:10px 16px;border-radius:8px;font:600 14px Inter;cursor:pointer}
+.tabs button.on{background:#f5a524;color:#141b26}
+main{padding:28px 24px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:18px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:6px}
+.sub{color:#5b6677;margin-bottom:18px}
+.ymm{background:#141b26;border-radius:14px;padding:26px;color:#fff}
+.ymm h3{font-family:'Space Grotesk';font-size:20px;margin-bottom:4px}
+.ymm p{color:#aab4c4;font-size:14px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+select,.go{padding:13px 12px;border-radius:8px;border:0;font:500 14px Inter}
+select{background:#fff;color:#1c2330}
+select:disabled{background:#3a4454;color:#8a94a5}
+.go{background:#f5a524;color:#141b26;font-weight:700;cursor:pointer}
+.saved{margin-top:14px;font-size:13px;color:#f5a524}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.prod{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6e9ee}
+.prod .img{height:110px;background:linear-gradient(135deg,#d9dee6,#eef1f5);display:flex;align-items:center;justify-content:center;color:#8a94a5;font-size:12px}
+.prod div.t{padding:10px;font-size:13px}
+.fit{display:inline-block;background:#e3f6ea;color:#1d7a44;font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px;margin-bottom:5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tree{font-size:14px}
+.tree li{list-style:none;padding:6px 0;border-bottom:1px dashed #e3e6eb}
+.tree li.bad{color:#b4403a}
+.tree li.sub2{padding-left:20px;color:#5b6677}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px;margin-left:6px}
+.tag.r{background:#fde8e6;color:#b4403a}.tag.g{background:#e3f6ea;color:#1d7a44}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #eef0f3}
+.step:last-child{border:0}
+.num{flex:0 0 36px;height:36px;border-radius:50%;background:#f5a524;color:#141b26;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h4{font-size:16px;margin-bottom:3px}
+.step p{color:#5b6677;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #eef0f3}
+th{color:#5b6677;font-weight:600;font-size:12px;text-transform:uppercase}
+tfoot td{font-weight:700}
+@media(max-width:760px){.row,.results{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>Concept by Patricia</small>
+<h1>Category cleanup + YMM search upgrade</h1>
+<p>A quick look at how your store could guide shoppers from "what do I drive?" to the right part in a few clicks.</p>
+<p class="note">Sample products and categories are placeholders. I'll map this to your real catalog after I review the store.</p>
+<div class="tabs">
+<button class="on" data-p="ymm">YMM search</button>
+<button data-p="cat">Category structure</button>
+<button data-p="plan">Process</button>
+<button data-p="quote">Hours &amp; timeline</button>
+</div></div></header>
+<main><div class="wrap">
+
+<section class="panel on" id="ymm">
+<div class="ymm">
+<h3>Find parts that fit your vehicle</h3>
+<p>Each dropdown unlocks the next, so shoppers never land on a part that won't fit.</p>
+<div class="row">
+<select id="y"><option value="">Year</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
+<select id="mk" disabled><option value="">Make</option></select>
+<select id="md" disabled><option value="">Model</option></select>
+<button class="go" id="go">Shop parts</button>
+</div>
+<div class="saved" id="saved">Tip: the vehicle stays saved as they browse, so every collection only shows parts that fit.</div>
+</div>
+<div class="results" id="res">
+<div class="prod"><div class="img">Product image</div><div class="t"><span class="fit">Fits your vehicle</span><br>Brake pad set, front</div></div>
+<div class="prod"><div class="img">Product image</div><div class="t"><span class="fit">Fits your vehicle</span><br>Cabin air filter</div></div>
+<div class="prod"><div class="img">Product image</div><div class="t"><span class="fit">Fits your vehicle</span><br>LED headlight bulbs</div></div>
+<div class="prod"><div class="img">Product image</div><div class="t"><span class="fit">Fits your vehicle</span><br>All-weather floor mats</div></div>
+</div>
+</section>
+
+<section class="panel" id="cat">
+<div class="card">
+<h2>From messy to easy to browse</h2>
+<p class="sub">A common pattern I see. Your real fix depends on what's in your store now.</p>
+<div class="cols">
+<div><h4 style="margin-bottom:8px">Typical before</h4>
+<ul class="tree">
+<li class="bad">Brakes <span class="tag r">duplicate</span></li>
+<li class="bad">Brake Parts <span class="tag r">duplicate</span></li>
+<li class="bad">New Arrivals 2022 <span class="tag r">outdated</span></li>
+<li class="bad">Misc <span class="tag r">no clear purpose</span></li>
+<li>Lighting</li>
+<li class="bad">Sale items (empty) <span class="tag r">0 products</span></li>
+</ul></div>
+<div><h4 style="margin-bottom:8px">Clean after</h4>
+<ul class="tree">
+<li>Brakes <span class="tag g">merged</span></li>
+<li class="sub2">Pads &amp; shoes</li>
+<li class="sub2">Rotors &amp; drums</li>
+<li>Lighting</li>
+<li class="sub2">Headlights</li>
+<li class="sub2">Interior lights</li>
+<li>Filters &amp; fluids</li>
+<li>Interior accessories</li>
+<li>Sale <span class="tag g">auto-filled by tag</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="plan">
+<div class="card">
+<h2>How I'd work through it</h2>
+<p class="sub">Small, careful steps so nothing breaks on the live store.</p>
+<div class="step"><div class="num">1</div><div><h4>Quick audit</h4><p>Review your page edit list, current categories and how the YMM search is set up now (app or custom).</p></div></div>
+<div class="step"><div class="num">2</div><div><h4>Share the change list</h4><p>A short list of every edit and the new category map, so you approve it before I touch anything.</p></div></div>
+<div class="step"><div class="num">3</div><div><h4>Page and category updates</h4><p>Product page edits, merged collections, redirects for old category links so you don't lose SEO.</p></div></div>
+<div class="step"><div class="num">4</div><div><h4>YMM search fixes</h4><p>Clean up fitment data, fix dropdown order, keep the vehicle saved while browsing, and test on mobile.</p></div></div>
+<div class="step"><div class="num">5</div><div><h4>Test and hand over</h4><p>Test searches across makes and models, then send you a short recorded walkthrough of the changes.</p></div></div>
+</div>
+</section>
+
+<section class="panel" id="quote">
+<div class="card">
+<h2>Estimated hours</h2>
+<p class="sub">A rough guide at $25/hr. I'll confirm once I see your full list.</p>
+<table>
+<thead><tr><th>Task</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><td>Audit and change list</td><td>1 to 2</td></tr>
+<tr><td>Page edits</td><td>2 to 4</td></tr>
+<tr><td>Category changes and redirects</td><td>2 to 3</td></tr>
+<tr><td>YMM search improvements</td><td>3 to 5</td></tr>
+<tr><td>Testing and walkthrough video</td><td>1</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>9 to 15 hrs, about 3 to 5 days</td></tr></tfoot>
+</table>
+</div>
+</section>
+
+</div></main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');});
+const data={Ford:['F-150','Escape','Explorer'],Toyota:['Camry','RAV4','Tacoma'],Honda:['Civic','CR-V','Accord']};
+const y=document.getElementById('y'),mk=document.getElementById('mk'),md=document.getElementById('md');
+y.onchange=()=>{mk.innerHTML='<option value="">Make</option>'+Object.keys(data).map(m=>'<option>'+m+'</option>').join('');mk.disabled=!y.value;md.disabled=true;md.innerHTML='<option value="">Model</option>';};
+mk.onchange=()=>{md.innerHTML='<option value="">Model</option>'+(data[mk.value]||[]).map(m=>'<option>'+m+'</option>').join('');md.disabled=!mk.value;};
+document.getElementById('go').onclick=()=>{const s=document.getElementById('saved');
+s.textContent=(y.value&&mk.value&&md.value)?'Showing parts for your '+y.value+' '+mk.value+' '+md.value+'. Saved while you browse.':'Pick year, make and model first.';};
+</script>
+</body>
+</html>

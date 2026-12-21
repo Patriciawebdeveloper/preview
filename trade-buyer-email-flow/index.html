@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Buyer Welcome Flow Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#f6f2ec;color:#2a2622;line-height:1.55}
+header{padding:40px 24px 26px;background:#2a2622;color:#f6f2ec}
+.wrap{max-width:1060px;margin:0 auto}
+header small{color:#c9a46a;letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:600}
+h1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;margin:6px 0}
+header p{color:#cfc6ba;max-width:700px}
+.note{font-size:12px;color:#9b9186;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tabs button{background:#3a342e;color:#e3dbd0;border:0;padding:10px 16px;border-radius:30px;font:600 14px Inter;cursor:pointer}
+.tabs button.on{background:#c9a46a;color:#2a2622}
+main{padding:28px 24px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:4px}
+.sub{color:#6d655c;margin-bottom:18px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{background:#fff;border:1.5px solid #e2d8c9;border-radius:12px;padding:12px 18px;min-width:300px;text-align:center;font-size:14px}
+.node b{display:block;font-size:15px}
+.node.trig{background:#2a2622;color:#f6f2ec;border-color:#2a2622}
+.node.cond{background:#fbf5ea;border-color:#c9a46a;border-style:dashed}
+.node.mail{border-color:#c9a46a}
+.node.staff{background:#eef3f7;border-color:#9cb3c6}
+.arrow{width:2px;height:22px;background:#c9a46a}
+.wait{font-size:12px;color:#8a7f72;padding:3px 0}
+.exit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.exit div{background:#fdf0ee;border-radius:10px;padding:14px;font-size:14px}
+.exit b{display:block;color:#a2463a;margin-bottom:3px}
+.emails{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.em{border:1px solid #eadfd0;border-radius:12px;overflow:hidden;background:#fff}
+.em .top{padding:10px 14px;background:#faf6f0;font-size:12px;color:#7b7065;border-bottom:1px solid #eadfd0}
+.em .hero{height:120px;background:linear-gradient(120deg,#c9a46a 0%,#8b5e3c 45%,#3b5b6d 100%);display:flex;align-items:flex-end;padding:12px;color:#fff;font-family:'Cormorant Garamond';font-size:22px}
+.em .body{padding:14px;font-size:13px;color:#4a433c}
+.em .btn{display:inline-block;margin-top:10px;background:#2a2622;color:#fff;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:600}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #f0e9df}
+.step:last-child{border:0}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:#c9a46a;color:#2a2622;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step p{color:#6d655c;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:12px 6px;border-bottom:1px solid #f0e9df}
+tfoot td{font-weight:700;font-size:16px}
+@media(max-width:760px){.exit,.emails{grid-template-columns:1fr}.node{min-width:0;width:100%}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>Concept by Patricia</small>
+<h1>Trade buyer 30-day welcome flow</h1>
+<p>Built natively in Shopify Email and Shopify Flow. Starts when a buyer is approved, skips missed emails, and stops on the first wholesale order, expiry or opt-out.</p>
+<p class="note">Email artwork and copy are placeholders. Final emails use your brand, products and wording.</p>
+<div class="tabs">
+<button class="on" data-p="flow">Flow map</button>
+<button data-p="mail">Email previews</button>
+<button data-p="test">Testing &amp; approval</button>
+<button data-p="quote">Quote &amp; timeline</button>
+</div></div></header>
+<main><div class="wrap">
+
+<section class="panel on" id="flow">
+<div class="card">
+<h2>How the flow runs</h2>
+<p class="sub">Every send checks the exit rules first, so a buyer who already ordered never gets an "ordering soon?" email.</p>
+<div class="flow">
+<div class="node">Buyer submits trade registration<br><span style="font-size:12px;color:#8a7f72">Registration receipt sent right away</span></div>
+<div class="arrow"></div>
+<div class="node staff"><b>Staff alert</b>New trade buyer waiting for approval</div>
+<div class="arrow"></div>
+<div class="node trig"><b>Trigger: you approve the buyer</b>Customer gets the "trade-approved" tag, 30-day offer clock starts from registration date</div>
+<div class="arrow"></div>
+<div class="node mail"><b>Email 1: Welcome + your trade offer</b></div>
+<div class="wait">wait</div><div class="node cond">Still eligible? No wholesale order, not expired, still subscribed</div><div class="arrow"></div>
+<div class="node mail"><b>Email 2: Best sellers for trade</b></div>
+<div class="wait">wait</div><div class="node cond">Still eligible? If the send date has passed, skip to the next email</div><div class="arrow"></div>
+<div class="node mail"><b>Email 3: Customer story / how ordering works</b></div>
+<div class="wait">wait</div><div class="node cond">Still eligible?</div><div class="arrow"></div>
+<div class="node mail"><b>Email 4: Your offer ends soon</b></div>
+</div>
+</div>
+<div class="card">
+<h2>Exit rules</h2>
+<div class="exit">
+<div><b>First wholesale purchase</b>Sample orders are ignored (checked by product tag or order tag)</div>
+<div><b>Offer expires</b>Day 30 counted from registration, not approval</div>
+<div><b>Opt-out</b>Unsubscribed buyers leave the flow straight away</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="mail">
+<div class="emails">
+<div class="em"><div class="top">Email 1 · Subject: Welcome to trade, your offer is inside</div><div class="hero">Welcome to the studio</div><div class="body">Thanks for registering. Your trade pricing is now live, and your opening offer is good for 30 days.<br><span class="btn">Shop trade pricing</span></div></div>
+<div class="em"><div class="top">Email 2 · Subject: What our trade buyers reorder most</div><div class="hero">Hand-painted best sellers</div><div class="body">A short edit of the pieces stores and designers pick first, with sizes and lead times.<br><span class="btn">See best sellers</span></div></div>
+<div class="em"><div class="top">Email 3 · Subject: How ordering works with us</div><div class="hero">From studio to your space</div><div class="body">Minimums, lead times, shipping and how samples work, all in one place.<br><span class="btn">Start an order</span></div></div>
+<div class="em"><div class="top">Email 4 · Subject: Your trade offer ends soon</div><div class="hero">A few days left</div><div class="body">A friendly reminder before your opening offer ends. Questions? Just reply to this email.<br><span class="btn">Use my offer</span></div></div>
+<div class="em"><div class="top">Registration receipt · Subject: We got your trade application</div><div class="body">Thanks, we review every trade application by hand. You'll hear from us once it's approved.</div></div>
+<div class="em"><div class="top">Staff alert · Internal</div><div class="body">New trade registration: business name, contact, website and a link to approve the customer in Shopify admin.</div></div>
+</div>
+</section>
+
+<section class="panel" id="test">
+<div class="card">
+<h2>Test before anything goes live</h2>
+<div class="step"><div class="num">1</div><div><b>Draft emails and flow</b><p>Everything built but turned off.</p></div></div>
+<div class="step"><div class="num">2</div><div><b>Test buyers</b><p>Run test customers through each path: normal, sample order only, wholesale order, opt-out, late approval.</p></div></div>
+<div class="step"><div class="num">3</div><div><b>Share results</b><p>Send you test emails plus a short checklist showing each path worked.</p></div></div>
+<div class="step"><div class="num">4</div><div><b>Wait for your written approval</b><p>Nothing sends to real buyers until you say go in writing.</p></div></div>
+<div class="step"><div class="num">5</div><div><b>Walkthrough + 30 days of fixes</b><p>A recorded walkthrough of the flow, then 30 days of fixes included.</p></div></div>
+</div>
+</section>
+
+<section class="panel" id="quote">
+<div class="card">
+<h2>Fixed quote</h2>
+<table>
+<tr><td>Four emails, written, designed and tested</td><td>Included</td></tr>
+<tr><td>Registration receipt + staff alert</td><td>Included</td></tr>
+<tr><td>Shopify Flow logic with exit rules and skip logic</td><td>Included</td></tr>
+<tr><td>Recorded walkthrough + 30 days of fixes</td><td>Included</td></tr>
+<tfoot><tr><td>Total</td><td>$250 fixed · ready for approval in 5 days</td></tr></tfoot>
+</table>
+</div>
+</section>
+
+</div></main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');});
+</script>
+</body>
+</html>
