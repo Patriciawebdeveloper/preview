@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference Website Concept 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d0d0f;--paper:#f3f0ea;--red:#ff4a2b;--blue:#2b4bff;--lime:#d4ff3d;--pink:#ff8fd2}
+body{font-family:'Inter Tight',sans-serif;background:var(--paper);color:var(--ink)}
+.note{background:var(--ink);color:#bbb;font-size:12px;text-align:center;padding:8px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 40px;border-bottom:1px solid var(--ink)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo span{color:var(--red)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
+.tix{background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:40px;font-size:14px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;border-bottom:1px solid var(--ink)}
+.hero .l{padding:56px 40px;border-right:1px solid var(--ink)}
+.meta{display:flex;gap:24px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:30px}
+.meta b{color:var(--red)}
+h1{font-weight:800;font-size:118px;line-height:.86;letter-spacing:-.05em}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--blue)}
+.hero p{max-width:460px;margin-top:28px;font-size:18px;line-height:1.5;color:#333}
+.hero .r{display:grid;grid-template-rows:1fr 1fr}
+.tile{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:20px;font-weight:600}
+.t1{background:var(--lime);border-bottom:1px solid var(--ink)}
+.t2{background:var(--red);color:#fff}
+.tile .big{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tile small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+.circle{position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid var(--ink);animation:spin 18s linear infinite}
+.circle:after{content:'';position:absolute;left:30px;top:30px;width:20px;height:20px;border-radius:50%;background:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{overflow:hidden;border-bottom:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 25s linear infinite;font-family:'Instrument Serif',serif;font-size:34px;font-style:italic}
+.marquee span{margin:0 26px;color:var(--lime);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:70px 40px;border-bottom:1px solid var(--ink)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:34px}
+.sh h2{font-size:56px;font-weight:800;letter-spacing:-.04em}
+.sh h2 em{font-family:'Instrument Serif';font-weight:400;font-style:italic}
+.sh a{font-weight:600;font-size:14px;border-bottom:2px solid var(--ink)}
+.speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sp .ph{aspect-ratio:3/4;border-radius:4px;position:relative;overflow:hidden;transition:transform .3s}
+.sp:hover .ph{transform:translateY(-6px)}
+.sp .ph:after{content:'';position:absolute;left:50%;bottom:0;width:62%;height:70%;transform:translateX(-50%);background:rgba(13,13,15,.85);border-radius:50% 50% 0 0}
+.sp .ph:before{content:'';position:absolute;left:50%;top:18%;width:32%;aspect-ratio:1;transform:translateX(-50%);background:rgba(13,13,15,.85);border-radius:50%;z-index:1}
+.c1{background:var(--pink)}.c2{background:var(--lime)}.c3{background:var(--blue)}.c4{background:var(--red)}
+.sp h4{margin-top:12px;font-size:18px;font-weight:600}
+.sp p{font-size:14px;color:#555}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.day{padding:26px}
+.day+.day{border-left:1px solid var(--ink)}
+.day h3{font-family:'Instrument Serif';font-weight:400;font-size:34px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid #cfc8bb;font-size:15px}
+.row b{font-weight:600}
+.tag{font-size:11px;font-weight:600;text-transform:uppercase;padding:4px 9px;border-radius:20px;border:1px solid var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tk{border:1px solid var(--ink);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.tk.hot{background:var(--ink);color:var(--paper)}
+.tk .p{font-size:48px;font-weight:800;letter-spacing:-.04em}
+.tk li{list-style:none;font-size:14px;padding:4px 0}
+.tk .btn{margin-top:auto;text-align:center;padding:12px;border-radius:40px;border:1px solid currentColor;font-weight:600;font-size:14px}
+.tk.hot .btn{background:var(--lime);color:var(--ink);border:0}
+.plan{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.st{border-top:3px solid var(--ink);padding-top:16px}
+.st b{font-size:13px;color:var(--red)}
+.st h4{font-size:20px;margin:6px 0}
+.st p{font-size:14px;color:#444;line-height:1.5}
+footer{padding:30px 40px;font-size:13px;color:#555}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .l{border-right:0;border-bottom:1px solid var(--ink)}.hero .r{min-height:320px}h1{font-size:68px}.speakers,.tickets,.steps{grid-template-columns:1fr 1fr}.days{grid-template-columns:1fr}.day+.day{border-left:0;border-top:1px solid var(--ink)}nav ul{display:none}section,nav,.hero .l{padding-left:20px;padding-right:20px}.sh h2{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="note">Concept by Patricia, made for this proposal. Not the official site. Speakers, sessions and prices are placeholders.</div>
+<nav><div class="logo">CONF<span>/</span>27</div><ul><li>Programme</li><li>Speakers</li><li>Workshops</li><li>Design Sprint</li><li>Partners</li><li>Info</li></ul><div class="tix">Get tickets</div></nav>
+
+<div class="hero">
+<div class="l">
+<div class="meta"><span><b>●</b> Linz, Austria</span><span>16–17 Sep 2027</span><span>Product · UX · Tech</span></div>
+<h1>Design<br>the <em>next</em><br>thing.</h1>
+<p>Two days of talks, workshops and a live design sprint with people shaping how products are made. Bold editorial grid, big type, colour where it counts.</p>
+</div>
+<div class="r">
+<div class="tile t1"><div class="circle"></div><div><div class="big">24</div><small>Speakers</small></div></div>
+<div class="tile t2"><div><div class="big">2 days</div><small>Talks · Workshops · Sprint</small></div></div>
+</div>
+</div>
+
+<div class="marquee"><div>Product <span>✦</span> UX <span>✦</span> Technology <span>✦</span> Design Sprint <span>✦</span> Workshops <span>✦</span> Linz 2027 <span>✦</span> Product <span>✦</span> UX <span>✦</span> Technology <span>✦</span> Design Sprint <span>✦</span> Workshops <span>✦</span> Linz 2027 <span>✦</span></div></div>
+
+<section>
+<div class="sh"><h2>Speakers <em>2027</em></h2><a>All speakers →</a></div>
+<div class="speakers">
+<div class="sp"><div class="ph c1"></div><h4>Speaker Name</h4><p>Head of Design, Company</p></div>
+<div class="sp"><div class="ph c2"></div><h4>Speaker Name</h4><p>Product Lead, Company</p></div>
+<div class="sp"><div class="ph c3"></div><h4>Speaker Name</h4><p>UX Researcher, Company</p></div>
+<div class="sp"><div class="ph c4"></div><h4>Speaker Name</h4><p>Creative Technologist</p></div>
+</div>
+</section>
+
+<section>
+<div class="sh"><h2>Programme</h2><a>Full schedule →</a></div>
+<div class="days">
+<div class="day"><h3>Day 1 · 16 Sep</h3>
+<div class="row"><b>09:30</b><span>Opening keynote</span><span class="tag">Main stage</span></div>
+<div class="row"><b>11:00</b><span>Designing with AI, not for it</span><span class="tag">Talk</span></div>
+<div class="row"><b>14:00</b><span>Research ops workshop</span><span class="tag">Workshop</span></div>
+</div>
+<div class="day"><h3>Day 2 · 17 Sep</h3>
+<div class="row"><b>09:30</b><span>Design Sprint kickoff</span><span class="tag">Sprint</span></div>
+<div class="row"><b>13:00</b><span>From prototype to product</span><span class="tag">Talk</span></div>
+<div class="row"><b>17:00</b><span>Sprint showcase + closing</span><span class="tag">Main stage</span></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sh"><h2>Tickets</h2><a>Group &amp; student rates →</a></div>
+<div class="tickets">
+<div class="tk"><small>Early bird</small><div class="p">€—</div><ul><li>Both conference days</li><li>Coffee &amp; lunch</li></ul><span class="btn">Choose</span></div>
+<div class="tk hot"><small>Full pass</small><div class="p">€—</div><ul><li>Conference + 1 workshop</li><li>Design Sprint access</li><li>Evening party</li></ul><span class="btn">Choose</span></div>
+<div class="tk"><small>Workshop only</small><div class="p">€—</div><ul><li>One half-day workshop</li><li>Materials included</li></ul><span class="btn">Choose</span></div>
+</div>
+</section>
+
+<section class="plan">
+<div class="sh"><h2>How I'd <em>work</em></h2><a>$300 · about 10 days</a></div>
+<div class="steps">
+<div class="st"><b>01 · Days 1–2</b><h4>Direction</h4><p>Two moodboards and a type and colour system, so we agree on the look before any page is drawn.</p></div>
+<div class="st"><b>02 · Days 3–5</b><h4>Homepage</h4><p>Desktop and mobile homepage in Figma, with the hover and scroll interactions shown in a prototype.</p></div>
+<div class="st"><b>03 · Days 6–8</b><h4>Inner pages</h4><p>Speakers and profiles, programme, tickets, workshops and sprint, sponsors and practical info.</p></div>
+<div class="st"><b>04 · Days 9–10</b><h4>Handover</h4><p>Clean Figma file with reusable components and a short recorded walkthrough for your developer.</p></div>
+</div>
+</section>
+<footer>Concept layout only. Final design would use your real speaker photos, brand colours and content.</footer>
+</body>
+</html>
