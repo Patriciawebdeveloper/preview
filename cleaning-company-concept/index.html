@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Cleaning Company Website Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0f2a3d;--teal:#1f8a83;--mint:#e6f4f1;--sand:#faf7f2;--gold:#c9a45c}
+body{font-family:Manrope,sans-serif;color:#1d2a33;background:var(--sand)}
+.note{background:var(--navy);color:#9fb3c2;font-size:12px;text-align:center;padding:8px}
+.top{background:var(--teal);color:#fff;font-size:13px;display:flex;justify-content:center;gap:30px;padding:8px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:#fff;position:sticky;top:0;box-shadow:0 1px 0 #eee;z-index:5}
+.logo{font-family:Fraunces,serif;font-size:24px;color:var(--navy);font-weight:600}
+.logo span{color:var(--teal)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:600;color:#34495a}
+.cta{background:var(--navy);color:#fff;padding:12px 22px;border-radius:40px;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:70px 48px;align-items:center}
+.pill{display:inline-flex;gap:8px;background:var(--mint);color:var(--teal);font-weight:700;font-size:13px;padding:8px 14px;border-radius:30px}
+h1{font-family:Fraunces,serif;font-size:58px;line-height:1.05;color:var(--navy);margin:18px 0;font-weight:600}
+h1 em{color:var(--teal);font-style:italic}
+.hero p{font-size:18px;line-height:1.6;color:#4a5b68;max-width:500px}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b1{background:var(--teal);color:#fff;padding:16px 26px;border-radius:40px;font-weight:700}
+.b2{border:2px solid var(--navy);color:var(--navy);padding:14px 24px;border-radius:40px;font-weight:700}
+.proof{display:flex;gap:26px;margin-top:30px;font-size:14px;color:#4a5b68}
+.proof b{display:block;font-size:22px;color:var(--navy)}
+.quote{background:#fff;border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(15,42,61,.12)}
+.quote h3{font-family:Fraunces,serif;font-size:24px;color:var(--navy);margin-bottom:4px}
+.quote small{color:#6b7c88}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.opt{border:2px solid #e3e8ec;border-radius:12px;padding:14px;font-weight:600;font-size:14px;cursor:pointer}
+.opt.on{border-color:var(--teal);background:var(--mint)}
+.field{background:var(--sand);border-radius:10px;padding:13px;font-size:14px;color:#6b7c88;margin-bottom:10px}
+.go{background:var(--navy);color:#fff;text-align:center;padding:15px;border-radius:12px;font-weight:700}
+.jb{font-size:12px;color:#6b7c88;text-align:center;margin-top:10px}
+section{padding:70px 48px}
+.h{text-align:center;max-width:640px;margin:0 auto 40px}
+.h small{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.h h2{font-family:Fraunces,serif;font-size:40px;color:var(--navy);margin-top:8px;font-weight:600}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sv{background:#fff;border-radius:18px;padding:26px;transition:.25s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,42,61,.1)}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.sv h4{font-size:18px;color:var(--navy);margin-bottom:6px}
+.sv p{font-size:14px;color:#5a6b77;line-height:1.5}
+.sv a{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--teal)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+.ba div{aspect-ratio:4/3;border-radius:18px;display:flex;align-items:flex-end;padding:16px;font-weight:700;color:#fff}
+.before{background:linear-gradient(135deg,#8d8a80,#5e5a52)}
+.after{background:linear-gradient(135deg,#bfe6df,#1f8a83)}
+.areas{background:var(--navy);color:#fff}
+.areas .h h2{color:#fff}
+.areas .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.area{background:rgba(255,255,255,.07);border-radius:18px;padding:26px}
+.area h4{font-family:Fraunces,serif;font-size:24px;margin-bottom:10px}
+.area p{color:#b7c7d3;font-size:14px;line-height:1.7}
+.soon{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-left:8px;vertical-align:middle}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:#fff;border-radius:18px;padding:24px;font-size:15px;line-height:1.6;color:#3a4b57}
+.rv .st{color:var(--gold);font-size:18px;margin-bottom:8px}
+.rv b{display:block;margin-top:12px;color:var(--navy);font-size:14px}
+.plan{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stp{border-top:3px solid var(--teal);padding-top:14px}
+.stp b{color:var(--teal);font-size:13px}
+.stp h4{color:var(--navy);margin:6px 0}
+.stp p{font-size:14px;color:#5a6b77;line-height:1.5}
+.price{text-align:center;margin-top:30px;font-size:16px;color:var(--navy);font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:40px 20px}h1{font-size:40px}nav{padding:14px 20px}nav ul{display:none}section{padding:50px 20px}.services,.reviews,.steps{grid-template-columns:1fr 1fr}.areas .grid,.ba{grid-template-columns:1fr}.top{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Concept by Patricia, made for this proposal. Brand name, reviews and photos are placeholders, not real customers.</div>
+<div class="top"><span>★ Insured &amp; background-checked team</span><span>Serving Metro Detroit · Florida coming soon</span></div>
+<nav><div class="logo">Total<span>Clean</span></div><ul><li>Residential</li><li>Commercial</li><li>Service Areas</li><li>Reviews</li><li>Careers</li></ul><div class="cta">Get a free quote</div></nav>
+
+<div class="hero">
+<div>
+<span class="pill">✓ 100% satisfaction guarantee</span>
+<h1>A spotless space, <em>without</em> lifting a finger.</h1>
+<p>Premium residential and commercial cleaning across Metro Detroit. Trusted teams, clear pricing and easy online booking.</p>
+<div class="btns"><span class="b1">Book a cleaning</span><span class="b2">Call (000) 000-0000</span></div>
+<div class="proof"><span><b>4.9★</b>Google rating</span><span><b>500+</b>Homes cleaned</span><span><b>24h</b>Quote reply</span></div>
+</div>
+<div class="quote">
+<h3>Get your instant quote</h3><small>Takes about 60 seconds</small>
+<div class="opts"><div class="opt on">🏠 Home</div><div class="opt">🏢 Office</div><div class="opt">✨ Deep clean</div><div class="opt">📦 Move in/out</div></div>
+<div class="field">Bedrooms &amp; bathrooms</div>
+<div class="field">ZIP code</div>
+<div class="go">See my price →</div>
+<div class="jb">Connects straight to Jobber, so requests land in your dashboard</div>
+</div>
+</div>
+
+<section>
+<div class="h"><small>Our services</small><h2>Every service gets its own page</h2></div>
+<div class="services">
+<div class="sv"><div class="ic">🏠</div><h4>Standard Home Cleaning</h4><p>Weekly or bi-weekly visits that keep your home fresh.</p><a>Learn more →</a></div>
+<div class="sv"><div class="ic">✨</div><h4>Deep Cleaning</h4><p>Top-to-bottom detail for kitchens, baths and every corner.</p><a>Learn more →</a></div>
+<div class="sv"><div class="ic">🏢</div><h4>Commercial &amp; Office</h4><p>After-hours cleaning that keeps your workplace sharp.</p><a>Learn more →</a></div>
+<div class="sv"><div class="ic">📦</div><h4>Move In / Move Out</h4><p>Get your deposit back or start fresh in a new place.</p><a>Learn more →</a></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="h"><small>Before &amp; after</small><h2>See the difference</h2></div>
+<div class="ba"><div class="before">Before</div><div class="after">After</div></div>
+</section>
+
+<section class="areas">
+<div class="h"><small style="color:#7fd1c8">Service areas</small><h2>Local pages built for local SEO</h2></div>
+<div class="grid">
+<div class="area"><h4>Michigan</h4><p>Detroit · Troy · Southfield · Novi · Dearborn · Sterling Heights · Royal Oak · Farmington Hills</p></div>
+<div class="area"><h4>Florida <span class="soon">Coming soon</span></h4><p>Ready-made page template, so new cities can go live in minutes when you expand.</p></div>
+</div>
+</section>
+
+<section>
+<div class="h"><small>Reviews</small><h2>What customers say</h2></div>
+<div class="reviews">
+<div class="rv"><div class="st">★★★★★</div>Placeholder review text. Your real Google reviews would show here.<b>Customer name</b></div>
+<div class="rv"><div class="st">★★★★★</div>Placeholder review text. Your real Google reviews would show here.<b>Customer name</b></div>
+<div class="rv"><div class="st">★★★★★</div>Placeholder review text. Your real Google reviews would show here.<b>Customer name</b></div>
+</div>
+</section>
+
+<section class="plan">
+<div class="h"><small>The plan</small><h2>How I'd build it</h2></div>
+<div class="steps">
+<div class="stp"><b>Week 1</b><h4>Design</h4><p>Homepage and service page designs to approve before the build starts.</p></div>
+<div class="stp"><b>Week 2</b><h4>Build</h4><p>All service, area, FAQ, careers and gallery pages, mobile first.</p></div>
+<div class="stp"><b>Week 3</b><h4>Connect</h4><p>Jobber booking and quotes, Google Analytics, Ads tag, Meta Pixel and local SEO.</p></div>
+<div class="stp"><b>Week 4</b><h4>Launch</h4><p>Speed check, testing, full ownership handover and a recorded editing guide.</p></div>
+</div>
+<p class="price">$1,200 fixed · about 3 to 4 weeks · on Wix, so you can edit it yourself</p>
+</section>
+</body>
+</html>
